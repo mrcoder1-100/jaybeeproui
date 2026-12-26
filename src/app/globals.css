@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f4ee;
+  --foreground: #191a18;
+  --surface: #fbfaf6;
+  --sidebar: #1b1c1a;
+  --accent: #156145;
+  --border-warm: #e4e1d6;
+}
+
+.dark {
+  --background: #101110;
+  --foreground: #f3f2ec;
+  --surface: #181917;
+  --sidebar: #141513;
+  --accent: #1f7a58;
+  --border-warm: #2a2b28;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Editorial legal serif utility */
+.font-editorial {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  letter-spacing: -0.02em;
+}
+
+/* Native View Transition for liquid/water-spread Dark & Light Mode toggle */
+@keyframes vt-expand {
+  from {
+    clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 5%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 5%));
+  }
+}
+
+@keyframes vt-shrink {
+  from {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 5%));
+  }
+  to {
+    clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 5%));
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.dark-reveal::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.dark-reveal::view-transition-new(root) {
+  z-index: 9999;
+  animation: vt-expand 1.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* When returning to Light Mode, keep old (Dark) snapshot on top and shrink it back into the rope */
+html.light-reveal::view-transition-old(root) {
+  z-index: 9999;
+  animation: vt-shrink 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.light-reveal::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Disable element-level color transitions during View Transition snapshot so new(root) is 100% dark on frame 1 */
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 97, 69, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 97, 69, 0.6);
 }
