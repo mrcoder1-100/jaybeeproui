@@ -39,7 +39,7 @@ export function MicWaveformButton({
         !supported
           ? "Voice input not supported in this browser"
           : isListening
-            ? "Listening — pauses 4.2s before sending"
+            ? "Listening — pauses 3.1s before sending"
             : "Speak to Jaybee"
       }
       className={`relative inline-flex ${dim} shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer disabled:opacity-40 ${

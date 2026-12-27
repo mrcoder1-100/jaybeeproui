@@ -43,7 +43,7 @@ const FEATURES: FeatureItem[] = [
       "No repeated prompting like a normal chatbot",
     ],
     audioSrc: "/audio/features/f1.mp3",
-    gridClass: "md:col-span-2", // Row 1 Left
+    gridClass: "md:col-span-3", // Row 1 Left (Big)
     icon: SparklesIcon,
   },
   {
@@ -57,7 +57,7 @@ const FEATURES: FeatureItem[] = [
       "Instant call summary synced to your desk",
     ],
     audioSrc: "/audio/features/f2.mp3",
-    gridClass: "md:col-span-2", // Row 1 Center
+    gridClass: "md:col-span-3", // Row 1 Right (Big)
     icon: PhoneArrowUpRightIcon,
   },
   {
@@ -71,7 +71,7 @@ const FEATURES: FeatureItem[] = [
       "Synced seamlessly with your Workspace",
     ],
     audioSrc: "/audio/features/f3.mp3",
-    gridClass: "md:col-span-2", // Row 1 Right
+    gridClass: "md:col-span-2", // Row 2 Left
     icon: ChatBubbleLeftRightIcon,
   },
   {
@@ -85,7 +85,7 @@ const FEATURES: FeatureItem[] = [
       "Linked directly inside your AI Workspace",
     ],
     audioSrc: "/audio/features/f4.mp3",
-    gridClass: "md:col-span-3", // Row 2 Left
+    gridClass: "md:col-span-2", // Row 2 Center
     icon: BuildingLibraryIcon,
   },
   {
@@ -99,7 +99,7 @@ const FEATURES: FeatureItem[] = [
       "Client mail drafts, legal vault & action checklists",
     ],
     audioSrc: "/audio/features/f5.mp3",
-    gridClass: "md:col-span-3", // Row 2 Right
+    gridClass: "md:col-span-2", // Row 2 Right
     icon: CpuChipIcon,
   },
 ];
@@ -486,7 +486,7 @@ export default function FeaturesPage() {
       {/* Plain Screen Stage */}
       {ready && (
         <LayoutGroup>
-        <div className="relative flex-1 mx-auto w-full max-w-6xl flex flex-col justify-center py-8">
+        <div className="relative flex-1 mx-auto w-full max-w-7xl flex flex-col justify-center py-8">
           {/* STAGE -1: Plain Screen Intro Text Only ("Let's have a look at my features.") */}
           <AnimatePresence>
             {stage === -1 && (
@@ -509,16 +509,20 @@ export default function FeaturesPage() {
             )}
           </AnimatePresence>
 
-          {/* DOCKED GRID: 3 on Top (Left, Center, Right) + 2 on Bottom (Left, Right) */}
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
+          {/* DOCKED GRID: 2 Big on Top (Proactive, CAAS) + 3 on Bottom (WhatsApp, Courts, Super AI) */}
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
             {FEATURES.map((feature, idx) => {
               const isDocked = idx < stage;
               const Icon = feature.icon;
+              const isTopTwo =
+                feature.id === "proactive" || feature.id === "caas";
               if (!isDocked) {
                 return (
                   <div
                     key={feature.id}
-                    className={`${feature.gridClass} min-h-[210px]`}
+                    className={`${feature.gridClass} ${
+                      isTopTwo ? "min-h-[290px]" : "min-h-[260px]"
+                    }`}
                   />
                 );
               }
@@ -531,31 +535,47 @@ export default function FeaturesPage() {
                     stopAudio();
                     setStage(idx);
                   }}
-                  className={`${feature.gridClass} rounded-3xl border p-6 flex flex-col justify-between cursor-pointer transition-colors hover:border-[#156145] ${surface}`}
+                  className={`${feature.gridClass} rounded-3xl border ${
+                    isTopTwo
+                      ? "p-7 sm:p-8 min-h-[290px]"
+                      : "p-6 min-h-[260px]"
+                  } flex flex-col justify-between cursor-pointer transition-colors hover:border-[#156145] ${surface}`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white">
-                        <Icon className="h-4 w-4" />
+                    <div className="flex items-center justify-between mb-4">
+                      <div
+                        className={`flex items-center justify-center rounded-xl bg-[#156145] text-white ${
+                          isTopTwo ? "h-10 w-10" : "h-9 w-9"
+                        }`}
+                      >
+                        <Icon className={isTopTwo ? "h-5 w-5" : "h-4 w-4"} />
                       </div>
                       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-55">
                         {feature.agent}
                       </span>
                     </div>
-                    <h2 className="text-base font-semibold tracking-tight">
+                    <h2
+                      className={`font-semibold tracking-tight ${
+                        isTopTwo ? "text-lg" : "text-base"
+                      }`}
+                    >
                       {feature.title}
                     </h2>
-                    <ul className={`mt-2.5 space-y-1.5 text-xs ${muted}`}>
+                    <ul
+                      className={`mt-3 space-y-2 ${
+                        isTopTwo ? "text-[13px]" : "text-xs"
+                      } ${muted}`}
+                    >
                       {feature.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-1.5">
-                          <CheckIcon className="h-3.5 w-3.5 text-[#156145] shrink-0 mt-0.5" />
+                        <li key={h} className="flex items-start gap-2">
+                          <CheckIcon className="h-4 w-4 text-[#156145] shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-4">
+                  <div className={isTopTwo ? "mt-6" : "mt-4"}>
                     <FeatureVisual featureId={feature.id} isDark={isDark} />
                   </div>
                 </motion.div>

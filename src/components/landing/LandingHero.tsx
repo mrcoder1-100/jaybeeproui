@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { JaybeeIntroAnimation } from "./JaybeeIntroAnimation";
@@ -11,10 +11,42 @@ interface LandingHeroProps {
 
 export function LandingHero({ isDark }: LandingHeroProps) {
   const [introComplete, setIntroComplete] = useState(false);
+  const scrollCueAudioRef = useRef<HTMLAudioElement | null>(null);
+  const playedCueRef = useRef(false);
+
+  const playScrollCue = useCallback(() => {
+    if (playedCueRef.current || typeof window === "undefined") return;
+    if (window.scrollY > window.innerHeight * 0.35) return;
+    playedCueRef.current = true;
+    const audio = new Audio("/audio/scroll-to-explore.mp3");
+    scrollCueAudioRef.current = audio;
+    audio.play().catch(() => {
+      // If browser blocks autoplay before first gesture, retry once on first pointer/key
+      const unlock = () => {
+        window.removeEventListener("pointerdown", unlock);
+        window.removeEventListener("keydown", unlock);
+        if (window.scrollY <= window.innerHeight * 0.35) {
+          audio.play().catch(() => {});
+        }
+      };
+      window.addEventListener("pointerdown", unlock, { once: true });
+      window.addEventListener("keydown", unlock, { once: true });
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (scrollCueAudioRef.current) {
+        scrollCueAudioRef.current.pause();
+        scrollCueAudioRef.current = null;
+      }
+    };
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     setIntroComplete(true);
-  }, []);
+    playScrollCue();
+  }, [playScrollCue]);
 
   const scrollToHome = () => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {

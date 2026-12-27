@@ -3,13 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import {
-  PhoneArrowUpRightIcon,
-  SparklesIcon,
-  ChatBubbleLeftRightIcon,
-  BuildingLibraryIcon,
-  ArrowRightIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { LegalScaleArtwork } from "@/components/landing/LegalScaleArtwork";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 
@@ -19,7 +13,7 @@ const capabilities = [
     title: "Call Answering As A System",
     description:
       "Automated, intelligent client call handling that logs inquiries and case context effortlessly.",
-    icon: PhoneArrowUpRightIcon,
+    image: "/images/capabilities/caas-voice.jpg",
     href: "/caas",
   },
   {
@@ -27,7 +21,7 @@ const capabilities = [
     title: "Proactive Intelligence",
     description:
       "Anticipates your next legal step, flags risks early, and prepares briefs before you even ask.",
-    icon: SparklesIcon,
+    image: "/images/capabilities/proactive-brain.jpg",
     href: "/proactive-intelligence",
   },
   {
@@ -35,7 +29,7 @@ const capabilities = [
     title: "Operate App Even Through WhatsApp",
     description:
       "Upload documents, check matter status, and command JAYBEE directly from WhatsApp.",
-    icon: ChatBubbleLeftRightIcon,
+    image: "/images/capabilities/whatsapp-anywhere.jpg",
     href: "/whatsapp",
   },
   {
@@ -43,7 +37,7 @@ const capabilities = [
     title: "Case Intelligence With Court Display Boards",
     description:
       "Real-time case tracking synced with live court display boards and hearing alerts.",
-    icon: BuildingLibraryIcon,
+    image: "/images/capabilities/live-courts.jpg",
     href: "/court-intelligence",
   },
 ];
@@ -97,12 +91,12 @@ export function HomeSection({
       <LegalScaleArtwork
         side="left"
         isDark={isDark}
-        className="hidden xl:block absolute left-3 xl:left-5 2xl:left-12 top-1/2 -translate-y-1/2 w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
+        className="hidden xl:block absolute left-3 xl:left-5 2xl:left-12 top-[220px] w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
       />
       <LegalScaleArtwork
         side="right"
         isDark={isDark}
-        className="hidden xl:block absolute right-3 xl:right-5 2xl:right-12 top-1/2 -translate-y-1/2 w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
+        className="hidden xl:block absolute right-3 xl:right-5 2xl:right-12 top-[220px] w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
       />
 
       {/* Navigation Bar */}
@@ -169,83 +163,88 @@ export function HomeSection({
           </div>
         </motion.div>
 
-        {/* 4 Clean Capability Pillars */}
+        {/* 4 Large Stacked Capability Pillars (One Below Another) */}
         <div
           id="capabilities"
-          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left"
+          className="mt-16 flex flex-col gap-6 text-left max-w-4xl mx-auto"
         >
           {capabilities.map((cap, idx) => {
-            const Icon = cap.icon;
             return (
               <motion.div
                 key={cap.title}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                variants={emerge(0.7 + idx * 0.14)}
-                className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-300 hover:-translate-y-1 ${
+                initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.85,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`group grid grid-cols-1 md:grid-cols-12 rounded-3xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
                   isDark
                     ? "bg-[#181917] border-[#2a2b28] hover:border-[#1f7a58]"
                     : "bg-[#fbfaf6] border-[#e4e1d6] hover:border-[#156145]"
                 }`}
               >
-                <div>
-                  <div className="mb-4 flex items-center justify-between">
-                    <div
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border ${
-                        isDark
-                          ? "border-white/20 text-white"
-                          : "border-black/15 text-black"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                        isDark ? "text-white/50" : "text-black/50"
-                      }`}
-                    >
-                      {cap.agent}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-semibold tracking-tight">
-                    {cap.title}
-                  </h3>
-                  <p
-                    className={`mt-1.5 text-xs leading-relaxed ${
-                      isDark ? "text-white/65" : "text-black/65"
+                <div className="md:col-span-6 relative h-56 sm:h-64 md:h-72 w-full overflow-hidden border-b md:border-b-0 md:border-r border-current/10">
+                  <img
+                    src={cap.image}
+                    alt={cap.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <span
+                    className={`absolute top-3.5 left-3.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-md ${
+                      isDark
+                        ? "border-white/15 bg-black/65 text-white/90"
+                        : "border-black/10 bg-[#fbfaf6]/90 text-[#191a18]"
                     }`}
                   >
-                    {cap.description}
-                  </p>
+                    {cap.agent}
+                  </span>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-current/10">
-                  {cap.href ? (
-                    <Link
-                      href={cap.href}
-                      className={`group/btn inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
-                        isDark
-                          ? "text-[#3ca37c] hover:text-white"
-                          : "text-[#156145] hover:text-[#114f38]"
+                <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-editorial text-xl sm:text-2xl font-normal tracking-tight">
+                      {cap.title}
+                    </h3>
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        isDark ? "text-white/70" : "text-black/70"
                       }`}
                     >
-                      <span>Experience It</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleStart}
-                      className={`group/btn inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                        isDark
-                          ? "text-[#3ca37c] hover:text-white"
-                          : "text-[#156145] hover:text-[#114f38]"
-                      }`}
-                    >
-                      <span>Experience It</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                    </button>
-                  )}
+                      {cap.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-current/10">
+                    {cap.href ? (
+                      <Link
+                        href={cap.href}
+                        className={`group/btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors ${
+                          isDark
+                            ? "text-[#3ca37c] hover:text-white"
+                            : "text-[#156145] hover:text-[#114f38]"
+                        }`}
+                      >
+                        <span>Experience It</span>
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleStart}
+                        className={`group/btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                          isDark
+                            ? "text-[#3ca37c] hover:text-white"
+                            : "text-[#156145] hover:text-[#114f38]"
+                        }`}
+                      >
+                        <span>Experience It</span>
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             );

@@ -8,7 +8,8 @@ import {
   StopIcon,
   XMarkIcon,
   SparklesIcon,
-  MicrophoneIcon,
+  SpeakerWaveIcon,
+  SpeakerXMarkIcon,
 } from "@heroicons/react/24/outline";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
 import { MicWaveformButton } from "@/components/shared/MicWaveformButton";
@@ -27,13 +28,19 @@ export function JaybeeGuideWidget() {
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
+  const [replyMode, setReplyMode] = useState<"voice" | "text">("voice");
+  const replyModeRef = useRef<"voice" | "text">("voice");
+  replyModeRef.current = replyMode;
+  const [isMuted, setIsMuted] = useState(false);
+  const isMutedRef = useRef(false);
+  isMutedRef.current = isMuted;
   const [visibleAfterIntro, setVisibleAfterIntro] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<MiniMessage[]>([
     {
       id: "greet",
       sender: "jaybee",
-      text: "Hi, I'm Jaybee, how can I help you?",
+      text: "Hi, I am Jaybee. Press the automated message below for a quick website tour, or send a text or voice message to have a conversation with me.",
     },
   ]);
 
@@ -68,7 +75,7 @@ export function JaybeeGuideWidget() {
       setInput("");
       handleSendRef.current(finalText);
     },
-    4200
+    3100
   );
 
   useEffect(() => {
@@ -100,6 +107,10 @@ export function JaybeeGuideWidget() {
     return new Promise<void>((resolve) => {
       if (cancelRef.current) {
         resolve();
+        return;
+      }
+      if (replyModeRef.current === "text" || isMutedRef.current) {
+        setTimeout(resolve, Math.min(fallbackMs, 1800));
         return;
       }
       if (audioRef.current) {
@@ -348,7 +359,8 @@ export function JaybeeGuideWidget() {
     }
 
     setOpen(true);
-    if (tourRunning) return;
+    if (tourRunning || replyModeRef.current === "text" || isMutedRef.current)
+      return;
 
     const greetAudio = new Audio("/audio/tour/tour-greet.mp3");
     greetAudioRef.current = greetAudio;
@@ -427,14 +439,57 @@ export function JaybeeGuideWidget() {
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close JAYBEE Assistant"
-                className="rounded-lg p-1 hover:bg-white/15 cursor-pointer"
-              >
-                <XMarkIcon className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                {/* Voice / Text Mode Switch */}
+                <div
+                  role="group"
+                  aria-label="Assistant reply mode"
+                  className="inline-flex items-center rounded-lg bg-black/20 p-0.5 text-[10px] font-semibold"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setReplyMode("voice")}
+                    className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
+                      replyMode === "voice"
+                        ? "bg-white text-[#156145]"
+                        : "text-white/75 hover:text-white"
+                    }`}
+                  >
+                    Voice
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReplyMode("text");
+                      stopListening();
+                      if (greetAudioRef.current) {
+                        greetAudioRef.current.pause();
+                        greetAudioRef.current = null;
+                      }
+                      if (audioRef.current) {
+                        audioRef.current.pause();
+                        audioRef.current = null;
+                      }
+                    }}
+                    className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
+                      replyMode === "text"
+                        ? "bg-white text-[#156145]"
+                        : "text-white/75 hover:text-white"
+                    }`}
+                  >
+                    Text
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close JAYBEE Assistant"
+                  className="rounded-lg p-1 hover:bg-white/15 cursor-pointer"
+                >
+                  <XMarkIcon className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="p-3.5 max-h-64 overflow-y-auto space-y-2.5 text-xs">
@@ -472,38 +527,88 @@ export function JaybeeGuideWidget() {
               </button>
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                stopListening();
-                handleSend();
-              }}
-              className="border-t border-[#e4e1d6] dark:border-[#2a2b28] p-2.5 flex items-center gap-2"
-            >
-              {micSupported && (
-                <MicWaveformButton
-                  isListening={isListening}
-                  supported={micSupported}
-                  silenceProgress={silenceProgress}
-                  onClick={toggleListening}
-                  size="sm"
-                />
-              )}
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={isListening ? "Listening..." : "Ask Jaybee..."}
-                className="flex-1 bg-transparent px-2 py-1 text-xs focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Send message"
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#156145] hover:bg-[#114f38] text-white cursor-pointer"
+            {replyMode === "voice" ? (
+              <div className="border-t border-[#e4e1d6] dark:border-[#2a2b28] px-3 py-3 flex flex-col items-center gap-2">
+                <div className="flex items-center justify-center gap-3">
+                  {micSupported ? (
+                    <MicWaveformButton
+                      isListening={isListening}
+                      supported={micSupported}
+                      silenceProgress={silenceProgress}
+                      onClick={toggleListening}
+                      size="md"
+                      className="!h-11 !w-11 shadow-sm"
+                    />
+                  ) : (
+                    <span className="text-[11px] opacity-60">
+                      Mic unsupported
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMuted((prev) => {
+                        const next = !prev;
+                        if (next) {
+                          if (greetAudioRef.current) {
+                            greetAudioRef.current.pause();
+                            greetAudioRef.current = null;
+                          }
+                          if (audioRef.current) {
+                            audioRef.current.pause();
+                            audioRef.current = null;
+                          }
+                        }
+                        return next;
+                      });
+                    }}
+                    aria-label={isMuted ? "Unmute Jaybee voice" : "Mute Jaybee voice"}
+                    title={isMuted ? "Unmute Jaybee" : "Mute Jaybee"}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                      isMuted
+                        ? "border-red-500/40 bg-red-500/10 text-red-500"
+                        : "border-[#e4e1d6] dark:border-[#2a2b28] bg-[#f0eee6] dark:bg-white/10 hover:bg-[#e4e1d6] dark:hover:bg-white/20"
+                    }`}
+                  >
+                    {isMuted ? (
+                      <SpeakerXMarkIcon className="h-4 w-4" />
+                    ) : (
+                      <SpeakerWaveIcon className="h-4 w-4 text-[#156145] dark:text-[#3ca37c]" />
+                    )}
+                  </button>
+                </div>
+
+                {isListening && (
+                  <p className="text-[11px] opacity-75 text-center truncate max-w-full px-2">
+                    {input || "Listening..."}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSend();
+                }}
+                className="border-t border-[#e4e1d6] dark:border-[#2a2b28] p-2.5 flex items-center gap-2"
               >
-                <PaperAirplaneIcon className="h-3.5 w-3.5" />
-              </button>
-            </form>
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask Jaybee..."
+                  className="flex-1 bg-transparent px-2 py-1 text-xs focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="Send message"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#156145] hover:bg-[#114f38] text-white cursor-pointer"
+                >
+                  <PaperAirplaneIcon className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

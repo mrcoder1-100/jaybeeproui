@@ -62,7 +62,7 @@ function pickBestTranscript(result: SpeechRecognitionResultLike): string {
 export function useVoiceInput(
   onTranscript: (text: string) => void,
   onFinal?: (text: string) => void,
-  silenceMs: number = 4200
+  silenceMs: number = 3100
 ) {
   const [isListening, setIsListening] = useState(false);
   const [supported, setSupported] = useState(true);
