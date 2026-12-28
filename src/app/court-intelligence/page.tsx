@@ -140,15 +140,15 @@ export default function CourtIntelligencePage() {
       : 0;
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
-  const muted = isDark ? "text-white/65" : "text-[#191a18]/65";
-  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-[#f0eee6]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
+  const muted = isDark ? "text-white/65" : "text-[#12202b]/65";
+  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-white/60";
 
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="courthouse" rightMotif="causeList" />
@@ -162,8 +162,8 @@ export default function CourtIntelligencePage() {
           <div
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             <SignalIcon className="h-3.5 w-3.5 animate-pulse" />
@@ -201,8 +201,8 @@ export default function CourtIntelligencePage() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                 isDark
-                  ? "bg-[#1f7a58]/20 text-[#3ca37c]"
-                  : "bg-[#156145]/10 text-[#156145]"
+                  ? "bg-[#477894]/20 text-[#7fb8db]"
+                  : "bg-[#12202b]/10 text-[#12202b]"
               }`}
             >
               <CheckCircleIcon className="h-4 w-4" />
@@ -222,7 +222,7 @@ export default function CourtIntelligencePage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white">
                     <BuildingLibraryIcon className="h-4 w-4" />
                   </div>
                   <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">
@@ -239,7 +239,7 @@ export default function CourtIntelligencePage() {
               </div>
               <div className="mt-4 pt-3 border-t border-current/10 text-[11px] font-mono flex items-center justify-between">
                 <span>Hall 14 Feed</span>
-                <span className="text-[#1f7a58] font-semibold">LIVE</span>
+                <span className="text-[#477894] font-semibold">LIVE</span>
               </div>
             </motion.div>
 
@@ -254,7 +254,7 @@ export default function CourtIntelligencePage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white">
                     <BellAlertIcon className="h-4 w-4" />
                   </div>
                   <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">
@@ -286,13 +286,13 @@ export default function CourtIntelligencePage() {
               transition={{ duration: 0.45, delay: 0.24 }}
               className={`rounded-2xl border p-5 flex flex-col justify-between ${
                 isDark
-                  ? "border-[#1f7a58]/50 bg-[#1f7a58]/10"
-                  : "border-[#156145]/35 bg-[#156145]/[0.06]"
+                  ? "border-[#477894]/50 bg-[#477894]/10"
+                  : "border-[#12202b]/35 bg-[#12202b]/[0.06]"
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white">
                     <CpuChipIcon className="h-4 w-4" />
                   </div>
                   <span className="text-[10px] font-mono uppercase tracking-widest opacity-70">
@@ -317,7 +317,7 @@ export default function CourtIntelligencePage() {
                 <Link
                   href="/workspace"
                   className={`inline-flex items-center gap-1 ${
-                    isDark ? "text-[#3ca37c]" : "text-[#156145]"
+                    isDark ? "text-[#7fb8db]" : "text-[#12202b]"
                   }`}
                 >
                   <span>View</span>
@@ -335,8 +335,8 @@ export default function CourtIntelligencePage() {
             <div
               className={`px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3 ${
                 isDark
-                  ? "border-[#2a2b28] bg-[#141513]"
-                  : "border-[#e4e1d6] bg-[#f0eee6]"
+                  ? "border-white/15 bg-[#091118]"
+                  : "border-white/70 bg-white/60"
               }`}
             >
               <div className="flex items-center gap-2.5">
@@ -360,7 +360,7 @@ export default function CourtIntelligencePage() {
                 <button
                   type="button"
                   onClick={advancePrimaryHall}
-                  className="rounded-lg bg-[#156145] hover:bg-[#114f38] text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+                  className="rounded-lg bg-[#12202b] hover:bg-[#38627a] text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
                 >
                   Next Item &rarr;
                 </button>
@@ -378,7 +378,7 @@ export default function CourtIntelligencePage() {
                       isYourTurn
                         ? isDark
                           ? "border-emerald-400 bg-emerald-500/15"
-                          : "border-[#156145] bg-[#156145]/10"
+                          : "border-[#12202b] bg-[#12202b]/10"
                         : isYourNext
                           ? isDark
                             ? "border-amber-400/60 bg-amber-500/10"
@@ -397,7 +397,7 @@ export default function CourtIntelligencePage() {
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                               isYourTurn
-                                ? "bg-[#156145] text-white"
+                                ? "bg-[#12202b] text-white"
                                 : isYourNext
                                   ? "bg-amber-500 text-black"
                                   : isDark
@@ -429,7 +429,7 @@ export default function CourtIntelligencePage() {
                             </p>
                             <p
                               className={`text-lg font-bold font-mono ${
-                                isDark ? "text-[#3ca37c]" : "text-[#156145]"
+                                isDark ? "text-[#7fb8db]" : "text-[#12202b]"
                               }`}
                             >
                               #{hall.yourItem}
@@ -469,7 +469,7 @@ export default function CourtIntelligencePage() {
                   Connected to Your AI Workspace
                 </h3>
               </div>
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white shrink-0">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white shrink-0">
                 <DocumentTextIcon className="h-4 w-4" />
               </div>
             </div>
@@ -487,8 +487,8 @@ export default function CourtIntelligencePage() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-semibold">Workspace Sync Status</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1f7a58]">
-                  <span className="h-2 w-2 rounded-full bg-[#1f7a58]" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#477894]">
+                  <span className="h-2 w-2 rounded-full bg-[#477894]" />
                   Active Link
                 </span>
               </div>
@@ -513,7 +513,7 @@ export default function CourtIntelligencePage() {
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <Link
                 href="/workspace"
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#156145] hover:bg-[#114f38] text-white px-4 py-2.5 text-xs font-semibold transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#12202b] hover:bg-[#38627a] text-white px-4 py-2.5 text-xs font-semibold transition-colors"
               >
                 <span>Open Workspace</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />

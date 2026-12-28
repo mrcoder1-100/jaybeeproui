@@ -48,7 +48,7 @@ export function VenomThemeTransition({
               duration: 0.85,
               ease: [0.32, 0, 0.2, 1],
             }}
-            className="absolute inset-0 bg-[#101110]"
+            className="absolute inset-0 bg-transparent"
             style={{
               boxShadow: "inset 0 0 120px rgba(0,0,0,0.95)",
             }}

@@ -77,8 +77,8 @@ export function StressBusterHub({ isDark, onClose }: StressBusterHubProps) {
   const [active, setActive] = useState<StressActivityId | null>(null);
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   return (
     <div className="w-full max-w-5xl mx-auto">
@@ -88,8 +88,8 @@ export function StressBusterHub({ isDark, onClose }: StressBusterHubProps) {
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] mb-3 ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             JAYBEE &middot; Stress Buster
@@ -109,8 +109,8 @@ export function StressBusterHub({ isDark, onClose }: StressBusterHubProps) {
             aria-label="Return to Workspace"
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors ${
               isDark
-                ? "border-[#2a2b28] bg-[#181917] hover:bg-white/10"
-                : "border-[#e4e1d6] bg-[#fbfaf6] hover:bg-black/5"
+                ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                : "border-white/70 bg-white/95 backdrop-blur-xl hover:bg-black/5"
             }`}
           >
             <XMarkIcon className="h-4 w-4" />
@@ -146,7 +146,7 @@ export function StressBusterHub({ isDark, onClose }: StressBusterHubProps) {
                 type="button"
                 onClick={() => setActive(act.id)}
                 className={`group text-left rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer ${surface} ${
-                  isDark ? "hover:border-[#1f7a58]" : "hover:border-[#156145]"
+                  isDark ? "hover:border-[#477894]" : "hover:border-[#12202b]"
                 }`}
               >
                 <div>
@@ -170,7 +170,7 @@ export function StressBusterHub({ isDark, onClose }: StressBusterHubProps) {
                   <p className="mt-1 text-xs opacity-65">{act.subtitle}</p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-current/10 flex items-center gap-1.5 text-xs font-semibold text-[#156145] dark:text-[#3ca37c]">
+                <div className="mt-6 pt-3 border-t border-current/10 flex items-center gap-1.5 text-xs font-semibold text-[#12202b] dark:text-[#7fb8db]">
                   <span>Open</span>
                   <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>

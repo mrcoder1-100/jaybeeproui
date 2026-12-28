@@ -15,8 +15,8 @@ interface PaintYourMoodProps {
 }
 
 const PALETTE = [
-  "#156145",
-  "#191a18",
+  "#12202b",
+  "#12202b",
   "#e53e3e",
   "#dd6b20",
   "#ecc94b",
@@ -31,7 +31,7 @@ const BRUSH_SIZES = [3, 7, 14, 24];
 
 export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [color, setColor] = useState("#156145");
+  const [color, setColor] = useState("#12202b");
   const [brushSize, setBrushSize] = useState(7);
   const [isEraser, setIsEraser] = useState(false);
   const [drawing, setDrawing] = useState(false);
@@ -41,7 +41,7 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
 
-  const bgFill = isDark ? "#101110" : "#ffffff";
+  const bgFill = isDark ? "#13222e" : "#ffffff";
 
   const syncHistoryFlags = () => {
     setCanUndo(historyIdxRef.current > 0);
@@ -152,13 +152,13 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   const toolBtn = `rounded-xl border p-2 cursor-pointer transition-colors disabled:opacity-35 ${
     isDark
-      ? "border-[#2a2b28] hover:bg-white/10"
-      : "border-[#e4e1d6] hover:bg-black/5"
+      ? "border-white/15 hover:bg-white/10"
+      : "border-white/70 hover:bg-black/5"
   }`;
 
   return (
@@ -169,8 +169,8 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
           onClick={onExit}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
             type="button"
             onClick={handleSaveImage}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-white cursor-pointer ${
-              isDark ? "bg-[#1f7a58]" : "bg-[#156145]"
+              isDark ? "bg-[#477894]" : "bg-[#12202b]"
             }`}
           >
             <ArrowDownTrayIcon className="h-3.5 w-3.5" />
@@ -232,7 +232,7 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
               style={{ backgroundColor: c }}
               className={`h-6 w-6 rounded-full border cursor-pointer transition-transform ${
                 !isEraser && color === c
-                  ? "scale-125 ring-2 ring-[#156145] ring-offset-2"
+                  ? "scale-125 ring-2 ring-[#12202b] ring-offset-2"
                   : "border-black/20"
               }`}
             />
@@ -246,8 +246,8 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
                   ? "bg-white text-black border-white"
                   : "bg-black text-white border-black"
                 : isDark
-                  ? "border-[#2a2b28]"
-                  : "border-[#e4e1d6]"
+                  ? "border-white/15"
+                  : "border-white/70"
             }`}
           >
             Eraser
@@ -263,10 +263,10 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
               onClick={() => setBrushSize(sz)}
               className={`flex h-7 w-7 items-center justify-center rounded-lg border cursor-pointer ${
                 brushSize === sz
-                  ? "border-[#156145] bg-[#156145]/15"
+                  ? "border-[#12202b] bg-[#12202b]/15"
                   : isDark
-                    ? "border-[#2a2b28]"
-                    : "border-[#e4e1d6]"
+                    ? "border-white/15"
+                    : "border-white/70"
               }`}
             >
               <span
@@ -281,7 +281,7 @@ export function PaintYourMood({ isDark, onExit }: PaintYourMoodProps) {
       {/* Digital Canvas */}
       <div
         className={`h-[360px] w-full overflow-hidden rounded-2xl border ${
-          isDark ? "border-[#2a2b28]" : "border-[#e4e1d6]"
+          isDark ? "border-white/15" : "border-white/70"
         }`}
       >
         <canvas

@@ -63,11 +63,11 @@ export function JaybeeIntroAnimation({
   }, [onComplete]);
 
   const cardSurface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec] shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18] shadow-[0_12px_40px_rgba(25,26,24,0.06)]";
+    ? "bg-[#13222e] border-white/15 text-[#edf3f7] shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+    : "bg-white/85 border-white/75 text-[#12202b] shadow-[0_12px_40px_rgba(44,82,108,0.16)]";
 
-  const mutedBar = isDark ? "bg-white/20" : "bg-[#191a18]/12";
-  const accentColor = isDark ? "#1f7a58" : "#156145";
+  const mutedBar = isDark ? "bg-white/20" : "bg-[#477894]/18";
+  const accentColor = isDark ? "#679ec0" : "#477894";
 
   // Emblem vertical offset by phase
   const emblemY = phase === 4 ? -45 : 0;
@@ -91,8 +91,8 @@ export function JaybeeIntroAnimation({
               exit={{ opacity: 0 }}
               transition={{ duration: 1.35, delay: doc.delay, ease: "easeInOut" }}
               className={`absolute z-10 flex h-11 w-9 items-center justify-center rounded-lg border ${isDark
-                ? "bg-black border-white/25 text-white"
-                : "bg-white border-black/20 text-black shadow-md"
+                ? "bg-[#13222e] border-white/25 text-white"
+                : "bg-white border-white/80 text-[#12202b] shadow-md"
                 }`}
             >
               <DocumentTextIcon className="h-5 w-5" />
@@ -213,8 +213,8 @@ export function JaybeeIntroAnimation({
           }
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
           className={`relative flex h-48 w-48 sm:h-52 sm:w-52 items-center justify-center rounded-full border transition-colors duration-300 ${isDark
-            ? "bg-black border-white/25 shadow-[0_0_50px_rgba(255,255,255,0.08)]"
-            : "bg-white border-black/15 shadow-[0_18px_50px_rgba(0,0,0,0.08)]"
+            ? "bg-[#12202b] border-[#477894]/40 shadow-[0_0_50px_rgba(157,133,255,0.2)]"
+            : "bg-white border-white/80 shadow-[0_18px_50px_rgba(20,12,46,0.2)]"
             }`}
         >
           {/* Crisp SVG Scales Emblem [ | ] — Iron Man Suit Piece-by-Piece Formation */}
@@ -494,7 +494,7 @@ export function JaybeeIntroAnimation({
             </h1>
             <div
               className={`mx-auto my-3 h-[2px] w-36 rounded-full ${
-                isDark ? "bg-white/30" : "bg-black/20"
+                isDark ? "bg-[#477894]/45" : "bg-[#12202b]/30"
               }`}
             />
             <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase opacity-75">

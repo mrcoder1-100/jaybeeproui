@@ -67,8 +67,8 @@ export function LandingHero({ isDark }: LandingHeroProps) {
   return (
     <section
       aria-label="JAYBEE Introduction"
-      className={`relative h-screen w-full flex flex-col items-center justify-between overflow-hidden transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+      className={`relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-transparent transition-colors duration-300 ${
+        isDark ? "text-[#edf3f7]" : "text-[#12202b]"
       }`}
     >
       {/* Crisp Vector React + Framer Motion Intro Animation */}
@@ -93,8 +93,8 @@ export function LandingHero({ isDark }: LandingHeroProps) {
               aria-label="Scroll down to Home"
               className={`group flex flex-col items-center gap-1 text-[11px] font-medium tracking-[0.2em] uppercase cursor-pointer transition-colors ${
                 isDark
-                  ? "text-white/75 hover:text-white"
-                  : "text-black/70 hover:text-black"
+                  ? "text-[#edf3f7]/80 hover:text-white"
+                  : "text-[#12202b]/75 hover:text-[#12202b]"
               }`}
             >
               <span>Scroll</span>
@@ -105,10 +105,10 @@ export function LandingHero({ isDark }: LandingHeroProps) {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className={`flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-md ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full border ${
                   isDark
-                    ? "border-white/25 bg-black/50"
-                    : "border-black/20 bg-white/70"
+                    ? "border-white/25 bg-[#13222e] text-white"
+                    : "border-[#12202b]/20 bg-[#e6eff5] text-[#12202b]"
                 }`}
               >
                 <ChevronDownIcon className="h-3.5 w-3.5" />

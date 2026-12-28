@@ -18,7 +18,7 @@ export default function TestimonialsPage() {
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks

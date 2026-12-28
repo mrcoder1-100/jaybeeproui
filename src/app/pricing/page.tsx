@@ -62,7 +62,7 @@ export default function PricingPage() {
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden px-6 py-10 transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="hourglass" rightMotif="contract" />
@@ -145,11 +145,11 @@ export default function PricingPage() {
                 className={`w-full rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   plan.highlighted
                     ? isDark
-                      ? "bg-[#1f7a58] text-white hover:bg-[#196649]"
-                      : "bg-[#156145] text-white hover:bg-[#114f38]"
+                      ? "bg-[#477894] text-white hover:bg-[#38627a]"
+                      : "bg-[#12202b] text-white hover:bg-[#38627a]"
                     : isDark
-                      ? "border border-[#2a2b28] hover:bg-[#1f7a58] hover:text-white"
-                      : "border border-[#dcd9cd] hover:bg-[#156145] hover:text-white"
+                      ? "border border-white/15 hover:bg-[#477894] hover:text-white"
+                      : "border border-[#dcd9cd] hover:bg-[#12202b] hover:text-white"
                 }`}
               >
                 {selectedPlan === plan.name

@@ -34,10 +34,10 @@ export function AppNavbar({
 
   return (
     <header
-      className={`relative z-30 mx-auto w-full max-w-6xl rounded-2xl border px-5 sm:px-6 py-3.5 flex items-center justify-between transition-colors ${
+      className={`relative z-30 mx-auto w-full max-w-6xl rounded-3xl border px-5 sm:px-6 py-3.5 flex items-center justify-between backdrop-blur-2xl transition-colors ${
         isDark
-          ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-          : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]"
+          ? "bg-[#13222e]/75 border-white/15 text-[#edf3f7] shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+          : "bg-white/65 border-white/75 text-[#12202b] shadow-[0_12px_36px_rgba(44,82,108,0.12)]"
       } ${className}`}
     >
       <Link
@@ -47,7 +47,7 @@ export function AppNavbar({
       >
         <div
           className={`flex h-9 w-9 items-center justify-center rounded-xl font-bold text-sm tracking-wider text-white ${
-            isDark ? "bg-[#1f7a58]" : "bg-[#156145]"
+            isDark ? "bg-[#5c92b3]" : "bg-[#477894]"
           }`}
         >
           AP
@@ -69,11 +69,11 @@ export function AppNavbar({
               className={`text-sm font-medium transition-colors ${
                 isActive
                   ? isDark
-                    ? "text-[#3ca37c] font-semibold"
-                    : "text-[#156145] font-semibold"
+                    ? "text-[#7fb8db] font-semibold"
+                    : "text-[#12202b] font-semibold"
                   : isDark
-                    ? "text-white/70 hover:text-white"
-                    : "text-black/70 hover:text-black"
+                    ? "text-white/75 hover:text-white"
+                    : "text-[#12202b]/70 hover:text-[#12202b]"
               }`}
             >
               {item.label}
@@ -99,8 +99,8 @@ export function AppNavbar({
           onClick={onNavigate}
           className={`rounded-xl px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors text-white ${
             isDark
-              ? "bg-[#1f7a58] hover:bg-[#196649]"
-              : "bg-[#156145] hover:bg-[#114f38]"
+              ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+              : "bg-[#477894] hover:bg-[#38627a]"
           }`}
         >
           Register

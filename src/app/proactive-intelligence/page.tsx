@@ -123,15 +123,15 @@ export default function ProactiveIntelligencePage() {
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
-  const muted = isDark ? "text-white/65" : "text-[#191a18]/65";
-  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-[#f0eee6]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
+  const muted = isDark ? "text-white/65" : "text-[#12202b]/65";
+  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-white/60";
 
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="strategyChess" rightMotif="sword" />
@@ -153,11 +153,11 @@ export default function ProactiveIntelligencePage() {
               className="relative h-20 w-20 flex items-center justify-center"
             >
               <div
-                className="absolute inset-0 rounded-full border border-[#1f7a58]/40"
+                className="absolute inset-0 rounded-full border border-[#477894]/40"
                 style={{ transform: "rotateX(65deg)" }}
               />
               <div
-                className="absolute inset-1 rounded-full border border-[#156145]/30"
+                className="absolute inset-1 rounded-full border border-[#12202b]/30"
                 style={{ transform: "rotateY(65deg)" }}
               />
               <motion.div
@@ -171,7 +171,7 @@ export default function ProactiveIntelligencePage() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#156145] text-white shadow-lg shadow-[#156145]/35"
+                className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#12202b] text-white shadow-lg shadow-[#12202b]/35"
               >
                 <SparklesIcon className="h-6 w-6" />
               </motion.div>
@@ -184,8 +184,8 @@ export default function ProactiveIntelligencePage() {
             transition={{ duration: 0.5 }}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             <SparklesIcon className="h-3.5 w-3.5" />
@@ -209,8 +209,8 @@ export default function ProactiveIntelligencePage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className={`rounded-2xl border px-6 py-4 font-editorial text-lg sm:text-xl italic shadow-sm ${
               isDark
-                ? "border-[#1f7a58]/40 bg-[#1f7a58]/10 text-[#f3f2ec]"
-                : "border-[#156145]/25 bg-[#156145]/[0.06] text-[#191a18]"
+                ? "border-[#477894]/40 bg-[#477894]/10 text-[#edf3f7]"
+                : "border-[#12202b]/25 bg-[#12202b]/[0.06] text-[#12202b]"
             }`}
           >
             &ldquo;You don&apos;t have to ask every time what you need. Upload
@@ -228,7 +228,7 @@ export default function ProactiveIntelligencePage() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-current/10">
             <div className="flex items-center gap-3.5">
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#156145] text-white shrink-0">
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#12202b] text-white shrink-0">
                 <SpeakerWaveIcon className="h-6 w-6" />
                 {isSpeaking && (
                   <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-emerald-400 animate-ping" />
@@ -266,7 +266,7 @@ export default function ProactiveIntelligencePage() {
                           }
                         : { duration: 0.2 }
                     }
-                    className="w-1 rounded-full bg-[#1f7a58]"
+                    className="w-1 rounded-full bg-[#477894]"
                   />
                 ))}
               </div>
@@ -366,17 +366,17 @@ export default function ProactiveIntelligencePage() {
             <div
               className={`rounded-2xl border p-5 flex flex-col justify-between ${
                 isDark
-                  ? "border-[#1f7a58]/50 bg-[#1f7a58]/10"
-                  : "border-[#156145]/30 bg-[#156145]/[0.06]"
+                  ? "border-[#477894]/50 bg-[#477894]/10"
+                  : "border-[#12202b]/30 bg-[#12202b]/[0.06]"
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#156145] dark:text-[#3ca37c]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#12202b] dark:text-[#7fb8db]">
                     <BoltIcon className="h-4 w-4" />
                     <span>After JAYBEE Proactive AI</span>
                   </span>
-                  <span className="rounded-full bg-[#156145] text-white px-2.5 py-0.5 text-[11px] font-semibold">
+                  <span className="rounded-full bg-[#12202b] text-white px-2.5 py-0.5 text-[11px] font-semibold">
                     11 sec &middot; Everything Ready
                   </span>
                 </div>
@@ -386,7 +386,7 @@ export default function ProactiveIntelligencePage() {
                   <motion.div
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 2.2, repeat: Infinity }}
-                    className="rounded-xl bg-[#156145] text-white px-3.5 py-3 text-xs font-semibold shrink-0 shadow-sm"
+                    className="rounded-xl bg-[#12202b] text-white px-3.5 py-3 text-xs font-semibold shrink-0 shadow-sm"
                   >
                     1 Upload
                   </motion.div>
@@ -394,7 +394,7 @@ export default function ProactiveIntelligencePage() {
                   <motion.div
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 1.4, repeat: Infinity }}
-                    className="text-[#156145] dark:text-[#3ca37c] font-bold text-sm"
+                    className="text-[#12202b] dark:text-[#7fb8db] font-bold text-sm"
                   >
                     &rarr;
                   </motion.div>
@@ -417,11 +417,11 @@ export default function ProactiveIntelligencePage() {
                         }}
                         className={`rounded-lg border px-2.5 py-1.5 flex items-center gap-1.5 ${
                           isDark
-                            ? "border-[#1f7a58]/40 bg-black/30 text-white"
-                            : "border-[#156145]/25 bg-white text-[#191a18]"
+                            ? "border-[#477894]/40 bg-black/30 text-white"
+                            : "border-[#12202b]/25 bg-white text-[#12202b]"
                         }`}
                       >
-                        <CheckCircleIcon className="h-3.5 w-3.5 text-[#1f7a58] shrink-0" />
+                        <CheckCircleIcon className="h-3.5 w-3.5 text-[#477894] shrink-0" />
                         <span>{tag}</span>
                       </motion.div>
                     ))}
@@ -432,7 +432,7 @@ export default function ProactiveIntelligencePage() {
               <div className="mt-5 space-y-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className={muted}>Advocate peace of mind</span>
-                  <span className="font-semibold text-[#156145] dark:text-[#3ca37c]">
+                  <span className="font-semibold text-[#12202b] dark:text-[#7fb8db]">
                     100% Ready for Court
                   </span>
                 </div>
@@ -441,7 +441,7 @@ export default function ProactiveIntelligencePage() {
                     initial={{ width: "0%" }}
                     animate={{ width: "100%" }}
                     transition={{ duration: 1.8, ease: "easeOut" }}
-                    className="h-full rounded-full bg-[#156145]"
+                    className="h-full rounded-full bg-[#12202b]"
                   />
                 </div>
               </div>
@@ -506,16 +506,16 @@ export default function ProactiveIntelligencePage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className={`lg:col-span-7 rounded-3xl border p-6 flex flex-col justify-between ${
               isDark
-                ? "bg-[#181917] border-[#1f7a58]/60"
-                : "bg-[#fbfaf6] border-[#156145]/40"
+                ? "bg-[#13222e]/80 backdrop-blur-xl border-[#477894]/60"
+                : "bg-white/95 backdrop-blur-xl border-[#12202b]/40"
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="rounded-full bg-[#156145] text-white px-3 py-1 text-[10px] font-semibold uppercase tracking-widest">
+                <span className="rounded-full bg-[#12202b] text-white px-3 py-1 text-[10px] font-semibold uppercase tracking-widest">
                   JAYBEE Proactive AI
                 </span>
-                <span className="text-xs font-semibold text-[#1f7a58]">
+                <span className="text-xs font-semibold text-[#477894]">
                   1 Upload &rarr; Everything Ready
                 </span>
               </div>
@@ -541,13 +541,13 @@ export default function ProactiveIntelligencePage() {
                         isDark ? "border-white/10" : "border-black/10"
                       }`}
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#156145] text-white shrink-0">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#12202b] text-white shrink-0">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div>
                         <p className="text-xs font-semibold flex items-center gap-1.5">
                           <span>{item.title}</span>
-                          <CheckCircleIcon className="h-3.5 w-3.5 text-[#1f7a58]" />
+                          <CheckCircleIcon className="h-3.5 w-3.5 text-[#477894]" />
                         </p>
                         <p className={`text-[11px] mt-0.5 ${muted}`}>
                           {item.desc}

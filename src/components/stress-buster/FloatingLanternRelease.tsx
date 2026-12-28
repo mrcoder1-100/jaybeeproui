@@ -61,8 +61,8 @@ export function FloatingLanternRelease({
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   return (
     <div className={`rounded-3xl border p-6 sm:p-8 ${surface}`}>
@@ -72,8 +72,8 @@ export function FloatingLanternRelease({
           onClick={onExit}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -85,12 +85,12 @@ export function FloatingLanternRelease({
           onClick={() => setSoundOn((s) => !s)}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           {soundOn ? (
-            <SpeakerWaveIcon className="h-4 w-4 text-[#1f7a58]" />
+            <SpeakerWaveIcon className="h-4 w-4 text-[#477894]" />
           ) : (
             <SpeakerXMarkIcon className="h-4 w-4 opacity-60" />
           )}
@@ -109,7 +109,7 @@ export function FloatingLanternRelease({
       </div>
 
       {/* Peaceful Night-Sky Scene */}
-      <div className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-[#2a2b28] bg-gradient-to-b from-[#0b1021] via-[#121933] to-[#1a223f] text-white flex flex-col items-center justify-end p-6">
+      <div className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#0b1021] via-[#121933] to-[#1a223f] text-white flex flex-col items-center justify-end p-6">
         {/* Twinkling Stars */}
         {STARS.map((star, idx) => (
           <motion.span

@@ -61,11 +61,11 @@ export function JaybeeIntroAnimation({
   }, [onComplete]);
 
   const cardSurface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec] shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18] shadow-[0_12px_40px_rgba(25,26,24,0.06)]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7] shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b] shadow-[0_12px_40px_rgba(25,26,24,0.06)]";
 
-  const mutedBar = isDark ? "bg-white/20" : "bg-[#191a18]/12";
-  const accentColor = isDark ? "#1f7a58" : "#156145";
+  const mutedBar = isDark ? "bg-white/20" : "bg-[#12202b]/12";
+  const accentColor = isDark ? "#477894" : "#12202b";
 
   // Emblem vertical offset by phase
   const emblemY = phase === 3 ? -95 : phase === 4 ? -45 : 0;

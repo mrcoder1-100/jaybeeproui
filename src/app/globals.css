@@ -2,27 +2,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f5f4ee;
-  --foreground: #191a18;
-  --surface: #fbfaf6;
-  --sidebar: #1b1c1a;
-  --accent: #156145;
-  --border-warm: #e4e1d6;
+  --background: #d8e4ec;
+  --foreground: #12202b;
+  --surface: rgba(255, 255, 255, 0.76);
+  --sidebar: #13222e;
+  --accent: #477894;
+  --border-warm: rgba(255, 255, 255, 0.6);
 }
 
 .dark {
-  --background: #101110;
-  --foreground: #f3f2ec;
-  --surface: #181917;
-  --sidebar: #141513;
-  --accent: #1f7a58;
-  --border-warm: #2a2b28;
+  --background: #0d1720;
+  --foreground: #edf3f7;
+  --surface: rgba(20, 34, 46, 0.78);
+  --sidebar: #091118;
+  --accent: #679ec0;
+  --border-warm: rgba(145, 185, 210, 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -33,17 +33,22 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(155deg, #6893ab 0%, #94b5c8 34%, #cfdce5 72%, #e8eff4 100%) fixed;
+  color: #12202b;
+  font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background 0.3s ease, color 0.25s ease;
 }
 
-/* Editorial legal serif utility */
+.dark body {
+  background: linear-gradient(155deg, #0b141c 0%, #132433 44%, #1c3447 100%) fixed;
+  color: #edf3f7;
+}
+
+/* Clean modern geometric display heading */
 .font-editorial {
-  font-family: Georgia, "Times New Roman", Times, serif;
-  letter-spacing: -0.02em;
+  font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 /* Native View Transition for liquid/water-spread Dark & Light Mode toggle */

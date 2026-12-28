@@ -428,7 +428,7 @@ export function DiscussSection({
         handleFiles(e.dataTransfer.files);
       }}
       className={`relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-10 transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="torch" rightMotif="lectern" />
@@ -446,8 +446,8 @@ export function DiscussSection({
           }}
           className={`fixed left-5 top-5 z-40 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium text-white transition-colors cursor-pointer ${
             isDark
-              ? "bg-[#1f7a58] hover:bg-[#196649]"
-              : "bg-[#156145] hover:bg-[#114f38]"
+              ? "bg-[#477894] hover:bg-[#38627a]"
+              : "bg-[#12202b] hover:bg-[#38627a]"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -538,11 +538,11 @@ export function DiscussSection({
               className={`w-full max-w-[620px] rounded-2xl border p-3.5 transition-colors ${
                 isDark
                   ? isDragging
-                    ? "border-[#1f7a58] bg-[#181917] shadow-2xl"
-                    : "border-[#2a2b28] bg-[#181917] shadow-xl"
+                    ? "border-[#477894] bg-[#13222e]/80 backdrop-blur-xl shadow-2xl"
+                    : "border-white/15 bg-[#13222e]/80 backdrop-blur-xl shadow-xl"
                   : isDragging
-                    ? "border-[#156145] bg-[#fbfaf6] shadow-xl"
-                    : "border-[#e4e1d6] bg-[#fbfaf6] shadow-[0_20px_60px_rgba(25,26,24,0.08)]"
+                    ? "border-[#12202b] bg-white/95 backdrop-blur-xl shadow-xl"
+                    : "border-white/70 bg-white/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(25,26,24,0.08)]"
               }`}
             >
               {/* Messages Area */}
@@ -656,8 +656,8 @@ export function DiscussSection({
                   type="submit"
                   className={`inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-all cursor-pointer shrink-0 ${
                     isDark
-                      ? "bg-[#1f7a58] hover:bg-[#196649]"
-                      : "bg-[#156145] hover:bg-[#114f38]"
+                      ? "bg-[#477894] hover:bg-[#38627a]"
+                      : "bg-[#12202b] hover:bg-[#38627a]"
                   }`}
                 >
                   <span>Send</span>

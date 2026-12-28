@@ -40,15 +40,15 @@ const INITIAL_WA_MESSAGES: WaMessage[] = [
 
 function JaybeeWaAvatar() {
   return (
-    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f4ee] border border-white/20 shrink-0">
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-transparent border border-white/20 shrink-0">
       <svg viewBox="0 0 160 160" className="h-7 w-7" fill="none">
-        <circle cx="80" cy="28" r="9" fill="#156145" />
+        <circle cx="80" cy="28" r="9" fill="#12202b" />
         <line
           x1="44"
           y1="48"
           x2="116"
           y2="48"
-          stroke="#191a18"
+          stroke="#12202b"
           strokeWidth="6"
           strokeLinecap="round"
         />
@@ -57,7 +57,7 @@ function JaybeeWaAvatar() {
           y1="48"
           x2="80"
           y2="132"
-          stroke="#191a18"
+          stroke="#12202b"
           strokeWidth="6"
           strokeLinecap="round"
         />
@@ -66,20 +66,20 @@ function JaybeeWaAvatar() {
           y1="132"
           x2="98"
           y2="132"
-          stroke="#191a18"
+          stroke="#12202b"
           strokeWidth="6"
           strokeLinecap="round"
         />
         <path
           d="M 62 62 H 46 V 114 H 62"
-          stroke="#191a18"
+          stroke="#12202b"
           strokeWidth="6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M 98 62 H 114 V 114 H 98"
-          stroke="#191a18"
+          stroke="#12202b"
           strokeWidth="6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -184,7 +184,7 @@ export default function WhatsappPage() {
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="legalNotice" rightMotif="deskLamp" />
@@ -205,8 +205,8 @@ export default function WhatsappPage() {
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-6 ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             <SparklesIcon className="h-3.5 w-3.5" />
@@ -229,8 +229,8 @@ export default function WhatsappPage() {
               onClick={() => setShowChat(true)}
               className={`inline-flex items-center gap-2.5 rounded-2xl px-9 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
                 isDark
-                  ? "bg-[#1f7a58] hover:bg-[#196649]"
-                  : "bg-[#156145] hover:bg-[#114f38]"
+                  ? "bg-[#477894] hover:bg-[#38627a]"
+                  : "bg-[#12202b] hover:bg-[#38627a]"
               }`}
             >
               <ChatBubbleLeftRightIcon className="h-4 w-4" />
@@ -247,10 +247,10 @@ export default function WhatsappPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="mt-12 mx-auto max-w-md rounded-3xl overflow-hidden border border-[#2a2b28] shadow-2xl"
+              className="mt-12 mx-auto max-w-md rounded-3xl overflow-hidden border border-white/15 shadow-2xl"
             >
               {/* WhatsApp Header */}
-              <div className="bg-[#156145] text-white px-4 py-3 flex items-center justify-between">
+              <div className="bg-[#12202b] text-white px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <JaybeeWaAvatar />
                   <div>
@@ -342,7 +342,7 @@ export default function WhatsappPage() {
                 <button
                   type="submit"
                   aria-label="Send WhatsApp message"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#156145] text-white hover:bg-[#196649] transition-colors cursor-pointer shrink-0"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#12202b] text-white hover:bg-[#38627a] transition-colors cursor-pointer shrink-0"
                 >
                   <PaperAirplaneIcon className="h-4 w-4" />
                 </button>

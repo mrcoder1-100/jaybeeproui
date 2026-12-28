@@ -109,16 +109,16 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
     : entries;
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   const inputCls = isDark
-    ? "border-[#2a2b28] bg-[#101110] text-[#f3f2ec] placeholder:text-white/40 focus:border-[#1f7a58]"
-    : "border-[#dcd9cd] bg-white text-[#191a18] placeholder:text-black/40 focus:border-[#156145]";
+    ? "border-white/15 bg-transparent text-[#edf3f7] placeholder:text-white/40 focus:border-[#477894]"
+    : "border-[#dcd9cd] bg-white text-[#12202b] placeholder:text-black/40 focus:border-[#12202b]";
 
   const accentBtn = isDark
-    ? "bg-[#1f7a58] hover:bg-[#196649] text-white"
-    : "bg-[#156145] hover:bg-[#114f38] text-white";
+    ? "bg-[#477894] hover:bg-[#38627a] text-white"
+    : "bg-[#12202b] hover:bg-[#38627a] text-white";
 
   return (
     <div className={`rounded-3xl border p-6 sm:p-8 ${surface}`}>
@@ -128,8 +128,8 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
           onClick={onExit}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -152,8 +152,8 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
           <div
             className={`rounded-2xl border p-4 flex items-center justify-between gap-3 ${
               isDark
-                ? "border-[#2a2b28] bg-[#101110]"
-                : "border-[#e4e1d6] bg-[#f5f4ee]"
+                ? "border-white/15 bg-transparent"
+                : "border-white/70 bg-transparent"
             }`}
           >
             <div>
@@ -168,7 +168,7 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
               title="Next prompt"
               className={`shrink-0 rounded-xl border p-2 cursor-pointer transition-colors ${
                 isDark
-                  ? "border-[#2a2b28] hover:bg-white/10"
+                  ? "border-white/15 hover:bg-white/10"
                   : "border-[#dcd9cd] bg-white hover:bg-black/5"
               }`}
             >
@@ -227,7 +227,7 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
             {filtered.length === 0 ? (
               <div
                 className={`rounded-2xl border p-6 text-center text-xs opacity-60 ${
-                  isDark ? "border-[#2a2b28]" : "border-[#e4e1d6]"
+                  isDark ? "border-white/15" : "border-white/70"
                 }`}
               >
                 {filterDate
@@ -240,8 +240,8 @@ export function DailyJournaling({ isDark, onExit }: DailyJournalingProps) {
                   key={entry.id}
                   className={`rounded-2xl border p-4 space-y-2 ${
                     isDark
-                      ? "border-[#2a2b28] bg-[#101110]"
-                      : "border-[#e4e1d6] bg-white"
+                      ? "border-white/15 bg-transparent"
+                      : "border-white/70 bg-white"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

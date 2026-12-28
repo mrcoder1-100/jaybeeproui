@@ -20,7 +20,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#f5f4ee] text-[#191a18] dark:bg-[#101110] dark:text-[#f3f2ec]">
+      <body className="min-h-full flex flex-col bg-transparent text-[#12202b] dark:text-[#edf3f7]">
         {children}
         <JaybeeGuideWidget />
       </body>

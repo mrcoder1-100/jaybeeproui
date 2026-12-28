@@ -97,7 +97,7 @@ function SvgCanvas({
 /** 1. Judge's Gavel & Sounding Block on Law Tome */
 function GavelInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 340" side={side}>
@@ -129,7 +129,7 @@ function GavelInk({ isDark, side, className }: MotifProps) {
 /** 2. Classical Courthouse Facade & Columns */
 function CourthouseInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 380" side={side}>
@@ -187,7 +187,7 @@ function TomeQuillInk({ isDark, side, className }: MotifProps) {
 /** 4. Wax-Sealed Legal Writ / Parchment Scroll */
 function ScrollSealInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 380" side={side}>
@@ -214,7 +214,7 @@ function ScrollSealInk({ isDark, side, className }: MotifProps) {
 /** 5. Upright Sword of Justice & Laurel Wreath */
 function SwordJusticeInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 420" side={side}>
@@ -309,8 +309,8 @@ function AdvocateBandInk({ isDark, side, className }: MotifProps) {
           <path d="M194 70 L218 146 L196 162 L208 204 L160 258" strokeWidth="1.7" />
           {/* Iconic Advocate Collar & Two White Bands */}
           <path d="M132 76 C142 92, 178 92, 188 76" strokeWidth="2" />
-          <path d="M154 92 L134 202 L154 210 L158 92 Z" strokeWidth="1.9" fill={isDark ? "#101110" : "#f5f4ee"} />
-          <path d="M166 92 L186 202 L166 210 L162 92 Z" strokeWidth="1.9" fill={isDark ? "#101110" : "#f5f4ee"} />
+          <path d="M154 92 L134 202 L154 210 L158 92 Z" strokeWidth="1.9" fill={isDark ? "#13222e" : "#dce7ee"} />
+          <path d="M166 92 L186 202 L166 210 L162 92 Z" strokeWidth="1.9" fill={isDark ? "#13222e" : "#dce7ee"} />
           {/* Fine stitching lines on bands */}
           <line x1="146" y1="104" x2="138" y2="196" strokeWidth="0.9" opacity="0.55" />
           <line x1="174" y1="104" x2="182" y2="196" strokeWidth="0.9" opacity="0.55" />
@@ -347,7 +347,7 @@ function SignetStampInk({ isDark, side, className }: MotifProps) {
 /** 10. Ornate Fountain Pen Nib (standalone, no document rectangle) */
 function FountainPenInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 360" side={side}>
@@ -387,10 +387,10 @@ function BriefcaseInk({ isDark, side, className }: MotifProps) {
           {/* Leather Straps & Brass Clasps */}
           <rect x="92" y="98" width="16" height="92" strokeWidth="1.6" fill={ink} fillOpacity="0.07" />
           <rect x="212" y="98" width="16" height="92" strokeWidth="1.6" fill={ink} fillOpacity="0.07" />
-          <rect x="89" y="152" width="22" height="18" rx="3" strokeWidth="1.8" fill={isDark ? "#101110" : "#f5f4ee"} />
-          <rect x="209" y="152" width="22" height="18" rx="3" strokeWidth="1.8" fill={isDark ? "#101110" : "#f5f4ee"} />
+          <rect x="89" y="152" width="22" height="18" rx="3" strokeWidth="1.8" fill={isDark ? "#13222e" : "#dce7ee"} />
+          <rect x="209" y="152" width="22" height="18" rx="3" strokeWidth="1.8" fill={isDark ? "#13222e" : "#dce7ee"} />
           {/* Center Lock */}
-          <rect x="148" y="148" width="24" height="22" rx="4" strokeWidth="1.8" fill={isDark ? "#101110" : "#f5f4ee"} />
+          <rect x="148" y="148" width="24" height="22" rx="4" strokeWidth="1.8" fill={isDark ? "#13222e" : "#dce7ee"} />
           <circle cx="160" cy="159" r="3" fill={ink} />
           <line x1="40" y1="268" x2="280" y2="268" strokeWidth="1.1" opacity="0.4" />
         </g>
@@ -504,7 +504,7 @@ function ClerkBellInk({ isDark, side, className }: MotifProps) {
 /** 16. Court Display Board / Cause List Stand */
 function CauseListInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 380" side={side}>
@@ -555,7 +555,7 @@ function StrategyChessInk({ isDark, side, className }: MotifProps) {
 /** 18. Dispatched Legal Notice Envelope & Wax Seal */
 function LegalNoticeInk({ isDark, side, className }: MotifProps) {
   const ink = isDark ? "#e8e6dc" : "#111210";
-  const bg = isDark ? "#101110" : "#f5f4ee";
+  const bg = isDark ? "#13222e" : "#dce7ee";
   return (
     <InkArtworkFrame side={side} className={className}>
       <SvgCanvas viewBox="0 0 320 320" side={side}>

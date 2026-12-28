@@ -120,7 +120,7 @@ export function LegalScaleArtwork({
           <circle cx="160" cy="28" r="2.2" fill={ink} />
 
           {/* Central Pivot Medallion */}
-          <circle cx="160" cy="102" r="8" strokeWidth="1.8" fill={isDark ? "#101110" : "#f5f4ee"} />
+          <circle cx="160" cy="102" r="8" strokeWidth="1.8" fill={isDark ? "#13222e" : "#dce7ee"} />
           <circle cx="160" cy="102" r="3" strokeWidth="1.4" fill={ink} />
         </g>
 

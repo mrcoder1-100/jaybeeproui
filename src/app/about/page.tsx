@@ -84,14 +84,14 @@ export default function AboutPage() {
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
-  const muted = isDark ? "text-white/65" : "text-[#191a18]/65";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
+  const muted = isDark ? "text-white/65" : "text-[#12202b]/65";
 
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="tome" rightMotif="ladyJustice" />
@@ -105,8 +105,8 @@ export default function AboutPage() {
           <span
             className={`inline-flex items-center rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             About AdvocatePro
@@ -132,7 +132,7 @@ export default function AboutPage() {
             defaultIndex={0}
             expandRatio={0.52}
             trigger="hover"
-            accentColor="#1f7a58"
+            accentColor="#477894"
             overlayColor="#0b0b0c"
             height={420}
             tilt={8}
@@ -149,7 +149,7 @@ export default function AboutPage() {
                 className={`rounded-3xl border p-6 space-y-3 ${surface}`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#156145] text-white">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white">
                     <Icon className="h-4 w-4" />
                   </div>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-55">

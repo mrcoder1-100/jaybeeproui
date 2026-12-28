@@ -33,17 +33,17 @@ export default function RegisterPage() {
   };
 
   const cardBg = isDark
-    ? "bg-[#181917] border-[#2a2b28]"
-    : "bg-[#fbfaf6] border-[#e4e1d6]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15"
+    : "bg-white/95 backdrop-blur-xl border-white/70";
 
   const inputCls = isDark
-    ? "border-[#2a2b28] bg-[#101110] text-[#f3f2ec] placeholder:text-white/40 focus:border-[#1f7a58]"
-    : "border-[#dcd9cd] bg-white text-[#191a18] placeholder:text-black/40 focus:border-[#156145]";
+    ? "border-white/15 bg-transparent text-[#edf3f7] placeholder:text-white/40 focus:border-[#477894]"
+    : "border-[#dcd9cd] bg-white text-[#12202b] placeholder:text-black/40 focus:border-[#12202b]";
 
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 flex flex-col justify-between transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks
@@ -58,8 +58,8 @@ export default function RegisterPage() {
           href="/#home-section"
           className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium transition-colors ${
             isDark
-              ? "border-[#2a2b28] hover:bg-[#1f7a58] hover:border-[#1f7a58] hover:text-white"
-              : "border-[#d8d5c9] bg-[#fbfaf6] hover:bg-[#156145] hover:border-[#156145] hover:text-white"
+              ? "border-white/15 hover:bg-[#477894] hover:border-[#477894] hover:text-white"
+              : "border-[#d8d5c9] bg-white/95 backdrop-blur-xl hover:bg-[#12202b] hover:border-[#12202b] hover:text-white"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -83,7 +83,7 @@ export default function RegisterPage() {
           <div className="flex items-center gap-3 mb-6">
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-xl font-bold text-xs tracking-wider text-white ${
-                isDark ? "bg-[#1f7a58]" : "bg-[#156145]"
+                isDark ? "bg-[#477894]" : "bg-[#12202b]"
               }`}
             >
               AP
@@ -101,8 +101,8 @@ export default function RegisterPage() {
               <div
                 className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${
                   isDark
-                    ? "bg-[#1f7a58]/20 text-[#3ca37c]"
-                    : "bg-[#156145]/10 text-[#156145]"
+                    ? "bg-[#477894]/20 text-[#7fb8db]"
+                    : "bg-[#12202b]/10 text-[#12202b]"
                 }`}
               >
                 <CheckCircleIcon className="h-6 w-6" />
@@ -121,8 +121,8 @@ export default function RegisterPage() {
                   href="/#home-section"
                   className={`flex-1 text-center rounded-xl py-2.5 text-xs font-semibold text-white transition-colors ${
                     isDark
-                      ? "bg-[#1f7a58] hover:bg-[#196649]"
-                      : "bg-[#156145] hover:bg-[#114f38]"
+                      ? "bg-[#477894] hover:bg-[#38627a]"
+                      : "bg-[#12202b] hover:bg-[#38627a]"
                   }`}
                 >
                   Continue to AdvocatePro
@@ -131,7 +131,7 @@ export default function RegisterPage() {
                   href="/login"
                   className={`rounded-xl border px-4 py-2.5 text-xs font-medium transition-colors ${
                     isDark
-                      ? "border-[#2a2b28] hover:bg-white/10"
+                      ? "border-white/15 hover:bg-white/10"
                       : "border-[#d8d5c9] hover:bg-black/5"
                   }`}
                 >
@@ -212,8 +212,8 @@ export default function RegisterPage() {
                   type="submit"
                   className={`w-full rounded-xl py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer ${
                     isDark
-                      ? "bg-[#1f7a58] hover:bg-[#196649]"
-                      : "bg-[#156145] hover:bg-[#114f38]"
+                      ? "bg-[#477894] hover:bg-[#38627a]"
+                      : "bg-[#12202b] hover:bg-[#38627a]"
                   }`}
                 >
                   Create Account
@@ -224,7 +224,7 @@ export default function RegisterPage() {
                 <span className="opacity-65">Already have an account?</span>
                 <Link
                   href="/login"
-                  className="font-semibold text-[#156145] dark:text-[#3ca37c] hover:underline"
+                  className="font-semibold text-[#12202b] dark:text-[#7fb8db] hover:underline"
                 >
                   Sign In
                 </Link>

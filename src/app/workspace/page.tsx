@@ -43,7 +43,7 @@ export default function WorkspacePage() {
     return (
       <main
         className={`min-h-screen w-full ${
-          isDark ? "bg-[#101110]" : "bg-[#f5f4ee]"
+          isDark ? "bg-transparent" : "bg-transparent"
         }`}
       />
     );
@@ -87,7 +87,7 @@ export default function WorkspacePage() {
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden flex transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <LegalArtwork
@@ -97,7 +97,7 @@ export default function WorkspacePage() {
         className="hidden xl:block fixed right-6 2xl:right-12 top-1/2 -translate-y-1/2 w-[180px] 2xl:w-[240px] z-0 opacity-80"
       />
       {/* Left Dark Sidebar */}
-      <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#1b1c1a] text-[#e8e7e1] border-r border-white/10 p-4">
+      <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#0d1720] text-[#e8e7e1] border-r border-white/10 p-4">
         <div>
           <div className="px-2 py-2 mb-5">
             <span className="text-sm font-semibold tracking-wide text-white">
@@ -116,7 +116,7 @@ export default function WorkspacePage() {
               <HomeIcon className="h-4 w-4" />
               <span>Home</span>
             </Link>
-            <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 bg-[#156145]/25 text-[#3ca37c] font-medium">
+            <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 bg-[#12202b]/25 text-[#7fb8db] font-medium">
               <CpuChipIcon className="h-4 w-4" />
               <span>AI Workspace</span>
             </div>
@@ -144,7 +144,7 @@ export default function WorkspacePage() {
         </div>
 
         <div className="border-t border-white/10 pt-3 px-2 flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#156145] text-[11px] font-bold text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#12202b] text-[11px] font-bold text-white">
             A
           </div>
           <div className="min-w-0">
@@ -161,16 +161,16 @@ export default function WorkspacePage() {
         <header
           className={`border-b px-6 py-3 flex items-center justify-between ${
             isDark
-              ? "border-[#2a2b28] bg-[#141513]"
-              : "border-[#e4e1d6] bg-[#f5f4ee]"
+              ? "border-white/15 bg-[#091118]"
+              : "border-white/70 bg-transparent"
           }`}
         >
           <Link
             href="/#home-section"
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-colors ${
               isDark
-                ? "bg-[#1f7a58] hover:bg-[#196649]"
-                : "bg-[#156145] hover:bg-[#114f38]"
+                ? "bg-[#477894] hover:bg-[#38627a]"
+                : "bg-[#12202b] hover:bg-[#38627a]"
             }`}
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -192,15 +192,15 @@ export default function WorkspacePage() {
           <div
             className={`w-full max-w-md rounded-3xl border p-8 text-center ${
               isDark
-                ? "bg-[#181917] border-[#2a2b28]"
-                : "bg-[#fbfaf6] border-[#e4e1d6]"
+                ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15"
+                : "bg-white/95 backdrop-blur-xl border-white/70"
             }`}
           >
             <div
               className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border ${
                 isDark
-                  ? "border-[#2a2b28] bg-[#101110] text-[#3ca37c]"
-                  : "border-[#e4e1d6] bg-[#f5f4ee] text-[#156145]"
+                  ? "border-white/15 bg-transparent text-[#7fb8db]"
+                  : "border-white/70 bg-transparent text-[#12202b]"
               }`}
             >
               <DocumentPlusIcon className="h-7 w-7" />
@@ -219,8 +219,8 @@ export default function WorkspacePage() {
               href="/discuss"
               className={`inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-xs font-semibold text-white transition-colors ${
                 isDark
-                  ? "bg-[#1f7a58] hover:bg-[#196649]"
-                  : "bg-[#156145] hover:bg-[#114f38]"
+                  ? "bg-[#477894] hover:bg-[#38627a]"
+                  : "bg-[#12202b] hover:bg-[#38627a]"
               }`}
             >
               <span>Start with JAYBEE</span>

@@ -213,13 +213,13 @@ export default function CaasPage() {
   };
 
   const cardBg = isDark
-    ? "bg-[#181917] border-[#2a2b28]"
-    : "bg-[#fbfaf6] border-[#e4e1d6]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15"
+    : "bg-white/95 backdrop-blur-xl border-white/70";
 
   return (
     <main
       className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="witnessStand" rightMotif="clerkBell" />
@@ -240,8 +240,8 @@ export default function CaasPage() {
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-6 ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             <SparklesIcon className="h-3.5 w-3.5" />
@@ -261,7 +261,7 @@ export default function CaasPage() {
 
           <p
             className={`mt-7 font-editorial text-xl sm:text-2xl font-normal tracking-tight ${
-              isDark ? "text-[#f3f2ec]" : "text-[#191a18]"
+              isDark ? "text-[#edf3f7]" : "text-[#12202b]"
             }`}
           >
             &ldquo;Don&apos;t just watch the demo videos &mdash; experience our
@@ -274,8 +274,8 @@ export default function CaasPage() {
               href="tel:1234512345"
               className={`inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
                 isDark
-                  ? "bg-[#1f7a58] hover:bg-[#196649]"
-                  : "bg-[#156145] hover:bg-[#114f38]"
+                  ? "bg-[#477894] hover:bg-[#38627a]"
+                  : "bg-[#12202b] hover:bg-[#38627a]"
               }`}
             >
               <PhoneIcon className="h-4 w-4" />
@@ -287,11 +287,11 @@ export default function CaasPage() {
               onClick={startInternetCall}
               className={`inline-flex items-center gap-2.5 rounded-2xl border px-8 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] cursor-pointer ${
                 isDark
-                  ? "border-[#2a2b28] bg-[#181917] hover:border-[#1f7a58]"
-                  : "border-[#d8d5c9] bg-[#fbfaf6] hover:border-[#156145]"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:border-[#477894]"
+                  : "border-[#d8d5c9] bg-white/95 backdrop-blur-xl hover:border-[#12202b]"
               }`}
             >
-              <GlobeAltIcon className="h-4 w-4 text-[#156145] dark:text-[#3ca37c]" />
+              <GlobeAltIcon className="h-4 w-4 text-[#12202b] dark:text-[#7fb8db]" />
               <span>Internet Call</span>
             </button>
           </div>
@@ -310,7 +310,7 @@ export default function CaasPage() {
             >
               <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-current/10">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#156145] text-white animate-pulse">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#12202b] text-white animate-pulse">
                     <PhoneIcon className="h-5 w-5" />
                   </div>
                   <div>
@@ -345,11 +345,11 @@ export default function CaasPage() {
                     className={`rounded-2xl border p-4 text-xs sm:text-sm leading-relaxed ${
                       line.speaker.startsWith("JAYBEE")
                         ? isDark
-                          ? "border-[#1f7a58]/40 bg-[#1f7a58]/10"
-                          : "border-[#156145]/25 bg-[#156145]/[0.06]"
+                          ? "border-[#477894]/40 bg-[#477894]/10"
+                          : "border-[#12202b]/25 bg-[#12202b]/[0.06]"
                         : isDark
-                          ? "border-[#2a2b28] bg-[#101110]"
-                          : "border-[#e4e1d6] bg-white"
+                          ? "border-white/15 bg-transparent"
+                          : "border-white/70 bg-white"
                     }`}
                   >
                     <p className="text-[10px] font-semibold uppercase tracking-widest opacity-60 mb-1">
@@ -366,8 +366,8 @@ export default function CaasPage() {
                   animate={{ opacity: 1 }}
                   className={`mt-5 rounded-xl border px-4 py-3 text-xs flex items-center gap-2 ${
                     isDark
-                      ? "border-[#1f7a58] bg-[#1f7a58]/15 text-[#3ca37c]"
-                      : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                      ? "border-[#477894] bg-[#477894]/15 text-[#7fb8db]"
+                      : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
                   }`}
                 >
                   <CheckCircleIcon className="h-4 w-4 shrink-0" />
@@ -395,12 +395,12 @@ export default function CaasPage() {
               <div
                 className={`rounded-[32px] border p-8 text-center shadow-2xl ${
                   isDark
-                    ? "bg-[#141513] border-[#2a2b28] text-[#f3f2ec]"
-                    : "bg-[#1b1c1a] border-[#2a2b28] text-[#f5f4ee]"
+                    ? "bg-[#091118] border-white/15 text-[#edf3f7]"
+                    : "bg-[#0d1720] border-white/15 text-[#dce7ee]"
                 }`}
               >
                 {/* Call Status & Timer */}
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3ca37c]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fb8db]">
                   AdvocatePro &middot; Internet Call
                 </p>
                 <p className="mt-1 text-xs text-white/60 font-mono">
@@ -420,7 +420,7 @@ export default function CaasPage() {
                           repeat: Infinity,
                           ease: "easeOut",
                         }}
-                        className="absolute inset-0 rounded-full border-2 border-[#3ca37c]"
+                        className="absolute inset-0 rounded-full border-2 border-[#7fb8db]"
                       />
                       <motion.span
                         animate={{ scale: [1, 1.7], opacity: [0.35, 0] }}
@@ -430,12 +430,12 @@ export default function CaasPage() {
                           repeat: Infinity,
                           ease: "easeOut",
                         }}
-                        className="absolute inset-0 rounded-full border border-[#1f7a58]"
+                        className="absolute inset-0 rounded-full border border-[#477894]"
                       />
                     </>
                   )}
 
-                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#156145] text-2xl font-bold tracking-wider text-white shadow-lg">
+                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#12202b] text-2xl font-bold tracking-wider text-white shadow-lg">
                     JB
                   </div>
                 </div>
@@ -446,11 +446,11 @@ export default function CaasPage() {
                     "Disconnected"
                   ) : isSpeaking ? (
                     <>
-                      <SpeakerWaveIcon className="h-3.5 w-3.5 text-[#3ca37c]" />
+                      <SpeakerWaveIcon className="h-3.5 w-3.5 text-[#7fb8db]" />
                       <span>Speaking...</span>
                     </>
                   ) : isListening ? (
-                    <span className="text-[#3ca37c]">Listening to you...</span>
+                    <span className="text-[#7fb8db]">Listening to you...</span>
                   ) : (
                     "Connected · Tap mic to speak"
                   )}
@@ -472,7 +472,7 @@ export default function CaasPage() {
                         aria-label={isListening ? "Mute Mic" : "Speak"}
                         className={`flex h-14 w-14 items-center justify-center rounded-full transition-all cursor-pointer ${
                           isListening
-                            ? "bg-[#156145] text-white ring-4 ring-[#3ca37c]/35 animate-pulse"
+                            ? "bg-[#12202b] text-white ring-4 ring-[#7fb8db]/35 animate-pulse"
                             : "bg-white/10 text-white hover:bg-white/20"
                         } disabled:opacity-40`}
                       >
@@ -511,7 +511,7 @@ export default function CaasPage() {
                   <div className="mt-7 flex items-center justify-center gap-3">
                     <Link
                       href="/pricing"
-                      className="rounded-xl bg-[#156145] hover:bg-[#196649] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+                      className="rounded-xl bg-[#12202b] hover:bg-[#38627a] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
                     >
                       View Pricing
                     </Link>

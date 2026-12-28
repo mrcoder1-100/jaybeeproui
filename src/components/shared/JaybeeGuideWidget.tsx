@@ -384,7 +384,7 @@ export function JaybeeGuideWidget() {
               width: spotlightRect.width,
               height: spotlightRect.height,
             }}
-            className="pointer-events-none fixed z-[60] rounded-2xl ring-4 ring-[#156145] shadow-[0_0_24px_rgba(21,97,69,0.55)]"
+            className="pointer-events-none fixed z-[60] rounded-2xl ring-4 ring-[#12202b] shadow-[0_0_24px_rgba(21,97,69,0.55)]"
           />
         )}
       </AnimatePresence>
@@ -396,10 +396,10 @@ export function JaybeeGuideWidget() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 rounded-full border border-[#156145]/40 bg-[#181917] text-white px-4 py-2 shadow-2xl text-xs"
+            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 rounded-full border border-[#12202b]/40 bg-[#13222e]/80 backdrop-blur-xl text-white px-4 py-2 shadow-2xl text-xs"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-semibold text-[#3ca37c]">
+            <span className="font-semibold text-[#7fb8db]">
               Step {tourStepNum}/8
             </span>
             <span className="opacity-85 max-w-[240px] sm:max-w-xs truncate">
@@ -425,11 +425,11 @@ export function JaybeeGuideWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-20 right-5 z-50 w-[330px] sm:w-[360px] rounded-2xl border border-[#e4e1d6] dark:border-[#2a2b28] bg-[#fbfaf6] dark:bg-[#181917] text-[#191a18] dark:text-[#f3f2ec] shadow-2xl overflow-hidden flex flex-col"
+            className="fixed bottom-20 right-5 z-50 w-[330px] sm:w-[360px] rounded-[28px] border border-white dark:border-[#12202b]/35 bg-white/95 dark:bg-[#13222e]/95 backdrop-blur-2xl text-[#12202b] dark:text-[#edf3f7] shadow-[0_24px_60px_rgba(5,10,25,0.42)] overflow-hidden flex flex-col"
           >
-            <div className="bg-[#156145] text-white px-4 py-3 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#477894] to-[#5e8fa9] text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#156145] font-bold text-[11px]">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#477894] font-bold text-[11px]">
                   AP
                 </div>
                 <div>
@@ -451,7 +451,7 @@ export function JaybeeGuideWidget() {
                     onClick={() => setReplyMode("voice")}
                     className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
                       replyMode === "voice"
-                        ? "bg-white text-[#156145]"
+                        ? "bg-white text-[#12202b]"
                         : "text-white/75 hover:text-white"
                     }`}
                   >
@@ -473,7 +473,7 @@ export function JaybeeGuideWidget() {
                     }}
                     className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
                       replyMode === "text"
-                        ? "bg-white text-[#156145]"
+                        ? "bg-white text-[#12202b]"
                         : "text-white/75 hover:text-white"
                     }`}
                   >
@@ -503,8 +503,8 @@ export function JaybeeGuideWidget() {
                   <div
                     className={`max-w-[85%] rounded-xl px-3 py-2 leading-relaxed ${
                       m.sender === "user"
-                        ? "bg-[#156145] text-white"
-                        : "bg-[#f0eee6] dark:bg-white/10"
+                        ? "bg-[#12202b] text-white"
+                        : "bg-white/60 dark:bg-white/10"
                     }`}
                   >
                     {m.text}
@@ -518,7 +518,7 @@ export function JaybeeGuideWidget() {
               <button
                 type="button"
                 onClick={() => handleSend(TOUR_PROMPT)}
-                className="w-full text-left rounded-xl border border-[#156145]/35 bg-[#156145]/10 hover:bg-[#156145]/15 px-3 py-2 text-[11px] font-medium text-[#156145] dark:text-[#3ca37c] flex items-center gap-2 cursor-pointer transition-colors"
+                className="w-full text-left rounded-xl border border-[#12202b]/35 bg-[#12202b]/10 hover:bg-[#12202b]/15 px-3 py-2 text-[11px] font-medium text-[#12202b] dark:text-[#7fb8db] flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <SparklesIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>
@@ -528,7 +528,7 @@ export function JaybeeGuideWidget() {
             </div>
 
             {replyMode === "voice" ? (
-              <div className="border-t border-[#e4e1d6] dark:border-[#2a2b28] px-3 py-3 flex flex-col items-center gap-2">
+              <div className="border-t border-white/70 dark:border-white/15 px-3 py-3 flex flex-col items-center gap-2">
                 <div className="flex items-center justify-center gap-3">
                   {micSupported ? (
                     <MicWaveformButton
@@ -568,13 +568,13 @@ export function JaybeeGuideWidget() {
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
                       isMuted
                         ? "border-red-500/40 bg-red-500/10 text-red-500"
-                        : "border-[#e4e1d6] dark:border-[#2a2b28] bg-[#f0eee6] dark:bg-white/10 hover:bg-[#e4e1d6] dark:hover:bg-white/20"
+                        : "border-white/70 dark:border-white/15 bg-white/60 dark:bg-white/10 hover:bg-[#e4e1d6] dark:hover:bg-white/20"
                     }`}
                   >
                     {isMuted ? (
                       <SpeakerXMarkIcon className="h-4 w-4" />
                     ) : (
-                      <SpeakerWaveIcon className="h-4 w-4 text-[#156145] dark:text-[#3ca37c]" />
+                      <SpeakerWaveIcon className="h-4 w-4 text-[#12202b] dark:text-[#7fb8db]" />
                     )}
                   </button>
                 </div>
@@ -591,7 +591,7 @@ export function JaybeeGuideWidget() {
                   e.preventDefault();
                   handleSend();
                 }}
-                className="border-t border-[#e4e1d6] dark:border-[#2a2b28] p-2.5 flex items-center gap-2"
+                className="border-t border-white/70 dark:border-white/15 p-2.5 flex items-center gap-2"
               >
                 <input
                   type="text"
@@ -603,7 +603,7 @@ export function JaybeeGuideWidget() {
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#156145] hover:bg-[#114f38] text-white cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#12202b] hover:bg-[#38627a] text-white cursor-pointer"
                 >
                   <PaperAirplaneIcon className="h-3.5 w-3.5" />
                 </button>
@@ -619,7 +619,7 @@ export function JaybeeGuideWidget() {
           type="button"
           onClick={handleTogglePopup}
           aria-label="Open JAYBEE Guide"
-          className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#156145] hover:bg-[#114f38] text-white shadow-xl ring-2 ring-white/80 dark:ring-[#2a2b28] transition-transform hover:scale-105 cursor-pointer"
+          className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#477894] hover:bg-[#38627a] text-white shadow-xl ring-2 ring-white/80 dark:ring-white/20 transition-transform hover:scale-105 cursor-pointer"
         >
           <span className="font-bold text-sm tracking-wider">AP</span>
         </button>

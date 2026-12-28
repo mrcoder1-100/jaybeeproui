@@ -58,7 +58,7 @@ export default function Home() {
     return (
       <main
         className={`min-h-screen w-full transition-colors duration-300 ${
-          isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+          isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
         }`}
       >
         <DiscussSection
@@ -80,7 +80,7 @@ export default function Home() {
   return (
     <main
       className={`min-h-screen w-full transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <LandingHero isDark={isDark} />

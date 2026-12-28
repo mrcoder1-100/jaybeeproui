@@ -92,12 +92,12 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   const accentBtn = isDark
-    ? "bg-[#1f7a58] hover:bg-[#196649] text-white"
-    : "bg-[#156145] hover:bg-[#114f38] text-white";
+    ? "bg-[#477894] hover:bg-[#38627a] text-white"
+    : "bg-[#12202b] hover:bg-[#38627a] text-white";
 
   return (
     <div className={`rounded-3xl border p-6 sm:p-10 ${surface}`}>
@@ -107,8 +107,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
           onClick={onExit}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -125,8 +125,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
                 selectedSeconds === d.seconds
                   ? accentBtn
                   : isDark
-                    ? "border border-[#2a2b28] text-white/70 hover:text-white"
-                    : "border border-[#e4e1d6] text-black/70 hover:text-black"
+                    ? "border border-white/15 text-white/70 hover:text-white"
+                    : "border border-white/70 text-black/70 hover:text-black"
               }`}
             >
               {d.label}
@@ -138,12 +138,12 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
             aria-label={soundOn ? "Mute ambient sound" : "Enable ambient sound"}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
               isDark
-                ? "border-[#2a2b28] hover:bg-white/10"
-                : "border-[#e4e1d6] hover:bg-black/5"
+                ? "border-white/15 hover:bg-white/10"
+                : "border-white/70 hover:bg-black/5"
             }`}
           >
             {soundOn ? (
-              <SpeakerWaveIcon className="h-4 w-4 text-[#1f7a58]" />
+              <SpeakerWaveIcon className="h-4 w-4 text-[#477894]" />
             ) : (
               <SpeakerXMarkIcon className="h-4 w-4 opacity-60" />
             )}
@@ -169,8 +169,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
             transition={{ duration: 3.8, ease: "easeInOut" }}
             className={`absolute inset-6 rounded-full border-2 ${
               isDark
-                ? "border-[#1f7a58]/70 bg-[#1f7a58]/15"
-                : "border-[#156145]/60 bg-[#156145]/10"
+                ? "border-[#477894]/70 bg-[#477894]/15"
+                : "border-[#12202b]/60 bg-[#12202b]/10"
             }`}
           />
           <motion.div
@@ -178,8 +178,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
             transition={{ duration: 3.8, ease: "easeInOut" }}
             className={`relative z-10 flex h-32 w-32 flex-col items-center justify-center rounded-full border ${
               isDark
-                ? "border-[#1f7a58] bg-[#101110]"
-                : "border-[#156145] bg-[#f5f4ee]"
+                ? "border-[#477894] bg-transparent"
+                : "border-[#12202b] bg-transparent"
             }`}
           >
             <span className="text-sm font-semibold tracking-wider uppercase">
@@ -193,8 +193,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
 
         {completed ? (
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-[#156145]/30 bg-[#156145]/10 px-5 py-3 text-sm font-medium">
-              <CheckCircleIcon className="h-5 w-5 text-[#156145]" />
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-[#12202b]/30 bg-[#12202b]/10 px-5 py-3 text-sm font-medium">
+              <CheckCircleIcon className="h-5 w-5 text-[#12202b]" />
               <span>Session complete. Take a calm moment before returning.</span>
             </div>
             <div>
@@ -236,8 +236,8 @@ export function BreathingExercise({ isDark, onExit }: BreathingExerciseProps) {
                 }}
                 className={`rounded-2xl border px-5 py-3 text-sm font-medium cursor-pointer transition-colors ${
                   isDark
-                    ? "border-[#2a2b28] hover:bg-white/10"
-                    : "border-[#e4e1d6] hover:bg-black/5"
+                    ? "border-white/15 hover:bg-white/10"
+                    : "border-white/70 hover:bg-black/5"
                 }`}
               >
                 Finish

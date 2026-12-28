@@ -83,7 +83,7 @@ export function RopeThemeToggle({
       {/* Anchor Holder (sits on top of rope end so it never detaches) */}
       <div
         className={`relative z-10 h-2 w-5 rounded-b-full transition-colors ${
-          isDark ? "bg-white/45" : "bg-[#191a18]/40"
+          isDark ? "bg-white/45" : "bg-[#12202b]/40"
         }`}
       />
 
@@ -152,8 +152,8 @@ export function RopeThemeToggle({
               inline ? "h-8 w-8" : "h-9 w-9"
             } ${
               isDark
-                ? "bg-[#181917] border-[#1f7a58] text-[#fde68a] shadow-[0_0_16px_rgba(31,122,88,0.45)] group-hover:bg-[#1f7a58] group-hover:text-white"
-                : "bg-[#fbfaf6] border-[#d8d5c9] text-[#156145] shadow-[0_4px_14px_rgba(25,26,24,0.12)] group-hover:bg-[#156145] group-hover:text-white"
+                ? "bg-[#13222e]/80 backdrop-blur-xl border-[#477894] text-[#fde68a] shadow-[0_0_16px_rgba(31,122,88,0.45)] group-hover:bg-[#477894] group-hover:text-white"
+                : "bg-white/95 backdrop-blur-xl border-[#d8d5c9] text-[#12202b] shadow-[0_4px_14px_rgba(25,26,24,0.12)] group-hover:bg-[#12202b] group-hover:text-white"
             }`}
           >
             {isDark ? (

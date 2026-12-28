@@ -44,8 +44,8 @@ export function MicWaveformButton({
       }
       className={`relative inline-flex ${dim} shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer disabled:opacity-40 ${
         isListening
-          ? "bg-[#156145] text-white"
-          : "bg-[#f0eee6] dark:bg-white/10 hover:bg-[#e4e1d6] dark:hover:bg-white/20"
+          ? "bg-[#12202b] text-white"
+          : "bg-[#dce7ee] dark:bg-white/10 hover:bg-[#7fb8db] dark:hover:bg-white/20"
       } ${className}`}
     >
       {/* 4.2s Silence Countdown SVG Ring */}
@@ -69,7 +69,7 @@ export function MicWaveformButton({
               cy="18"
               r={r}
               fill="none"
-              stroke="#3ca37c"
+              stroke="#477894"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray={circumference}

@@ -182,12 +182,12 @@ export function BubbleBreaking({ isDark, onExit }: BubbleBreakingProps) {
   }, [isDark]);
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
   const accentBtn = isDark
-    ? "bg-[#1f7a58] text-white"
-    : "bg-[#156145] text-white";
+    ? "bg-[#477894] text-white"
+    : "bg-[#12202b] text-white";
 
   return (
     <div className={`rounded-3xl border p-6 sm:p-8 ${surface}`}>
@@ -197,8 +197,8 @@ export function BubbleBreaking({ isDark, onExit }: BubbleBreakingProps) {
           onClick={onExit}
           className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
             isDark
-              ? "border-[#2a2b28] hover:bg-white/10"
-              : "border-[#e4e1d6] hover:bg-black/5"
+              ? "border-white/15 hover:bg-white/10"
+              : "border-white/70 hover:bg-black/5"
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -215,8 +215,8 @@ export function BubbleBreaking({ isDark, onExit }: BubbleBreakingProps) {
                 mode === m
                   ? accentBtn
                   : isDark
-                    ? "border border-[#2a2b28] text-white/70"
-                    : "border border-[#e4e1d6] text-black/70"
+                    ? "border border-white/15 text-white/70"
+                    : "border border-white/70 text-black/70"
               }`}
             >
               {m === "free" ? "Free Play" : `${m}s`}
@@ -227,12 +227,12 @@ export function BubbleBreaking({ isDark, onExit }: BubbleBreakingProps) {
             onClick={() => setSoundOn((s) => !s)}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer ${
               isDark
-                ? "border-[#2a2b28] hover:bg-white/10"
-                : "border-[#e4e1d6] hover:bg-black/5"
+                ? "border-white/15 hover:bg-white/10"
+                : "border-white/70 hover:bg-black/5"
             }`}
           >
             {soundOn ? (
-              <SpeakerWaveIcon className="h-4 w-4 text-[#1f7a58]" />
+              <SpeakerWaveIcon className="h-4 w-4 text-[#477894]" />
             ) : (
               <SpeakerXMarkIcon className="h-4 w-4 opacity-60" />
             )}
@@ -259,8 +259,8 @@ export function BubbleBreaking({ isDark, onExit }: BubbleBreakingProps) {
       <div
         className={`relative h-[380px] w-full overflow-hidden rounded-2xl border ${
           isDark
-            ? "border-[#2a2b28] bg-[#101110]"
-            : "border-[#e4e1d6] bg-[#f5f4ee]"
+            ? "border-white/15 bg-transparent"
+            : "border-white/70 bg-transparent"
         }`}
       >
         <canvas ref={canvasRef} className="h-full w-full cursor-pointer" />

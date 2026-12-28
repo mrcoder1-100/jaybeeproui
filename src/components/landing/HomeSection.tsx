@@ -81,10 +81,10 @@ export function HomeSection({
       ref={sectionRef}
       id="home-section"
       aria-label="JAYBEE Home"
-      className={`relative min-h-screen w-full flex flex-col justify-between overflow-hidden border-t px-6 py-8 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full flex flex-col justify-between overflow-hidden border-t bg-transparent px-6 py-8 transition-colors duration-300 ${
         isDark
-          ? "bg-[#101110] text-[#f3f2ec] border-[#2a2b28]"
-          : "bg-[#f5f4ee] text-[#191a18] border-[#e4e1d6]"
+          ? "border-white/15 text-[#edf3f7]"
+          : "border-white/70 text-[#12202b]"
       }`}
     >
       {/* Left & Right Advocate Scales of Justice Drawings */}
@@ -109,7 +109,7 @@ export function HomeSection({
         <AppNavbar isDark={isDark} onToggleTheme={onToggleTheme} />
       </motion.div>
 
-      {/* Main Home Content (materializes out of nowhere) */}
+      {/* Main Home Content */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-5xl py-16 text-center">
         <motion.div
           initial="hidden"
@@ -153,8 +153,8 @@ export function HomeSection({
               onClick={handleStart}
               className={`group inline-flex items-center gap-3 rounded-2xl px-10 py-4 text-base font-semibold tracking-wider text-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] cursor-pointer shadow-sm ${
                 isDark
-                  ? "bg-[#1f7a58] hover:bg-[#196649]"
-                  : "bg-[#156145] hover:bg-[#114f38]"
+                  ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+                  : "bg-[#477894] hover:bg-[#38627a]"
               }`}
             >
               <span>START</span>
@@ -180,10 +180,10 @@ export function HomeSection({
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`group grid grid-cols-1 md:grid-cols-12 rounded-3xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+                className={`group grid grid-cols-1 md:grid-cols-12 rounded-[28px] border overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
                   isDark
-                    ? "bg-[#181917] border-[#2a2b28] hover:border-[#1f7a58]"
-                    : "bg-[#fbfaf6] border-[#e4e1d6] hover:border-[#156145]"
+                    ? "bg-[#13222e]/90 border-[#12202b]/30 text-[#edf3f7] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+                    : "bg-white/95 border-white text-[#12202b] shadow-[0_20px_50px_rgba(5,10,25,0.22)]"
                 }`}
               >
                 <div className="md:col-span-6 relative h-56 sm:h-64 md:h-72 w-full overflow-hidden border-b md:border-b-0 md:border-r border-current/10">
@@ -196,7 +196,7 @@ export function HomeSection({
                     className={`absolute top-3.5 left-3.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-md ${
                       isDark
                         ? "border-white/15 bg-black/65 text-white/90"
-                        : "border-black/10 bg-[#fbfaf6]/90 text-[#191a18]"
+                        : "border-black/10 bg-white/95 backdrop-blur-xl/90 text-[#12202b]"
                     }`}
                   >
                     {cap.agent}
@@ -223,8 +223,8 @@ export function HomeSection({
                         href={cap.href}
                         className={`group/btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors ${
                           isDark
-                            ? "text-[#3ca37c] hover:text-white"
-                            : "text-[#156145] hover:text-[#114f38]"
+                            ? "text-[#7fb8db] hover:text-white"
+                            : "text-[#12202b] hover:text-[#38627a]"
                         }`}
                       >
                         <span>Experience It</span>
@@ -236,8 +236,8 @@ export function HomeSection({
                         onClick={handleStart}
                         className={`group/btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                           isDark
-                            ? "text-[#3ca37c] hover:text-white"
-                            : "text-[#156145] hover:text-[#114f38]"
+                            ? "text-[#7fb8db] hover:text-white"
+                            : "text-[#12202b] hover:text-[#38627a]"
                         }`}
                       >
                         <span>Experience It</span>
@@ -258,11 +258,7 @@ export function HomeSection({
           variants={emerge(1.25)}
           className="mt-10 text-center"
         >
-          <p
-            className={`font-editorial text-xl sm:text-2xl font-normal tracking-tight ${
-              isDark ? "text-[#f3f2ec]" : "text-[#191a18]"
-            }`}
-          >
+          <p className="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-[#12202b] dark:text-white">
             &ldquo;Everything in one place &mdash; that&apos;s what we are all
             about.&rdquo;
           </p>

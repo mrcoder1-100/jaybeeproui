@@ -118,7 +118,7 @@ function VoiceWave({ active, isDark }: { active: boolean; isDark: boolean }) {
             ease: "easeInOut",
           }}
           className={`w-[2.5px] h-4 rounded-full origin-center ${
-            isDark ? "bg-[#3ca37c]" : "bg-[#156145]"
+            isDark ? "bg-[#7fb8db]" : "bg-[#12202b]"
           }`}
         />
       ))}
@@ -134,7 +134,7 @@ function FeatureVisual({
   isDark: boolean;
 }) {
   const border = isDark ? "border-white/15" : "border-black/10";
-  const subtle = isDark ? "bg-white/[0.04]" : "bg-[#f0eee6]";
+  const subtle = isDark ? "bg-white/[0.04]" : "bg-white/60";
 
   if (featureId === "proactive") {
     return (
@@ -149,7 +149,7 @@ function FeatureVisual({
                 }`}
               >
                 <span className="font-medium">{item}</span>
-                <CheckIcon className="h-3.5 w-3.5 text-[#156145]" />
+                <CheckIcon className="h-3.5 w-3.5 text-[#12202b]" />
               </div>
             )
           )}
@@ -163,7 +163,7 @@ function FeatureVisual({
       <div className={`rounded-2xl border p-4 space-y-2 ${border} ${subtle}`}>
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-semibold opacity-70">CAAS · Live Call</span>
-          <span className="rounded-full bg-[#156145] text-white px-2 py-0.5 text-[10px] font-semibold">
+          <span className="rounded-full bg-[#12202b] text-white px-2 py-0.5 text-[10px] font-semibold">
             Active
           </span>
         </div>
@@ -185,7 +185,7 @@ function FeatureVisual({
         >
           You: &ldquo;Upload Lease.pdf &amp; check status&rdquo;
         </div>
-        <div className="rounded-lg bg-[#156145] text-white px-3 py-1.5">
+        <div className="rounded-lg bg-[#12202b] text-white px-3 py-1.5">
           JAYBEE: &ldquo;Synced to Workspace &middot; Hall 14, Item #18&rdquo;
         </div>
       </div>
@@ -197,7 +197,7 @@ function FeatureVisual({
       <div className={`rounded-2xl border p-4 space-y-2 text-[11px] ${border} ${subtle}`}>
         <div className="flex items-center justify-between">
           <span className="font-semibold opacity-70">Live Court Board</span>
-          <span className="font-mono font-semibold text-[#156145]">LIVE</span>
+          <span className="font-mono font-semibold text-[#12202b]">LIVE</span>
         </div>
         <div
           className={`rounded-lg border px-3 py-2 flex items-center justify-between ${border} ${
@@ -225,7 +225,7 @@ function FeatureVisual({
           }`}
         >
           <span>{task}</span>
-          <CheckIcon className="h-3.5 w-3.5 text-[#156145] shrink-0" />
+          <CheckIcon className="h-3.5 w-3.5 text-[#12202b] shrink-0" />
         </div>
       ))}
     </div>
@@ -371,9 +371,9 @@ export default function FeaturesPage() {
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
-  const muted = isDark ? "text-white/65" : "text-[#191a18]/65";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
+  const muted = isDark ? "text-white/65" : "text-[#12202b]/65";
 
   const activeFeature =
     stage >= 0 && stage < FEATURES.length ? FEATURES[stage] : null;
@@ -381,7 +381,7 @@ export default function FeaturesPage() {
   return (
     <main
       className={`relative min-h-screen w-full flex flex-col overflow-hidden px-6 py-6 transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="gavel" rightMotif="constitution" />
@@ -404,8 +404,8 @@ export default function FeaturesPage() {
               onClick={handleReplay}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                 isDark
-                  ? "border-white/15 bg-[#181917] hover:bg-white/10"
-                  : "border-black/15 bg-[#fbfaf6] hover:bg-black/5"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                  : "border-black/15 bg-white/95 backdrop-blur-xl hover:bg-black/5"
               }`}
             >
               <ArrowPathIcon className="h-3.5 w-3.5" />
@@ -418,8 +418,8 @@ export default function FeaturesPage() {
               aria-label={voiceEnabled ? "Mute JAYBEE" : "Unmute JAYBEE"}
               className={`inline-flex h-8 w-8 items-center justify-center rounded-full border cursor-pointer transition-colors ${
                 isDark
-                  ? "border-white/15 bg-[#181917] hover:bg-white/10"
-                  : "border-black/15 bg-[#fbfaf6] hover:bg-black/5"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                  : "border-black/15 bg-white/95 backdrop-blur-xl hover:bg-black/5"
               }`}
             >
               {voiceEnabled ? (
@@ -437,8 +437,8 @@ export default function FeaturesPage() {
             onClick={stopAudio}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
               isDark
-                ? "border-white/15 bg-[#181917] hover:bg-white/10"
-                : "border-black/15 bg-[#fbfaf6] hover:bg-black/5"
+                ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                : "border-black/15 bg-white/95 backdrop-blur-xl hover:bg-black/5"
             }`}
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -451,8 +451,8 @@ export default function FeaturesPage() {
               onClick={handleReplay}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium cursor-pointer transition-colors ${
                 isDark
-                  ? "border-white/15 bg-[#181917] hover:bg-white/10"
-                  : "border-black/15 bg-[#fbfaf6] hover:bg-black/5"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                  : "border-black/15 bg-white/95 backdrop-blur-xl hover:bg-black/5"
               }`}
             >
               <ArrowPathIcon className="h-3.5 w-3.5" />
@@ -465,8 +465,8 @@ export default function FeaturesPage() {
               aria-label={voiceEnabled ? "Mute JAYBEE" : "Unmute JAYBEE"}
               className={`inline-flex h-8 w-8 items-center justify-center rounded-full border cursor-pointer transition-colors ${
                 isDark
-                  ? "border-white/15 bg-[#181917] hover:bg-white/10"
-                  : "border-black/15 bg-[#fbfaf6] hover:bg-black/5"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:bg-white/10"
+                  : "border-black/15 bg-white/95 backdrop-blur-xl hover:bg-black/5"
               }`}
             >
               {voiceEnabled ? (
@@ -539,12 +539,12 @@ export default function FeaturesPage() {
                     isTopTwo
                       ? "p-7 sm:p-8 min-h-[290px]"
                       : "p-6 min-h-[260px]"
-                  } flex flex-col justify-between cursor-pointer transition-colors hover:border-[#156145] ${surface}`}
+                  } flex flex-col justify-between cursor-pointer transition-colors hover:border-[#12202b] ${surface}`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <div
-                        className={`flex items-center justify-center rounded-xl bg-[#156145] text-white ${
+                        className={`flex items-center justify-center rounded-xl bg-[#12202b] text-white ${
                           isTopTwo ? "h-10 w-10" : "h-9 w-9"
                         }`}
                       >
@@ -568,7 +568,7 @@ export default function FeaturesPage() {
                     >
                       {feature.highlights.map((h) => (
                         <li key={h} className="flex items-start gap-2">
-                          <CheckIcon className="h-4 w-4 text-[#156145] shrink-0 mt-0.5" />
+                          <CheckIcon className="h-4 w-4 text-[#12202b] shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -597,7 +597,7 @@ export default function FeaturesPage() {
                 >
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#156145] text-white">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#12202b] text-white">
                         <activeFeature.icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -618,7 +618,7 @@ export default function FeaturesPage() {
                           stopAudio();
                           setStage((s) => s + 1);
                         }}
-                        className="rounded-xl bg-[#156145] hover:bg-[#114f38] text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
+                        className="rounded-xl bg-[#12202b] hover:bg-[#38627a] text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                       >
                         Next &rarr;
                       </button>

@@ -211,14 +211,14 @@ export function WorkspaceSplit({
   };
 
   const surface = isDark
-    ? "bg-[#181917] border-[#2a2b28] text-[#f3f2ec]"
-    : "bg-[#fbfaf6] border-[#e4e1d6] text-[#191a18]";
+    ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 text-[#edf3f7]"
+    : "bg-white/95 backdrop-blur-xl border-white/70 text-[#12202b]";
 
-  const mutedText = isDark ? "text-white/60" : "text-[#191a18]/60";
-  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-[#f0eee6]";
+  const mutedText = isDark ? "text-white/60" : "text-[#12202b]/60";
+  const subtleBg = isDark ? "bg-white/[0.04]" : "bg-white/60";
   const greenBtn = isDark
-    ? "bg-[#1f7a58] hover:bg-[#196649] text-white"
-    : "bg-[#156145] hover:bg-[#114f38] text-white";
+    ? "bg-[#477894] hover:bg-[#38627a] text-white"
+    : "bg-[#12202b] hover:bg-[#38627a] text-white";
 
   const tabs: { id: WorkTab; label: string; icon: typeof EnvelopeIcon }[] = [
     { id: "mail", label: "Mail", icon: EnvelopeIcon },
@@ -234,7 +234,7 @@ export function WorkspaceSplit({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
       className={`min-h-screen w-full flex transition-colors duration-300 ${
-        isDark ? "bg-[#101110] text-[#f3f2ec]" : "bg-[#f5f4ee] text-[#191a18]"
+        isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       {/* Hidden file input for Upload More Files */}
@@ -250,7 +250,7 @@ export function WorkspaceSplit({
       />
 
       {/* Left Dark Sidebar (Sloreca-inspired) */}
-      <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#1b1c1a] text-[#e8e7e1] border-r border-white/10 p-4">
+      <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#0d1720] text-[#e8e7e1] border-r border-white/10 p-4">
         <div>
           <div className="px-2 py-2 mb-5">
             <span className="text-sm font-semibold tracking-wide text-white">
@@ -270,7 +270,7 @@ export function WorkspaceSplit({
               <HomeIcon className="h-4 w-4" />
               <span>Home</span>
             </button>
-            <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 bg-[#156145]/25 text-[#3ca37c] font-medium">
+            <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 bg-[#12202b]/25 text-[#7fb8db] font-medium">
               <CpuChipIcon className="h-4 w-4" />
               <span>AI Workspace</span>
             </div>
@@ -312,10 +312,10 @@ export function WorkspaceSplit({
               className="w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2.5">
-                <ClipboardDocumentListIcon className="h-4 w-4 text-[#3ca37c]" />
+                <ClipboardDocumentListIcon className="h-4 w-4 text-[#7fb8db]" />
                 <span>Tasks</span>
               </span>
-              <span className="rounded-full bg-[#156145]/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#3ca37c]">
+              <span className="rounded-full bg-[#12202b]/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#7fb8db]">
                 {completedTasks.length}/{tasks.length}
               </span>
             </button>
@@ -323,7 +323,7 @@ export function WorkspaceSplit({
         </div>
 
         <div className="border-t border-white/10 pt-3 px-2 flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#156145] text-[11px] font-bold text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#12202b] text-[11px] font-bold text-white">
             A
           </div>
           <div className="min-w-0">
@@ -338,15 +338,15 @@ export function WorkspaceSplit({
         {/* Top Search & Action Header */}
         <header
           className={`border-b px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 ${
-            isDark ? "border-[#2a2b28] bg-[#141513]" : "border-[#e4e1d6] bg-[#f5f4ee]"
+            isDark ? "border-white/15 bg-[#091118]" : "border-white/70 bg-transparent"
           }`}
         >
           <div className="flex items-center gap-3 flex-1 min-w-[200px] max-w-md">
             <div
               className={`flex-1 flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs ${
                 isDark
-                  ? "border-[#2a2b28] bg-[#181917] text-white/80"
-                  : "border-[#dcd9cd] bg-[#fbfaf6] text-[#191a18]"
+                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl text-white/80"
+                  : "border-[#dcd9cd] bg-white/95 backdrop-blur-xl text-[#12202b]"
               }`}
             >
               <MagnifyingGlassIcon className="h-3.5 w-3.5 opacity-50 shrink-0" />
@@ -364,8 +364,8 @@ export function WorkspaceSplit({
               onClick={() => fileInputRef.current?.click()}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 isDark
-                  ? "border-[#2a2b28] hover:bg-white/10"
-                  : "border-[#d8d5c9] bg-[#fbfaf6] hover:bg-[#eceae0]"
+                  ? "border-white/15 hover:bg-white/10"
+                  : "border-[#d8d5c9] bg-white/95 backdrop-blur-xl hover:bg-[#eceae0]"
               }`}
             >
               <ArrowUpTrayIcon className="h-3.5 w-3.5" />
@@ -377,8 +377,8 @@ export function WorkspaceSplit({
               onClick={() => window.print()}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 isDark
-                  ? "border-[#2a2b28] hover:bg-white/10"
-                  : "border-[#d8d5c9] bg-[#fbfaf6] hover:bg-[#eceae0]"
+                  ? "border-white/15 hover:bg-white/10"
+                  : "border-[#d8d5c9] bg-white/95 backdrop-blur-xl hover:bg-[#eceae0]"
               }`}
             >
               <PrinterIcon className="h-3.5 w-3.5" />
@@ -399,7 +399,7 @@ export function WorkspaceSplit({
         {/* Sub-header with Green Back Button & File Status */}
         <div
           className={`px-4 sm:px-6 py-3 border-b flex items-center justify-between gap-3 ${
-            isDark ? "border-[#2a2b28]" : "border-[#e4e1d6]"
+            isDark ? "border-white/15" : "border-white/70"
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -423,7 +423,7 @@ export function WorkspaceSplit({
                   </>
                 ) : (
                   <>
-                    <CheckCircleIcon className="h-3.5 w-3.5 text-[#156145]" />
+                    <CheckCircleIcon className="h-3.5 w-3.5 text-[#12202b]" />
                     <span>Completed by JAYBEE &middot; Ready for review</span>
                   </>
                 )}
@@ -444,7 +444,7 @@ export function WorkspaceSplit({
             {/* Clean Underline Tabs + Expand Toggle */}
             <div
               className={`flex items-center justify-between gap-2 border-b px-4 ${
-                isDark ? "border-[#2a2b28]" : "border-[#e4e1d6]"
+                isDark ? "border-white/15" : "border-white/70"
               }`}
             >
               <div className="flex items-center gap-5 overflow-x-auto">
@@ -459,11 +459,11 @@ export function WorkspaceSplit({
                       className={`inline-flex items-center gap-1.5 py-3 text-xs font-medium border-b-2 transition-colors cursor-pointer shrink-0 ${
                         active
                           ? isDark
-                            ? "border-[#1f7a58] text-white"
-                            : "border-[#156145] text-[#156145]"
+                            ? "border-[#477894] text-white"
+                            : "border-[#12202b] text-[#12202b]"
                           : isDark
                             ? "border-transparent text-white/60 hover:text-white"
-                            : "border-transparent text-[#191a18]/60 hover:text-[#191a18]"
+                            : "border-transparent text-[#12202b]/60 hover:text-[#12202b]"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -671,7 +671,7 @@ export function WorkspaceSplit({
                           <h3 className="text-xs font-semibold uppercase tracking-widest opacity-70">
                             Tasks Completed ({completedTasks.length})
                           </h3>
-                          <span className="rounded-full bg-[#156145]/15 text-[#156145] dark:text-[#3ca37c] px-2.5 py-0.5 text-[10px] font-semibold">
+                          <span className="rounded-full bg-[#12202b]/15 text-[#12202b] dark:text-[#7fb8db] px-2.5 py-0.5 text-[10px] font-semibold">
                             Done
                           </span>
                         </div>
@@ -685,15 +685,15 @@ export function WorkspaceSplit({
                               key={task.id}
                               className={`flex items-center gap-3 rounded-xl border p-3.5 text-xs cursor-pointer transition-colors ${
                                 isDark
-                                  ? "border-[#1f7a58]/35 bg-[#1f7a58]/10"
-                                  : "border-[#156145]/25 bg-[#156145]/[0.05]"
+                                  ? "border-[#477894]/35 bg-[#477894]/10"
+                                  : "border-[#12202b]/25 bg-[#12202b]/[0.05]"
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={task.completed}
                                 onChange={() => toggleTask(task.id)}
-                                className="h-4 w-4 accent-[#156145] shrink-0"
+                                className="h-4 w-4 accent-[#12202b] shrink-0"
                               />
                               <span className="line-through opacity-80">
                                 {task.label}
@@ -731,7 +731,7 @@ export function WorkspaceSplit({
                                 type="checkbox"
                                 checked={task.completed}
                                 onChange={() => toggleTask(task.id)}
-                                className="h-4 w-4 accent-[#156145] shrink-0"
+                                className="h-4 w-4 accent-[#12202b] shrink-0"
                               />
                               <span>{task.label}</span>
                             </label>
@@ -746,8 +746,8 @@ export function WorkspaceSplit({
                       <div
                         className={`rounded-xl border p-4 flex flex-wrap items-center justify-between gap-3 ${
                           isDark
-                            ? "border-[#1f7a58]/50 bg-[#1f7a58]/10"
-                            : "border-[#156145]/30 bg-[#156145]/[0.06]"
+                            ? "border-[#477894]/50 bg-[#477894]/10"
+                            : "border-[#12202b]/30 bg-[#12202b]/[0.06]"
                         }`}
                       >
                         <div>
@@ -787,7 +787,7 @@ export function WorkspaceSplit({
                           </p>
                           <div className="mt-3 pt-2.5 border-t border-current/10 flex items-center justify-between text-xs">
                             <span>Running Item: <strong>#16</strong></span>
-                            <span className="font-semibold text-[#1f7a58]">
+                            <span className="font-semibold text-[#477894]">
                               Your Item: #18
                             </span>
                           </div>
@@ -802,7 +802,7 @@ export function WorkspaceSplit({
                             <p className="text-[11px] font-semibold uppercase tracking-widest opacity-60">
                               Hearing Alert
                             </p>
-                            <BellAlertIcon className="h-4 w-4 text-[#1f7a58]" />
+                            <BellAlertIcon className="h-4 w-4 text-[#477894]" />
                           </div>
                           <p className="text-sm font-semibold mt-1">
                             ~14 mins away (2 items ahead)
@@ -850,7 +850,7 @@ export function WorkspaceSplit({
                               <span className="font-mono opacity-75">
                                 {row.item}
                               </span>
-                              <span className="rounded-full bg-[#156145]/15 text-[#156145] dark:text-[#3ca37c] px-2 py-0.5 text-[10px] font-semibold">
+                              <span className="rounded-full bg-[#12202b]/15 text-[#12202b] dark:text-[#7fb8db] px-2 py-0.5 text-[10px] font-semibold">
                                 {row.badge}
                               </span>
                             </div>

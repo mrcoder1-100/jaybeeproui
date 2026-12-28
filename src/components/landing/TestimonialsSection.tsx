@@ -140,8 +140,8 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
       aria-label="Advocate Testimonials"
       className={`relative w-full border-t px-6 py-20 transition-colors duration-300 ${
         isDark
-          ? "bg-[#101110] text-[#f3f2ec] border-[#2a2b28]"
-          : "bg-[#f5f4ee] text-[#191a18] border-[#e4e1d6]"
+          ? "bg-transparent text-[#edf3f7] border-white/15"
+          : "bg-transparent text-[#12202b] border-white/70"
       }`}
     >
       <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -155,8 +155,8 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-5 ${
               isDark
-                ? "border-[#1f7a58]/50 bg-[#1f7a58]/15 text-[#3ca37c]"
-                : "border-[#156145]/30 bg-[#156145]/10 text-[#156145]"
+                ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
+                : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
             <ChatBubbleBottomCenterTextIcon className="h-3.5 w-3.5" />
@@ -186,8 +186,8 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
               variants={emerge(0.12 + idx * 0.08)}
               className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-300 hover:-translate-y-1 ${
                 isDark
-                  ? "bg-[#181917] border-[#2a2b28] hover:border-[#1f7a58]"
-                  : "bg-[#fbfaf6] border-[#e4e1d6] hover:border-[#156145]"
+                  ? "bg-[#13222e]/80 backdrop-blur-xl border-white/15 hover:border-[#477894]"
+                  : "bg-white/95 backdrop-blur-xl border-white/70 hover:border-[#12202b]"
               }`}
             >
               <div>
@@ -202,7 +202,7 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
                         <StarIcon
                           key={sIdx}
                           className={`h-3.5 w-3.5 ${
-                            isDark ? "text-[#3ca37c]" : "text-[#156145]"
+                            isDark ? "text-[#7fb8db]" : "text-[#12202b]"
                           }`}
                         />
                       ) : (
@@ -227,7 +227,7 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
                 {/* Review Quote */}
                 <p
                   className={`text-xs sm:text-[13px] leading-relaxed ${
-                    isDark ? "text-white/85" : "text-[#191a18]/85"
+                    isDark ? "text-white/85" : "text-[#12202b]/85"
                   }`}
                 >
                   &ldquo;{item.quote}&rdquo;
@@ -238,7 +238,7 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
               <div className="mt-6 pt-4 border-t border-current/10 flex items-center gap-3">
                 <div
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white ${
-                    isDark ? "bg-[#1f7a58]" : "bg-[#156145]"
+                    isDark ? "bg-[#477894]" : "bg-[#12202b]"
                   }`}
                 >
                   {item.initials}
