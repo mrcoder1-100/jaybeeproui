@@ -152,11 +152,11 @@ export default function CourtIntelligencePage() {
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="courthouse" rightMotif="causeList" />
-      <div className="relative z-30 mx-auto max-w-6xl px-6 pt-8">
+      <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 space-y-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/* Hero & Concept Explanation */}
         <section className="text-center max-w-3xl mx-auto space-y-4">
           <div

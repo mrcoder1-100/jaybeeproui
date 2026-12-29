@@ -12,6 +12,7 @@ import {
   MicrophoneIcon,
   PhoneXMarkIcon,
   SpeakerWaveIcon,
+  PhoneArrowDownLeftIcon,
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
@@ -218,12 +219,12 @@ export default function CaasPage() {
 
   return (
     <main
-      className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full overflow-x-hidden px-4 sm:px-6 py-6 sm:py-8 flex flex-col transition-colors duration-300 ${
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="witnessStand" rightMotif="clerkBell" />
-      <div className="relative z-10 mx-auto max-w-6xl mb-12">
+      <div className="relative z-10 mx-auto w-full max-w-6xl mb-6 sm:mb-10">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {
@@ -233,12 +234,12 @@ export default function CaasPage() {
           }}
         />
       </div>
-      <div className="relative z-10 mx-auto max-w-5xl">
+      <div className="relative z-10 mx-auto w-full max-w-5xl pb-8">
 
         {/* Hero */}
         <div className="text-center max-w-3xl mx-auto">
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-6 ${
+            className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] mb-5 sm:mb-6 ${
               isDark
                 ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
                 : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
@@ -296,6 +297,79 @@ export default function CaasPage() {
             </button>
           </div>
         </div>
+
+        {/* Editorial 01 → 02 → 03 Flow Timeline when no call is active */}
+        {!callMode && (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="mt-12 sm:mt-14 mx-auto max-w-4xl"
+          >
+            <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8">
+              {/* Connecting line on desktop */}
+              <div
+                aria-hidden="true"
+                className={`hidden sm:block absolute top-5 left-[16%] right-[16%] h-px ${
+                  isDark ? "bg-white/20" : "bg-[#12202b]/20"
+                }`}
+              />
+
+              {[
+                {
+                  num: "01",
+                  value: "Zero Missed Calls",
+                  label: "Answered While You're in Court",
+                },
+                {
+                  num: "02",
+                  value: "Live Case Context",
+                  label: "Matter & Urgency Captured",
+                },
+                {
+                  num: "03",
+                  value: "Post-Hearing Brief",
+                  label: "Summary Ready When You Step Out",
+                },
+              ].map((stat) => (
+                <div
+                  key={stat.num}
+                  className="relative flex sm:flex-col items-center sm:text-center gap-4 sm:gap-3"
+                >
+                  <div
+                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tracking-wider backdrop-blur-md ${
+                      isDark
+                        ? "border-[#7fb8db]/50 bg-[#13222e]/90 text-[#7fb8db]"
+                        : "border-[#477894]/40 bg-white/90 text-[#477894] shadow-sm"
+                    }`}
+                  >
+                    {stat.num}
+                  </div>
+                  <div className="text-left sm:text-center space-y-0.5">
+                    <p className="font-editorial text-xl sm:text-2xl font-normal tracking-tight">
+                      {stat.value}
+                    </p>
+                    <p className="text-[11px] uppercase tracking-[0.14em] opacity-70">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 sm:mt-12 pt-6 border-t border-current/10 flex flex-col items-center gap-2.5 text-center">
+              <PhoneArrowDownLeftIcon
+                className={`h-5 w-5 opacity-75 ${
+                  isDark ? "text-[#7fb8db]" : "text-[#477894]"
+                }`}
+              />
+              <p className="font-editorial text-base sm:text-lg italic opacity-85 max-w-xl">
+                &ldquo;Stay focused on the bench &mdash; JAYBEE holds the line
+                for every client back at your chamber.&rdquo;
+              </p>
+            </div>
+          </motion.div>
+        )}
 
         {/* Normal Call Simulator */}
         <AnimatePresence>

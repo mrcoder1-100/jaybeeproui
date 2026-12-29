@@ -380,7 +380,7 @@ export default function FeaturesPage() {
 
   return (
     <main
-      className={`relative min-h-screen w-full flex flex-col overflow-hidden px-6 py-6 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full flex flex-col overflow-hidden px-4 sm:px-6 py-5 sm:py-6 transition-colors duration-300 ${
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >

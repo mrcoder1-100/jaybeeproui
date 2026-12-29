@@ -8,6 +8,11 @@ import {
   BookOpenIcon,
   GlobeAsiaAustraliaIcon,
   ShieldCheckIcon,
+  CpuChipIcon,
+  CodeBracketIcon,
+  BriefcaseIcon,
+  SparklesIcon,
+  MagnifyingGlassIcon,
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
@@ -66,6 +71,39 @@ const CORE_PILLARS = [
   },
 ];
 
+const TEAM_DISCIPLINES = [
+  {
+    role: "AI Engineers",
+    summary:
+      "Building grounded legal reasoning, adversarial analysis, and zero-hallucination retrieval engines.",
+    icon: CpuChipIcon,
+  },
+  {
+    role: "Full-Stack Engineers",
+    summary:
+      "Architecting fast, sovereign Indian-hosted workspaces, live court sync, and voice systems.",
+    icon: CodeBracketIcon,
+  },
+  {
+    role: "Legal Team",
+    summary:
+      "Advocates and domain specialists validating BNS/BNSS/BSA workflows, precedents, and courtroom rigor.",
+    icon: BriefcaseIcon,
+  },
+  {
+    role: "Product Team",
+    summary:
+      "Designing calm, zero-friction experiences built around how Indian chambers and benches actually work.",
+    icon: SparklesIcon,
+  },
+  {
+    role: "Research Team",
+    summary:
+      "Curating, structuring, and evaluating 2.5M+ verified Indian judgments and statutory updates.",
+    icon: MagnifyingGlassIcon,
+  },
+];
+
 export default function AboutPage() {
   const [isDark, setIsDark] = useState(false);
 
@@ -95,11 +133,11 @@ export default function AboutPage() {
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="tome" rightMotif="ladyJustice" />
-      <div className="relative z-30 mx-auto max-w-6xl px-6 pt-8">
+      <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 space-y-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/* Hero */}
         <section className="text-center max-w-3xl mx-auto space-y-4">
           <span
@@ -165,6 +203,50 @@ export default function AboutPage() {
               </div>
             );
           })}
+        </section>
+
+        {/* Our Multidisciplinary Team */}
+        <section className={`rounded-3xl border p-6 sm:p-8 space-y-6 ${surface}`}>
+          <div className="max-w-2xl">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">
+              Who We Are
+            </span>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight mt-1">
+              Built by AI Engineers, Full-Stack Builders &amp; Legal Minds
+            </h2>
+            <p className={`mt-2 text-xs sm:text-sm leading-relaxed ${muted}`}>
+              We are a team of innovative AI engineers, full-stack developers,
+              legal experts, product builders, and dedicated researchers working
+              together to empower every Indian advocate with sharper clarity,
+              speed, and courtroom confidence.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {TEAM_DISCIPLINES.map((member) => {
+              const Icon = member.icon;
+              return (
+                <div
+                  key={member.role}
+                  className={`rounded-2xl border p-4 space-y-2.5 ${
+                    isDark
+                      ? "border-white/10 bg-black/25"
+                      : "border-[#12202b]/10 bg-white/70"
+                  }`}
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#477894] text-white">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <h3 className="text-xs font-semibold tracking-tight">
+                    {member.role}
+                  </h3>
+                  <p className={`text-[11px] leading-relaxed ${muted}`}>
+                    {member.summary}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         {/* Closing Statement */}

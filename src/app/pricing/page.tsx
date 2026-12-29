@@ -9,49 +9,54 @@ import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
 
 const plans = [
   {
-    name: "Starter",
+    slug: "case-intelligence",
+    name: "Case Intelligence With Display Board",
     price: "₹999",
-    period: "/ month",
-    description: "Essential AI legal assistance for solo practitioners.",
+    period: "+ GST / month",
+    description:
+      "Real-time case tracking synced with live court display boards and hearing alerts.",
     features: [
-      "Up to 25 document analyses / month",
-      "Executive summaries & email drafts",
-      "PDF & DOCX export",
-      "Standard processing speed",
+      "Live court hall item number tracking",
+      "Early alerts before your matter is called",
+      "Case summaries & hearing timeline sync",
+      "Linked directly inside your AI Workspace",
     ],
     highlighted: false,
   },
   {
-    name: "Pro",
-    price: "₹2,499",
-    period: "/ month",
-    description: "Full advocate workspace for active legal practices.",
+    slug: "caas",
+    name: "CAAS",
+    price: "₹1,999",
+    period: "incl. GST / month",
+    description:
+      "Call Answering As A Service — never miss client calls while arguing in court.",
     features: [
-      "Unlimited document analyses & redlines",
-      "Priority AI processing & drafting",
-      "My Files & My Cases organisation",
-      "Advocate Stress Buster access",
+      "Automated AI client call answering",
+      "Real-time case context & inquiry logging",
+      "Instant call summary synced to your desk",
+      "WhatsApp follow-up link for client notices",
+    ],
+    highlighted: false,
+  },
+  {
+    slug: "bundle",
+    name: "Bundle",
+    price: "₹1,999",
+    period: "with GST / month",
+    description:
+      "Complete AdvocatePro suite — Case Intelligence, CAAS, and full AI Workspace together.",
+    features: [
+      "Case Intelligence with Live Court Display Boards",
+      "Call Answering As A Service (CAAS)",
+      "Unlimited document analyses & drafting",
+      "WhatsApp Anywhere Access & Priority Support",
     ],
     highlighted: true,
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "Dedicated security and scale for law firms & teams.",
-    features: [
-      "Multi-advocate team workspaces",
-      "Custom case templates & compliance rules",
-      "Dedicated support & SLA",
-      "Razorpay / custom invoicing",
-    ],
-    highlighted: false,
   },
 ];
 
 export default function PricingPage() {
   const [isDark, setIsDark] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
   useEffect(() => {
     const saved = getSavedIsDark();
@@ -61,7 +66,7 @@ export default function PricingPage() {
 
   return (
     <main
-      className={`relative min-h-screen w-full overflow-x-hidden px-6 py-10 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full overflow-x-hidden px-4 sm:px-6 py-8 sm:py-10 transition-colors duration-300 ${
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
@@ -121,7 +126,13 @@ export default function PricingPage() {
                 </div>
 
                 <div className="flex items-baseline gap-1 mb-3">
-                  <span className="text-3xl font-bold">{plan.price}</span>
+                  <span
+                    className={`text-3xl font-bold ${
+                      isDark ? "text-[#5c92b3]" : "text-[#477894]"
+                    }`}
+                  >
+                    {plan.price}
+                  </span>
                   {plan.period && (
                     <span className="text-xs opacity-60">{plan.period}</span>
                   )}
@@ -139,10 +150,9 @@ export default function PricingPage() {
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedPlan(plan.name)}
-                className={`w-full rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              <Link
+                href={`/checkout?plan=${plan.slug}`}
+                className={`w-full text-center block rounded-xl py-2.5 text-xs font-semibold transition-colors ${
                   plan.highlighted
                     ? isDark
                       ? "bg-[#477894] text-white hover:bg-[#38627a]"
@@ -152,12 +162,47 @@ export default function PricingPage() {
                       : "border border-[#dcd9cd] hover:bg-[#12202b] hover:text-white"
                 }`}
               >
-                {selectedPlan === plan.name
-                  ? "Selected (Razorpay Ready)"
-                  : `Select ${plan.name}`}
-              </button>
+                Select {plan.name}
+              </Link>
             </div>
           ))}
+        </div>
+
+        {/* Custom Enterprises (For larger firms) */}
+        <div
+          className={`mt-8 rounded-3xl border p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 backdrop-blur-xl ${
+            isDark
+              ? "bg-[#13222e]/85 border-white/15 text-[#edf3f7]"
+              : "bg-white/95 border-white/75 text-[#12202b]"
+          }`}
+        >
+          <div className="text-center sm:text-left">
+            <span
+              className={`inline-block text-[10px] font-semibold uppercase tracking-[0.18em] mb-1.5 ${
+                isDark ? "text-[#7fb8db]" : "text-[#477894]"
+              }`}
+            >
+              For Larger Firms
+            </span>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight">
+              Custom Enterprises
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm opacity-70 max-w-xl">
+              Multi-advocate team workspaces, custom case templates, dedicated
+              SLA, and tailored firm-wide deployment.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className={`shrink-0 inline-flex items-center justify-center rounded-2xl px-8 py-4 text-sm sm:text-base font-semibold text-white transition-all hover:scale-[1.02] shadow-sm ${
+              isDark
+                ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+                : "bg-[#12202b] hover:bg-[#38627a]"
+            }`}
+          >
+            Contact Sales &rarr;
+          </Link>
         </div>
       </div>
     </main>

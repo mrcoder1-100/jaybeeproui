@@ -6,6 +6,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { LegalScaleArtwork } from "@/components/landing/LegalScaleArtwork";
 import { AppNavbar } from "@/components/shared/AppNavbar";
+import { SiteFooter } from "@/components/shared/SiteFooter";
 
 const capabilities = [
   {
@@ -81,7 +82,7 @@ export function HomeSection({
       ref={sectionRef}
       id="home-section"
       aria-label="JAYBEE Home"
-      className={`relative min-h-screen w-full flex flex-col justify-between overflow-hidden border-t bg-transparent px-6 py-8 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full flex flex-col justify-between overflow-hidden border-t bg-transparent px-4 sm:px-6 py-6 sm:py-8 transition-colors duration-300 ${
         isDark
           ? "border-white/15 text-[#edf3f7]"
           : "border-white/70 text-[#12202b]"
@@ -110,7 +111,7 @@ export function HomeSection({
       </motion.div>
 
       {/* Main Home Content */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-5xl py-16 text-center">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-5xl py-10 sm:py-16 text-center">
         <motion.div
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -265,18 +266,7 @@ export function HomeSection({
         </motion.div>
       </div>
 
-      {/* Minimal Footer */}
-      <footer
-        id="about"
-        className={`relative z-10 mx-auto w-full max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 border-t pt-6 text-xs ${
-          isDark
-            ? "border-white/15 text-white/55"
-            : "border-black/10 text-black/55"
-        }`}
-      >
-        <span>AdvocatePro &mdash; Powered by JAYBEE AI</span>
-        <span>Built for clarity, speed, and legal precision.</span>
-      </footer>
+      <SiteFooter isDark={isDark} />
     </section>
   );
 }

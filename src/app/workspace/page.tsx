@@ -23,7 +23,6 @@ import {
 import { WorkspaceSplit } from "@/components/workspace/WorkspaceSplit";
 import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
 import { LegalArtwork } from "@/components/shared/LegalArtworkSuite";
-import { StressBusterFloating } from "@/components/stress-buster/StressBusterFloating";
 
 export default function WorkspacePage() {
   const router = useRouter();
@@ -228,8 +227,6 @@ export default function WorkspacePage() {
           </div>
         </div>
       </div>
-
-      <StressBusterFloating isDark={isDark} />
     </main>
   );
 }

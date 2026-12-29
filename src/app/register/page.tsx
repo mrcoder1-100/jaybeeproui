@@ -42,7 +42,7 @@ export default function RegisterPage() {
 
   return (
     <main
-      className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 flex flex-col justify-between transition-colors duration-300 ${
+      className={`relative min-h-screen w-full overflow-x-hidden px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-between transition-colors duration-300 ${
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
@@ -82,11 +82,15 @@ export default function RegisterPage() {
         <div className={`rounded-3xl border p-7 sm:p-8 shadow-sm ${cardBg}`}>
           <div className="flex items-center gap-3 mb-6">
             <div
-              className={`flex h-9 w-9 items-center justify-center rounded-xl font-bold text-xs tracking-wider text-white ${
-                isDark ? "bg-[#477894]" : "bg-[#12202b]"
+              className={`flex h-9 w-9 items-center justify-center rounded-xl p-1 shadow-sm ${
+                isDark ? "bg-white/95" : "bg-white border border-[#12202b]/10"
               }`}
             >
-              AP
+              <img
+                src="/images/logo.png"
+                alt="AdvocatePro"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-60">

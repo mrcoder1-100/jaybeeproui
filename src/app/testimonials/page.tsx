@@ -27,7 +27,7 @@ export default function TestimonialsPage() {
         rightMotif="lawLibrary"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {

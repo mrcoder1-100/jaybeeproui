@@ -135,11 +135,11 @@ export default function ProactiveIntelligencePage() {
       }`}
     >
       <PageLegalArtworks isDark={isDark} leftMotif="strategyChess" rightMotif="sword" />
-      <div className="relative z-30 mx-auto max-w-6xl px-6 pt-8">
+      <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-12 space-y-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/* Hero + Minimal 3D Floating Core + Catchy Marketing Quotes */}
         <section className="text-center max-w-3xl mx-auto space-y-5">
           {/* Minimal 3D Orbital JAYBEE Core */}

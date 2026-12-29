@@ -30,7 +30,6 @@ import {
 import Link from "next/link";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
 import { saveWorkspace } from "@/lib/workspaceStore";
-import { StressBusterFloating } from "@/components/stress-buster/StressBusterFloating";
 import { MicWaveformButton } from "@/components/shared/MicWaveformButton";
 
 export interface WorkspaceMessage {
@@ -1026,11 +1025,15 @@ export function WorkspaceSplit({
             >
               <div className="flex items-center gap-3 mb-4">
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold ${
-                    isDark ? "bg-white text-black" : "bg-black text-white"
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl p-1.5 shadow-sm ${
+                    isDark ? "bg-white" : "bg-white border border-black/10"
                   }`}
                 >
-                  AP
+                  <img
+                    src="/images/logo.png"
+                    alt="AdvocatePro"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] opacity-70">
                   AdvocatePro
@@ -1097,8 +1100,6 @@ export function WorkspaceSplit({
           </motion.div>
         )}
       </AnimatePresence>
-
-      <StressBusterFloating isDark={isDark} />
     </motion.div>
   );
 }

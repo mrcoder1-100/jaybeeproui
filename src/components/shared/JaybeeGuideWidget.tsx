@@ -279,8 +279,26 @@ export function JaybeeGuideWidget() {
       await playAudioAndWait("/audio/tour/tour-features.mp3", 9500);
       if (cancelRef.current) return;
 
-      // 8. Pricing
+      // 8. Testimonials
       setTourStepNum(8);
+      setTourStepLabel("Advocate Testimonials");
+      router.push("/testimonials");
+      await wait(900);
+      if (cancelRef.current) return;
+      await playAudioAndWait("/audio/tour/tour-testimonials.mp3", 9500);
+      if (cancelRef.current) return;
+
+      // 9. About Us
+      setTourStepNum(9);
+      setTourStepLabel("About Us — Our Team & Mission");
+      router.push("/about");
+      await wait(900);
+      if (cancelRef.current) return;
+      await playAudioAndWait("/audio/tour/tour-about.mp3", 9500);
+      if (cancelRef.current) return;
+
+      // 10. Pricing
+      setTourStepNum(10);
       setTourStepLabel("Pricing Plans");
       router.push("/pricing");
       await wait(900);
@@ -396,13 +414,13 @@ export function JaybeeGuideWidget() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 rounded-full border border-[#12202b]/40 bg-[#13222e]/80 backdrop-blur-xl text-white px-4 py-2 shadow-2xl text-xs"
+            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] sm:w-auto max-w-md flex items-center justify-between sm:justify-start gap-2 sm:gap-3 rounded-full border border-[#12202b]/40 bg-[#13222e]/85 backdrop-blur-xl text-white px-3.5 sm:px-4 py-2 shadow-2xl text-xs"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-semibold text-[#7fb8db]">
-              Step {tourStepNum}/8
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 animate-ping" />
+            <span className="font-semibold text-[#7fb8db] shrink-0">
+              Step {tourStepNum}/10
             </span>
-            <span className="opacity-85 max-w-[240px] sm:max-w-xs truncate">
+            <span className="opacity-85 min-w-0 flex-1 sm:flex-none sm:max-w-xs truncate">
               {tourStepLabel}
             </span>
             <button
@@ -425,12 +443,16 @@ export function JaybeeGuideWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-20 right-5 z-50 w-[330px] sm:w-[360px] rounded-[28px] border border-white dark:border-[#12202b]/35 bg-white/95 dark:bg-[#13222e]/95 backdrop-blur-2xl text-[#12202b] dark:text-[#edf3f7] shadow-[0_24px_60px_rgba(5,10,25,0.42)] overflow-hidden flex flex-col"
+            className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:w-[360px] max-h-[78vh] rounded-[28px] border border-white dark:border-[#12202b]/35 bg-white/95 dark:bg-[#13222e]/95 backdrop-blur-2xl text-[#12202b] dark:text-[#edf3f7] shadow-[0_24px_60px_rgba(5,10,25,0.42)] overflow-hidden flex flex-col"
           >
             <div className="bg-gradient-to-r from-[#477894] to-[#5e8fa9] text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#477894] font-bold text-[11px]">
-                  AP
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white p-1">
+                  <img
+                    src="/images/logo.png"
+                    alt="AdvocatePro"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
                 <div>
                   <p className="text-xs font-semibold">JAYBEE Assistant</p>
@@ -619,9 +641,13 @@ export function JaybeeGuideWidget() {
           type="button"
           onClick={handleTogglePopup}
           aria-label="Open JAYBEE Guide"
-          className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#477894] hover:bg-[#38627a] text-white shadow-xl ring-2 ring-white/80 dark:ring-white/20 transition-transform hover:scale-105 cursor-pointer"
+          className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-white hover:bg-[#f4f8fb] p-2.5 shadow-xl ring-2 ring-[#477894]/40 dark:ring-white/30 transition-transform hover:scale-105 cursor-pointer"
         >
-          <span className="font-bold text-sm tracking-wider">AP</span>
+          <img
+            src="/images/logo.png"
+            alt="AdvocatePro"
+            className="h-full w-full object-contain"
+          />
         </button>
       )}
     </>

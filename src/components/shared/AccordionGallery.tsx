@@ -68,6 +68,7 @@ export default function AccordionGallery({
   const [active, setActive] = useState(
     Math.min(Math.max(defaultIndex, 0), Math.max(count - 1, 0))
   );
+  const [isCompact, setIsCompact] = useState(false);
 
   const prefersReduced =
     typeof window !== "undefined" && window.matchMedia
@@ -94,33 +95,71 @@ export default function AccordionGallery({
         const bar = barRefs.current[i];
         const text = textRefs.current[i];
 
-        const rot = isActive ? 0 : i < active ? tilt : -tilt;
-        const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
-
-        tl.to(
-          panel,
-          { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease },
-          0
-        );
-
-        if (media) {
-          const drift = Math.max(-1.5, Math.min(1.5, active - i));
-          const shift = drift * parallax * mediaSize * 0.06;
-          const gray = grayscale ? (isActive ? 0 : 1) : 0;
+        if (isCompact) {
           tl.to(
-            media,
+            panel,
             {
-              xPercent: -50,
-              yPercent: -50,
-              x: vertical ? 0 : isActive ? 0 : shift,
-              y: vertical ? (isActive ? 0 : shift) : 0,
-              "--ag-gray": gray,
-              "--ag-dim": isActive ? 0 : 0.35,
+              height: isActive ? 220 : 92,
+              rotateX: 0,
+              rotateY: 0,
               duration: dur,
               ease,
-            } as gsap.TweenVars,
+            },
             0
           );
+
+          if (media) {
+            const gray = grayscale ? (isActive ? 0 : 1) : 0;
+            tl.to(
+              media,
+              {
+                xPercent: 0,
+                yPercent: 0,
+                x: 0,
+                y: 0,
+                "--ag-gray": gray,
+                "--ag-dim": isActive ? 0 : 0.35,
+                duration: dur,
+                ease,
+              } as gsap.TweenVars,
+              0
+            );
+          }
+        } else {
+          const rot = isActive ? 0 : i < active ? tilt : -tilt;
+          const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
+
+          tl.to(
+            panel,
+            {
+              height: "auto",
+              flexGrow: isActive ? grow : 1,
+              ...rotProp,
+              duration: dur,
+              ease,
+            },
+            0
+          );
+
+          if (media) {
+            const drift = Math.max(-1.5, Math.min(1.5, active - i));
+            const shift = drift * parallax * mediaSize * 0.06;
+            const gray = grayscale ? (isActive ? 0 : 1) : 0;
+            tl.to(
+              media,
+              {
+                xPercent: -50,
+                yPercent: -50,
+                x: vertical ? 0 : isActive ? 0 : shift,
+                y: vertical ? (isActive ? 0 : shift) : 0,
+                "--ag-gray": gray,
+                "--ag-dim": isActive ? 0 : 0.35,
+                duration: dur,
+                ease,
+              } as gsap.TweenVars,
+              0
+            );
+          }
         }
 
         if (showLabels && bar && text) {
@@ -161,6 +200,7 @@ export default function AccordionGallery({
       showLabels,
       stagger,
       prefersReduced,
+      isCompact,
     ]
   );
 
@@ -169,6 +209,8 @@ export default function AccordionGallery({
     if (!el) return;
 
     const measure = () => {
+      const compact = window.innerWidth <= 640;
+      setIsCompact(compact);
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
       const usable = Math.max(total - gap * (count - 1), 120);

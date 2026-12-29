@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
 
 export const APP_NAV_ITEMS = [
@@ -9,8 +11,9 @@ export const APP_NAV_ITEMS = [
   { label: "Pricing", href: "/pricing" },
   { label: "Workspace", href: "/workspace" },
   { label: "About Us", href: "/about" },
-  { label: "Stress Buster", href: "/stress-buster" },
+  { label: "Blog", href: "/blog" },
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Contact", href: "/contact" },
 ];
 
 interface AppNavbarProps {
@@ -22,7 +25,8 @@ interface AppNavbarProps {
 }
 
 /**
- * Shared floating pill navigation bar used across Home and all feature/content pages.
+ * Shared floating pill navigation bar used across Home and all feature/content pages,
+ * with a responsive mobile drawer menu below `lg`.
  */
 export function AppNavbar({
   isDark,
@@ -31,84 +35,170 @@ export function AppNavbar({
   className = "",
 }: AppNavbarProps) {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = () => {
+    setMobileOpen(false);
+    onNavigate?.();
+  };
 
   return (
-    <header
-      className={`relative z-30 mx-auto w-full max-w-6xl rounded-3xl border px-5 sm:px-6 py-3.5 flex items-center justify-between backdrop-blur-2xl transition-colors ${
-        isDark
-          ? "bg-[#13222e]/75 border-white/15 text-[#edf3f7] shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
-          : "bg-white/65 border-white/75 text-[#12202b] shadow-[0_12px_36px_rgba(44,82,108,0.12)]"
-      } ${className}`}
-    >
-      <Link
-        href="/#home-section"
-        onClick={onNavigate}
-        className="flex items-center gap-3 shrink-0"
+    <div className={`relative z-30 mx-auto w-full max-w-6xl ${className}`}>
+      <header
+        className={`rounded-3xl border px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 backdrop-blur-2xl transition-colors ${
+          isDark
+            ? "bg-[#13222e]/80 border-white/15 text-[#edf3f7] shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+            : "bg-white/70 border-white/75 text-[#12202b] shadow-[0_12px_36px_rgba(44,82,108,0.12)]"
+        }`}
       >
+        <Link
+          href="/#home-section"
+          onClick={handleNavClick}
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0"
+        >
+          <div
+            className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl p-1 shadow-sm ${
+              isDark ? "bg-white/95" : "bg-white"
+            }`}
+          >
+            <img
+              src="/images/logo.png"
+              alt="AdvocatePro"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <span className="text-sm sm:text-base font-semibold tracking-[0.12em] sm:tracking-[0.16em]">
+            ADVOCATEPRO
+          </span>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-6">
+          {APP_NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={handleNavClick}
+                data-tour={item.label === "Workspace" ? "workspace-nav" : undefined}
+                className={`text-sm font-medium transition-colors ${
+                  isActive
+                    ? isDark
+                      ? "text-[#7fb8db] font-semibold"
+                      : "text-[#12202b] font-semibold"
+                    : isDark
+                      ? "text-white/75 hover:text-white"
+                      : "text-[#12202b]/70 hover:text-[#12202b]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <Link
+            href="/login"
+            onClick={handleNavClick}
+            className={`hidden sm:inline-block text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 transition-colors ${
+              isDark
+                ? "text-white/75 hover:text-white"
+                : "text-black/75 hover:text-black"
+            }`}
+          >
+            Login
+          </Link>
+          <Link
+            href="/register"
+            onClick={handleNavClick}
+            className={`hidden lg:inline-block rounded-xl px-4 py-1.5 text-sm font-medium transition-colors text-white ${
+              isDark
+                ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+                : "bg-[#477894] hover:bg-[#38627a]"
+            }`}
+          >
+            Register
+          </Link>
+          {onToggleTheme && (
+            <RopeThemeToggle isDark={isDark} onToggle={onToggleTheme} inline />
+          )}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className={`lg:hidden flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+              isDark
+                ? "border-white/15 bg-white/5 hover:bg-white/10"
+                : "border-[#12202b]/15 bg-white/60 hover:bg-white"
+            }`}
+          >
+            {mobileOpen ? (
+              <XMarkIcon className="h-5 w-5" />
+            ) : (
+              <Bars3Icon className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile & Tablet Dropdown Menu */}
+      {mobileOpen && (
         <div
-          className={`flex h-9 w-9 items-center justify-center rounded-xl font-bold text-sm tracking-wider text-white ${
-            isDark ? "bg-[#5c92b3]" : "bg-[#477894]"
+          className={`lg:hidden mt-2 rounded-3xl border p-4 backdrop-blur-2xl shadow-xl ${
+            isDark
+              ? "bg-[#13222e]/95 border-white/15 text-[#edf3f7]"
+              : "bg-white/95 border-white/80 text-[#12202b]"
           }`}
         >
-          AP
-        </div>
-        <span className="text-base font-semibold tracking-[0.16em]">
-          ADVOCATEPRO
-        </span>
-      </Link>
-
-      <nav className="hidden lg:flex items-center gap-6">
-        {APP_NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href;
-          return (
+          <nav className="grid grid-cols-2 gap-2">
+            {APP_NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={handleNavClick}
+                  className={`rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? isDark
+                        ? "bg-[#5c92b3]/25 text-[#7fb8db] font-semibold"
+                        : "bg-[#477894]/15 text-[#12202b] font-semibold"
+                      : isDark
+                        ? "hover:bg-white/10 text-white/80"
+                        : "hover:bg-[#12202b]/5 text-[#12202b]/80"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Link
-              key={item.label}
-              href={item.href}
-              onClick={onNavigate}
-              data-tour={item.label === "Workspace" ? "workspace-nav" : undefined}
-              className={`text-sm font-medium transition-colors ${
-                isActive
-                  ? isDark
-                    ? "text-[#7fb8db] font-semibold"
-                    : "text-[#12202b] font-semibold"
-                  : isDark
-                    ? "text-white/75 hover:text-white"
-                    : "text-[#12202b]/70 hover:text-[#12202b]"
+              href="/login"
+              onClick={handleNavClick}
+              className={`sm:hidden rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                isDark
+                  ? "hover:bg-white/10 text-white/80"
+                  : "hover:bg-[#12202b]/5 text-[#12202b]/80"
               }`}
             >
-              {item.label}
+              Login
             </Link>
-          );
-        })}
-      </nav>
-
-      <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <Link
-          href="/login"
-          onClick={onNavigate}
-          className={`text-xs sm:text-sm font-medium px-2.5 sm:px-3 py-1.5 transition-colors ${
-            isDark
-              ? "text-white/75 hover:text-white"
-              : "text-black/75 hover:text-black"
-          }`}
-        >
-          Login
-        </Link>
-        <Link
-          href="/register"
-          onClick={onNavigate}
-          className={`rounded-xl px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors text-white ${
-            isDark
-              ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
-              : "bg-[#477894] hover:bg-[#38627a]"
-          }`}
-        >
-          Register
-        </Link>
-        {onToggleTheme && (
-          <RopeThemeToggle isDark={isDark} onToggle={onToggleTheme} inline />
-        )}
-      </div>
-    </header>
+            <Link
+              href="/register"
+              onClick={handleNavClick}
+              className={`col-span-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-white transition-colors ${
+                isDark
+                  ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+                  : "bg-[#477894] hover:bg-[#38627a]"
+              }`}
+            >
+              Register
+            </Link>
+          </nav>
+        </div>
+      )}
+    </div>
   );
 }

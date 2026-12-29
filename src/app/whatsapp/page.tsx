@@ -183,7 +183,7 @@ export default function WhatsappPage() {
 
   return (
     <main
-      className={`relative min-h-screen w-full overflow-x-hidden px-6 py-8 transition-colors duration-300 ${
+      className={`relative min-h-screen w-full overflow-x-hidden px-4 sm:px-6 py-6 sm:py-8 transition-colors duration-300 ${
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >

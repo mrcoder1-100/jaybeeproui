@@ -70,11 +70,11 @@ export function JaybeeIntroAnimation({
   const accentColor = isDark ? "#679ec0" : "#477894";
 
   // Emblem vertical offset by phase
-  const emblemY = phase === 4 ? -45 : 0;
-  const emblemScale = phase === 4 ? 0.86 : 1;
+  const emblemY = phase === 4 ? -75 : 0;
+  const emblemScale = phase === 4 ? 0.8 : 1;
 
   return (
-    <div className="relative w-full max-w-5xl h-[540px] sm:h-[580px] flex items-center justify-center select-none">
+    <div className="relative w-full max-w-5xl h-[490px] sm:h-[580px] flex items-center justify-center select-none">
       {/* Phase 1: Incoming Floating Documents */}
       <AnimatePresence>
         {phase === 1 &&
@@ -212,25 +212,26 @@ export function JaybeeIntroAnimation({
               : { scale: 1, opacity: 1 }
           }
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className={`relative flex h-48 w-48 sm:h-52 sm:w-52 items-center justify-center rounded-full border transition-colors duration-300 ${isDark
-            ? "bg-[#12202b] border-[#477894]/40 shadow-[0_0_50px_rgba(157,133,255,0.2)]"
-            : "bg-white border-white/80 shadow-[0_18px_50px_rgba(20,12,46,0.2)]"
-            }`}
+          className={`relative flex h-48 w-48 sm:h-52 sm:w-52 items-center justify-center rounded-full border transition-colors duration-300 ${
+            isDark
+              ? "bg-white/95 border-white/80 shadow-[0_0_50px_rgba(127,184,219,0.28)]"
+              : "bg-white border-white/80 shadow-[0_18px_50px_rgba(20,12,46,0.2)]"
+          }`}
         >
-          {/* Crisp SVG Scales Emblem [ | ] — Iron Man Suit Piece-by-Piece Formation */}
+          {/* Original JAYBEE / AdvocatePro Logo — Piece-by-Piece Parts-Joining Intro */}
           <svg
-            viewBox="0 0 160 160"
+            viewBox="0 0 160 180"
             className="h-32 w-32 sm:h-36 sm:w-36 overflow-visible"
             fill="none"
           >
-            {/* Outer Ring of Orb (flies down from top) */}
+            {/* Outer Periwinkle Ring (flies down from top) */}
             <motion.circle
               cx="80"
-              cy="28"
-              r="11"
-              fill={isDark ? "#171717" : "#f5f5f5"}
-              stroke={isDark ? "#525252" : "#a3a3a3"}
-              strokeWidth="1.5"
+              cy="24"
+              r="15"
+              fill="none"
+              stroke="#a8c0f0"
+              strokeWidth="3.5"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { y: -150, scale: 0.3, opacity: 0 }
@@ -244,12 +245,12 @@ export function JaybeeIntroAnimation({
                 delay: ENABLE_IRONMAN_LOGO_FORMATION ? 1.4 : 0,
               }}
             />
-            {/* Core Orb (locks into ring) */}
+            {/* Core Royal-Blue Orb (locks into ring) */}
             <motion.circle
               cx="80"
-              cy="28"
-              r="5.5"
-              fill={accentColor}
+              cy="24"
+              r="7"
+              fill="#2563eb"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { y: -180, scale: 0.2, opacity: 0 }
@@ -257,8 +258,8 @@ export function JaybeeIntroAnimation({
               }
               animate={{
                 y: 0,
-                scale: [1, 1.25, 1],
-                opacity: [0.85, 1, 0.85],
+                scale: [1, 1.2, 1],
+                opacity: [0.9, 1, 0.9],
               }}
               transition={{
                 y: {
@@ -274,13 +275,13 @@ export function JaybeeIntroAnimation({
 
             {/* Top Horizontal Bar (drops in from above) */}
             <motion.line
-              x1="44"
-              y1="48"
-              x2="116"
-              y2="48"
-              stroke={isDark ? "#f8fafc" : "#0f172a"}
-              strokeWidth="3.5"
-              strokeLinecap="round"
+              x1="28"
+              y1="54"
+              x2="132"
+              y2="54"
+              stroke="#0b132b"
+              strokeWidth="3.2"
+              strokeLinecap="butt"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { y: -120, scaleX: 0.35, opacity: 0 }
@@ -297,12 +298,12 @@ export function JaybeeIntroAnimation({
             {/* Center Vertical Pillar (shoots up from bottom) */}
             <motion.line
               x1="80"
-              y1="48"
+              y1="54"
               x2="80"
-              y2="132"
-              stroke={isDark ? "#f8fafc" : "#0f172a"}
-              strokeWidth="3.5"
-              strokeLinecap="round"
+              y2="148"
+              stroke="#0b132b"
+              strokeWidth="3.2"
+              strokeLinecap="butt"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { y: 140, scaleY: 0.4, opacity: 0 }
@@ -318,13 +319,13 @@ export function JaybeeIntroAnimation({
             />
             {/* Base Bar (slides up from bottom) */}
             <motion.line
-              x1="62"
-              y1="132"
-              x2="98"
-              y2="132"
-              stroke={isDark ? "#f8fafc" : "#0f172a"}
-              strokeWidth="3.5"
-              strokeLinecap="round"
+              x1="58"
+              y1="154"
+              x2="102"
+              y2="154"
+              stroke="#0b132b"
+              strokeWidth="3.2"
+              strokeLinecap="butt"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { y: 110, scaleX: 0.3, opacity: 0 }
@@ -340,11 +341,11 @@ export function JaybeeIntroAnimation({
             />
             {/* Left Bracket [ (flies in from left wing) */}
             <motion.path
-              d="M 62 62 H 46 V 114 H 62"
-              stroke={isDark ? "#f8fafc" : "#0f172a"}
-              strokeWidth="3.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              d="M 52 70 H 32 V 134 H 52"
+              stroke="#0b132b"
+              strokeWidth="6.5"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { x: -160, y: -35, rotate: -22, opacity: 0 }
@@ -360,11 +361,11 @@ export function JaybeeIntroAnimation({
             />
             {/* Right Bracket ] (flies in from right wing) */}
             <motion.path
-              d="M 98 62 H 114 V 114 H 98"
-              stroke={isDark ? "#f8fafc" : "#0f172a"}
-              strokeWidth="3.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              d="M 108 70 H 128 V 134 H 108"
+              stroke="#0b132b"
+              strokeWidth="6.5"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
               initial={
                 ENABLE_IRONMAN_LOGO_FORMATION
                   ? { x: 160, y: 35, rotate: 22, opacity: 0 }
@@ -487,9 +488,9 @@ export function JaybeeIntroAnimation({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute bottom-10 sm:bottom-12 z-30 w-[92%] max-w-xl rounded-3xl border px-6 py-6 sm:py-7 text-center ${cardSurface}`}
+            className={`absolute bottom-5 sm:bottom-10 z-30 w-[92%] max-w-xl rounded-3xl border px-5 sm:px-6 py-5 sm:py-7 text-center ${cardSurface}`}
           >
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[0.22em] ml-[0.22em]">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-[0.22em] ml-[0.22em]">
               ADVOCATEPRO
             </h1>
             <div
