@@ -68,7 +68,7 @@ export function AppNavbar({
             />
           </div>
           <span className="text-sm sm:text-base font-semibold tracking-[0.12em] sm:tracking-[0.16em]">
-            ADVOCATEPRO
+            ADVOCATE<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>PRO</span>
           </span>
         </Link>
 

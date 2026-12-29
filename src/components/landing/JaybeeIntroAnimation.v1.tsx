@@ -491,7 +491,7 @@ export function JaybeeIntroAnimation({
               }`}
             />
             <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase opacity-75">
-              Your Superintelligent AI Law Assistant
+              Your Native Intelligence AI Law Assistant
             </p>
             <p className="mt-1.5 text-[11px] font-medium tracking-[0.2em] uppercase opacity-55">
               Powered by JAYBEE

@@ -90,10 +90,10 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "super",
-    agent: "05 · Super Intelligence",
-    title: "Not Normal AI — Super Intelligence",
+    agent: "05 · Native Intelligence",
+    title: "Not Normal AI — Native Intelligence",
     spokenText:
-      "And I am not just a normal AI — I am super intelligence. So of course, I handle document analysis, summaries, mail drafts, filing organization, and checklists too.",
+      "And I am not just a normal AI — I am native intelligence. So of course, I handle document analysis, summaries, mail drafts, filing organization, and checklists too.",
     highlights: [
       "Clause-by-clause risk analysis & executive briefs",
       "Client mail drafts, legal vault & action checklists",

@@ -106,8 +106,8 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-60">
-                AdvocatePro
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-80">
+                Advocate<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>Pro</span>
               </p>
               <p className="text-[11px] opacity-50">Powered by JAYBEE</p>
             </div>

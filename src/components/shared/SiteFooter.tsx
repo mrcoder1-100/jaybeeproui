@@ -64,7 +64,7 @@ export function SiteFooter({ isDark }: SiteFooterProps) {
               />
             </span>
             <span className="text-base font-semibold tracking-tight">
-              AdvocatePro
+              Advocate<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>Pro</span>
             </span>
           </Link>
 

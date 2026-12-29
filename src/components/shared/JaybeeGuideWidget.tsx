@@ -456,8 +456,8 @@ export function JaybeeGuideWidget() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold">JAYBEE Assistant</p>
-                  <p className="text-[10px] text-white/75">
-                    AdvocatePro Guide
+                  <p className="text-[10px] text-white/85">
+                    Advocate<span className="text-[#bfdbfe] font-semibold">Pro</span> Guide
                   </p>
                 </div>
               </div>

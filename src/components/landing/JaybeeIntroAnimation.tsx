@@ -491,7 +491,7 @@ export function JaybeeIntroAnimation({
             className={`absolute bottom-5 sm:bottom-10 z-30 w-[92%] max-w-xl rounded-3xl border px-5 sm:px-6 py-5 sm:py-7 text-center ${cardSurface}`}
           >
             <h1 className="text-xl sm:text-3xl font-bold tracking-[0.22em] ml-[0.22em]">
-              ADVOCATEPRO
+              ADVOCATE<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>PRO</span>
             </h1>
             <div
               className={`mx-auto my-3 h-[2px] w-36 rounded-full ${
@@ -499,7 +499,7 @@ export function JaybeeIntroAnimation({
               }`}
             />
             <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase opacity-75">
-              Your Superintelligent AI Law Assistant
+              Your Native Intelligence AI Law Assistant
             </p>
             <p className="mt-1.5 text-[11px] font-medium tracking-[0.2em] uppercase opacity-55">
               Powered by JAYBEE

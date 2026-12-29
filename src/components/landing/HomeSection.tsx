@@ -124,7 +124,7 @@ export function HomeSection({
                 : "border-black/15 text-black/75"
             }`}
           >
-            Feel Our Super Intelligence
+            Feel Our Native Intelligence
           </div>
 
           <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.08]">
