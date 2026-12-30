@@ -17,7 +17,7 @@ import {
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { getSavedWorkspace, StoredWorkspace } from "@/lib/workspaceStore";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 interface CourtHall {
   id: string;
@@ -151,7 +151,13 @@ export default function CourtIntelligencePage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="courthouse" rightMotif="causeList" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/capabilities/live-courts.jpg"
+        leftAlt="Live Court Display Board"
+        rightSrc="/images/sides/indian-high-court.jpg"
+        rightAlt="High Court Architecture"
+      />
       <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>
@@ -184,6 +190,20 @@ export default function CourtIntelligencePage() {
             </strong>
             .
           </p>
+
+          <div className="pt-2 flex justify-center">
+            <Link
+              href="/register"
+              className={`inline-flex items-center gap-2 rounded-2xl px-7 py-3 text-sm font-semibold text-white transition-all hover:scale-[1.02] shadow-sm ${
+                isDark
+                  ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
+                  : "bg-[#477894] hover:bg-[#38627a]"
+              }`}
+            >
+              <span>Sign up</span>
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
         </section>
 
         {/* Visual Concept Pipeline: Court Board -> JAYBEE -> Workspace */}
@@ -329,9 +349,9 @@ export default function CourtIntelligencePage() {
         </section>
 
         {/* Live Simulated Court Display Board + Workspace Link Panel */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left 7 cols: Live Court Display Board */}
-          <div className={`lg:col-span-7 rounded-3xl border overflow-hidden ${surface}`}>
+          <div className={`lg:col-span-7 h-full flex flex-col rounded-3xl border overflow-hidden ${surface}`}>
             <div
               className={`px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3 ${
                 isDark
@@ -459,58 +479,60 @@ export default function CourtIntelligencePage() {
           </div>
 
           {/* Right 5 cols: Linked Workspace Preview */}
-          <div className={`lg:col-span-5 rounded-3xl border p-6 space-y-5 ${surface}`}>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-60">
-                  Workspace Integration
-                </p>
-                <h3 className="text-lg font-semibold mt-0.5">
-                  Connected to Your AI Workspace
-                </h3>
+          <div className={`lg:col-span-5 h-full flex flex-col justify-between rounded-3xl border p-6 gap-5 ${surface}`}>
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-60">
+                    Workspace Integration
+                  </p>
+                  <h3 className="text-lg font-semibold mt-0.5">
+                    Connected to Your AI Workspace
+                  </h3>
+                </div>
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white shrink-0">
+                  <DocumentTextIcon className="h-4 w-4" />
+                </div>
               </div>
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#12202b] text-white shrink-0">
-                <DocumentTextIcon className="h-4 w-4" />
+
+              <p className={`text-xs leading-relaxed ${muted}`}>
+                When you upload a legal document in JAYBEE chat, your 60:40
+                Workspace automatically creates a{" "}
+                <strong>Live Court</strong> tab synced with this display board.
+              </p>
+
+              <div
+                className={`rounded-2xl border p-4 space-y-3 text-xs ${subtleBg} ${
+                  isDark ? "border-white/10" : "border-black/10"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">Workspace Sync Status</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#477894]">
+                    <span className="h-2 w-2 rounded-full bg-[#477894]" />
+                    Active Link
+                  </span>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-current/10">
+                  <span className={muted}>Linked Document</span>
+                  <span className="font-medium truncate max-w-[190px]">
+                    {savedWorkspace
+                      ? savedWorkspace.fileName
+                      : "Meridian_Lease_Agreement.pdf (Mock)"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className={muted}>Synced Case ID</span>
+                  <span className="font-mono font-semibold">CASE-2026-842</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className={muted}>Next Hearing Alert</span>
+                  <span>28 Dec 2026 &middot; 10:30 AM</span>
+                </div>
               </div>
             </div>
 
-            <p className={`text-xs leading-relaxed ${muted}`}>
-              When you upload a legal document in JAYBEE chat, your 60:40
-              Workspace automatically creates a{" "}
-              <strong>Live Court</strong> tab synced with this display board.
-            </p>
-
-            <div
-              className={`rounded-2xl border p-4 space-y-2.5 text-xs ${subtleBg} ${
-                isDark ? "border-white/10" : "border-black/10"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold">Workspace Sync Status</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#477894]">
-                  <span className="h-2 w-2 rounded-full bg-[#477894]" />
-                  Active Link
-                </span>
-              </div>
-              <div className="flex items-center justify-between pt-1 border-t border-current/10">
-                <span className={muted}>Linked Document</span>
-                <span className="font-medium truncate max-w-[190px]">
-                  {savedWorkspace
-                    ? savedWorkspace.fileName
-                    : "Meridian_Lease_Agreement.pdf (Mock)"}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className={muted}>Synced Case ID</span>
-                <span className="font-mono font-semibold">CASE-2026-842</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className={muted}>Next Hearing Alert</span>
-                <span>28 Dec 2026 &middot; 10:30 AM</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <Link
                 href="/workspace"
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#12202b] hover:bg-[#38627a] text-white px-4 py-2.5 text-xs font-semibold transition-colors"

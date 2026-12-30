@@ -30,7 +30,12 @@ export type LegalMotif =
   | "lantern"
   | "zenStones"
   | "owlWisdom"
-  | "lawLibrary";
+  | "lawLibrary"
+  | "chamberPhone"
+  | "mobileBrief"
+  | "billingLedger"
+  | "laurelCrest"
+  | "chamberDispatch";
 
 interface MotifProps {
   isDark: boolean;
@@ -748,6 +753,135 @@ function LawLibraryInk({ isDark, side, className }: MotifProps) {
   );
 }
 
+/** 26. Chamber Telephone & Acoustic Waves (CAAS) */
+function ChamberPhoneInk({ isDark, side, className }: MotifProps) {
+  const ink = isDark ? "#e8e6dc" : "#111210";
+  const bg = isDark ? "#13222e" : "#dce7ee";
+  return (
+    <InkArtworkFrame side={side} className={className}>
+      <SvgCanvas viewBox="0 0 320 360" side={side}>
+        <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M96 92 C128 66, 192 66, 224 92" strokeWidth="1.3" strokeDasharray="4 4" opacity="0.55" />
+          <path d="M114 108 C138 90, 182 90, 206 108" strokeWidth="1.3" opacity="0.7" />
+          {/* Handset */}
+          <path d="M62 152 C62 126, 258 126, 258 152 L250 170 C236 172, 224 166, 220 156 L100 156 C96 166, 84 172, 70 170 Z" strokeWidth="2.1" fill={bg} />
+          {/* Cradle & Body */}
+          <path d="M96 156 L96 184 M224 156 L224 184" strokeWidth="2" />
+          <path d="M68 258 L84 188 L236 188 L252 258 Z" strokeWidth="2.1" fill={ink} fillOpacity="0.05" />
+          <rect x="64" y="258" width="192" height="22" rx="4" strokeWidth="2.1" fill={bg} />
+          {/* Rotary Dial */}
+          <circle cx="160" cy="224" r="24" strokeWidth="1.8" />
+          <circle cx="160" cy="224" r="10" strokeWidth="1.2" opacity="0.65" />
+          {[0, 45, 90, 135, 180, 225, 270].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            return <circle key={deg} cx={160 + Math.cos(rad) * 17} cy={224 + Math.sin(rad) * 17} r="2.1" fill={ink} />;
+          })}
+          {/* Coiled Cord */}
+          <path d="M64 266 C44 266, 44 282, 58 286 C44 290, 44 304, 62 308" strokeWidth="1.6" />
+        </g>
+      </SvgCanvas>
+    </InkArtworkFrame>
+  );
+}
+
+/** 27. Mobile Legal Brief & Dispatch (WhatsApp) */
+function MobileBriefInk({ isDark, side, className }: MotifProps) {
+  const ink = isDark ? "#e8e6dc" : "#111210";
+  const bg = isDark ? "#13222e" : "#dce7ee";
+  return (
+    <InkArtworkFrame side={side} className={className}>
+      <SvgCanvas viewBox="0 0 320 360" side={side}>
+        <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+          <rect x="86" y="46" width="148" height="268" rx="20" strokeWidth="2.2" fill={bg} />
+          <rect x="98" y="68" width="124" height="220" rx="10" strokeWidth="1.3" opacity="0.7" />
+          <line x1="142" y1="57" x2="178" y2="57" strokeWidth="1.8" />
+          {/* Chat Bubbles */}
+          <rect x="110" y="92" width="84" height="36" rx="10" strokeWidth="1.6" fill={ink} fillOpacity="0.06" />
+          <line x1="120" y1="106" x2="180" y2="106" strokeWidth="1.2" opacity="0.7" />
+          <line x1="120" y1="116" x2="162" y2="116" strokeWidth="1.2" opacity="0.55" />
+          <rect x="126" y="144" width="84" height="40" rx="10" strokeWidth="1.6" fill={ink} fillOpacity="0.09" />
+          <line x1="136" y1="158" x2="196" y2="158" strokeWidth="1.2" opacity="0.7" />
+          <line x1="136" y1="168" x2="182" y2="168" strokeWidth="1.2" opacity="0.55" />
+          {/* Attached Brief Card */}
+          <rect x="110" y="200" width="100" height="58" rx="8" strokeWidth="1.5" />
+          <path d="M126 218 L138 218 M126 228 L194 228 M126 238 L178 238" strokeWidth="1.2" opacity="0.65" />
+          <circle cx="160" cy="300" r="5" strokeWidth="1.4" />
+        </g>
+      </SvgCanvas>
+    </InkArtworkFrame>
+  );
+}
+
+/** 28. Advocate Fee Ledger & Quill (Pricing) */
+function BillingLedgerInk({ isDark, side, className }: MotifProps) {
+  const ink = isDark ? "#e8e6dc" : "#111210";
+  const bg = isDark ? "#13222e" : "#dce7ee";
+  return (
+    <InkArtworkFrame side={side} className={className}>
+      <SvgCanvas viewBox="0 0 320 360" side={side}>
+        <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+          <rect x="66" y="64" width="188" height="236" rx="10" strokeWidth="2.1" fill={bg} />
+          <line x1="100" y1="64" x2="100" y2="300" strokeWidth="1.5" opacity="0.6" />
+          <line x1="66" y1="106" x2="254" y2="106" strokeWidth="1.6" />
+          <text x="150" y="92" fontSize="14" fontFamily="serif" fill={ink} stroke="none" opacity="0.8">LEDGER</text>
+          {[134, 164, 194, 224, 254].map((y) => (
+            <g key={y}>
+              <line x1="114" y1={y} x2="200" y2={y} strokeWidth="1.3" opacity="0.65" />
+              <line x1="212" y1={y} x2="238" y2={y} strokeWidth="1.5" opacity="0.8" />
+            </g>
+          ))}
+          {/* Rupee / Seal Mark */}
+          <circle cx="218" cy="272" r="14" strokeWidth="1.5" fill={ink} fillOpacity="0.06" />
+          <path d="M212 266 H224 M212 271 H224 M214 266 C220 266, 220 274, 213 274 L222 281" strokeWidth="1.3" />
+        </g>
+      </SvgCanvas>
+    </InkArtworkFrame>
+  );
+}
+
+/** 29. Advocate Laurel & Five-Star Crest (Testimonials) */
+function LaurelCrestInk({ isDark, side, className }: MotifProps) {
+  const ink = isDark ? "#e8e6dc" : "#111210";
+  const bg = isDark ? "#13222e" : "#dce7ee";
+  return (
+    <InkArtworkFrame side={side} className={className}>
+      <SvgCanvas viewBox="0 0 320 360" side={side}>
+        <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M160 286 C100 260, 74 200, 86 126" strokeWidth="1.9" />
+          <path d="M160 286 C220 260, 246 200, 234 126" strokeWidth="1.9" />
+          {[138, 166, 194, 222, 248].map((y, idx) => (
+            <g key={y}>
+              <ellipse cx={86 + idx * 8} cy={y} rx="12" ry="6" transform={`rotate(-32 ${86 + idx * 8} ${y})`} strokeWidth="1.4" fill={bg} />
+              <ellipse cx={234 - idx * 8} cy={y} rx="12" ry="6" transform={`rotate(32 ${234 - idx * 8} ${y})`} strokeWidth="1.4" fill={bg} />
+            </g>
+          ))}
+          <circle cx="160" cy="176" r="44" strokeWidth="1.9" fill={bg} />
+          <polygon points="160,144 168,166 192,166 173,180 180,202 160,188 140,202 147,180 128,166 152,166" strokeWidth="1.6" fill={ink} fillOpacity="0.08" />
+        </g>
+      </SvgCanvas>
+    </InkArtworkFrame>
+  );
+}
+
+/** 30. Chamber Sealed Dispatch (Contact) */
+function ChamberDispatchInk({ isDark, side, className }: MotifProps) {
+  const ink = isDark ? "#e8e6dc" : "#111210";
+  const bg = isDark ? "#13222e" : "#dce7ee";
+  return (
+    <InkArtworkFrame side={side} className={className}>
+      <SvgCanvas viewBox="0 0 320 360" side={side}>
+        <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+          <rect x="44" y="106" width="232" height="152" rx="10" strokeWidth="2.1" fill={bg} />
+          <path d="M44 114 L160 198 L276 114" strokeWidth="1.9" />
+          <path d="M44 250 L124 180 M276 250 L196 180" strokeWidth="1.5" opacity="0.65" />
+          <circle cx="160" cy="198" r="20" strokeWidth="1.8" fill={bg} />
+          <circle cx="160" cy="198" r="12" strokeWidth="1.2" opacity="0.7" />
+        </g>
+      </SvgCanvas>
+    </InkArtworkFrame>
+  );
+}
+
 export function LegalArtwork({
   motif,
   isDark,
@@ -812,6 +946,16 @@ export function LegalArtwork({
       return <OwlWisdomInk side={side} isDark={isDark} className={className} />;
     case "lawLibrary":
       return <LawLibraryInk side={side} isDark={isDark} className={className} />;
+    case "chamberPhone":
+      return <ChamberPhoneInk side={side} isDark={isDark} className={className} />;
+    case "mobileBrief":
+      return <MobileBriefInk side={side} isDark={isDark} className={className} />;
+    case "billingLedger":
+      return <BillingLedgerInk side={side} isDark={isDark} className={className} />;
+    case "laurelCrest":
+      return <LaurelCrestInk side={side} isDark={isDark} className={className} />;
+    case "chamberDispatch":
+      return <ChamberDispatchInk side={side} isDark={isDark} className={className} />;
   }
 }
 

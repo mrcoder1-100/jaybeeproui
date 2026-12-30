@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 export default function TestimonialsPage() {
   const [isDark, setIsDark] = useState(false);
@@ -21,12 +21,13 @@ export default function TestimonialsPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks
+      <PageSideImages
         isDark={isDark}
-        leftMotif="owlWisdom"
-        rightMotif="lawLibrary"
+        leftSrc="/images/sides/advocate-briefs.jpg"
+        leftAlt="Advocates in Practice"
+        rightSrc="/images/sides/indian-high-court.jpg"
+        rightAlt="Indian High Court"
       />
-
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar
           isDark={isDark}

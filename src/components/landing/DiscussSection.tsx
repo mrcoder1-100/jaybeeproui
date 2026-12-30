@@ -15,7 +15,7 @@ import {
 import { WorkspaceSplit } from "@/components/workspace/WorkspaceSplit";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
 import { saveWorkspace } from "@/lib/workspaceStore";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 import { MicWaveformButton } from "@/components/shared/MicWaveformButton";
 
 const LINE_1 = "Hi, I am Jaybee. How are you?";
@@ -431,7 +431,13 @@ export function DiscussSection({
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="torch" rightMotif="lectern" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/capabilities/caas-voice.jpg"
+        leftAlt="Voice & Chamber Desk"
+        rightSrc="/images/capabilities/live-courts.jpg"
+        rightAlt="Courtroom Readiness"
+      />
       {/* Real neural female voiceover audio */}
       <audio ref={audioRef} src="/audio/jaybee-intro.mp3" preload="auto" />
 

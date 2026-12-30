@@ -13,11 +13,18 @@ import {
   PhoneXMarkIcon,
   SpeakerWaveIcon,
   PhoneArrowDownLeftIcon,
+  UserPlusIcon,
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
+import {
+  endVoiceAgentSession,
+  isVoiceAgentConfigured,
+  sendVoiceAgentMessage,
+  startVoiceAgentSession,
+} from "@/lib/voiceAgentApi";
 
 const SIMULATED_TRANSCRIPT = [
   {
@@ -56,6 +63,7 @@ export default function CaasPage() {
   const [liveCaption, setLiveCaption] = useState("");
   const [heardText, setHeardText] = useState("");
   const callAudioRef = useRef<HTMLAudioElement | null>(null);
+  const voiceSessionIdRef = useRef<string | null>(null);
   const handleVoiceResponseRef = useRef<(spoken: string) => void>(() => {});
 
   const {
@@ -125,13 +133,36 @@ export default function CaasPage() {
     });
   }, []);
 
-  const startInternetCall = () => {
+  const startInternetCall = async () => {
     setCallMode("Internet Call");
     setCallStage("active");
     setCallSeconds(0);
     setHasExplainedPlan(false);
     setAwaitingQueryEnd(false);
     setHeardText("");
+    voiceSessionIdRef.current = null;
+
+    if (isVoiceAgentConfigured()) {
+      setLiveCaption("Connecting to JAYBEE Voice Agent...");
+      try {
+        const session = await startVoiceAgentSession({
+          source: "caas-internet-call",
+        });
+        if (session?.sessionId) {
+          voiceSessionIdRef.current = session.sessionId;
+          setLiveCaption(
+            session.replyText || "Hi, I am Jaybee. How can I help you today?"
+          );
+          if (session.audioUrl) {
+            playCaasAudio(session.audioUrl);
+            return;
+          }
+        }
+      } catch {
+        // Fall back to built-in greeting if the external voice endpoint is unreachable
+      }
+    }
+
     setLiveCaption("Hi, I am Jaybee. How can I help you today?");
     playCaasAudio("/audio/caas/greeting.mp3");
   };
@@ -139,13 +170,42 @@ export default function CaasPage() {
   const endCall = useCallback(() => {
     stopListening();
     callAudioRef.current?.pause();
+    if (voiceSessionIdRef.current) {
+      void endVoiceAgentSession(voiceSessionIdRef.current);
+      voiceSessionIdRef.current = null;
+    }
     setIsSpeaking(false);
     setCallStage("ended");
   }, [stopListening]);
 
   const handleVoiceResponse = useCallback(
-    (raw: string) => {
+    async (raw: string) => {
       if (!raw || callStage !== "active") return;
+
+      if (voiceSessionIdRef.current) {
+        try {
+          const turn = await sendVoiceAgentMessage({
+            sessionId: voiceSessionIdRef.current,
+            transcript: raw,
+          });
+          if (turn) {
+            setLiveCaption(turn.replyText);
+            if (turn.audioUrl) {
+              playCaasAudio(turn.audioUrl, () => {
+                if (turn.shouldEnd) {
+                  setCallStage("ended");
+                }
+              });
+            } else if (turn.shouldEnd) {
+              setCallStage("ended");
+            }
+            return;
+          }
+        } catch {
+          // Fall back to built-in CAAS responses if the remote turn fails
+        }
+      }
+
       const lower = raw.toLowerCase();
 
       const isNoQueries =
@@ -223,7 +283,13 @@ export default function CaasPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="witnessStand" rightMotif="clerkBell" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/capabilities/caas-voice.jpg"
+        leftAlt="CAAS Chamber Voice Desk"
+        rightSrc="/images/sides/chamber-desk.jpg"
+        rightAlt="Advocate Chamber"
+      />
       <div className="relative z-10 mx-auto w-full max-w-6xl mb-6 sm:mb-10">
         <AppNavbar
           isDark={isDark}
@@ -269,32 +335,32 @@ export default function CaasPage() {
             CAAS feature.&rdquo;
           </p>
 
-          {/* Two Required Buttons: Normal Call (tel:1234512345) & Internet Call */}
+          {/* Experience CAAS Button (White) + Own Your Chamber Hotline Button (Black) */}
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="tel:1234512345"
-              className={`inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
-                isDark
-                  ? "bg-[#477894] hover:bg-[#38627a]"
-                  : "bg-[#12202b] hover:bg-[#38627a]"
-              }`}
-            >
-              <PhoneIcon className="h-4 w-4" />
-              <span>Normal Call</span>
-            </a>
-
             <button
               type="button"
               onClick={startInternetCall}
-              className={`inline-flex items-center gap-2.5 rounded-2xl border px-8 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] cursor-pointer ${
+              className={`inline-flex items-center gap-2.5 rounded-2xl border px-8 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] cursor-pointer shadow-sm ${
                 isDark
-                  ? "border-white/15 bg-[#13222e]/80 backdrop-blur-xl hover:border-[#477894]"
-                  : "border-[#d8d5c9] bg-white/95 backdrop-blur-xl hover:border-[#12202b]"
+                  ? "border-white/20 bg-white text-[#12202b] hover:bg-white/90"
+                  : "border-[#12202b]/15 bg-white/95 text-[#12202b] hover:border-[#12202b]"
               }`}
             >
-              <GlobeAltIcon className="h-4 w-4 text-[#12202b] dark:text-[#7fb8db]" />
-              <span>Internet Call</span>
+              <PhoneIcon className="h-4 w-4" />
+              <span>Experience CAAS</span>
             </button>
+
+            <Link
+              href="/caas/own-number"
+              className={`inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] shadow-sm ${
+                isDark
+                  ? "bg-[#12202b] border border-white/20 hover:bg-[#1f3445]"
+                  : "bg-[#12202b] hover:bg-[#38627a]"
+              }`}
+            >
+              <UserPlusIcon className="h-4 w-4" />
+              <span>Own Your Chamber Hotline</span>
+            </Link>
           </div>
         </div>
 

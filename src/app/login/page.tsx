@@ -11,7 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -59,10 +59,12 @@ export default function LoginPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks
+      <PageSideImages
         isDark={isDark}
-        leftMotif="advocateBand"
-        rightMotif="signetStamp"
+        leftSrc="/images/hero-scales.jpg"
+        leftAlt="Scales of Justice"
+        rightSrc="/images/sides/legal-library.jpg"
+        rightAlt="Law Library"
         breakpoint="lg"
       />
       {/* Top Bar */}

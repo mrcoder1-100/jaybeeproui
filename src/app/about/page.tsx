@@ -16,7 +16,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 import AccordionGallery, {
   AccordionGalleryItem,
 } from "@/components/shared/AccordionGallery";
@@ -132,7 +132,13 @@ export default function AboutPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="tome" rightMotif="ladyJustice" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/sides/legal-library.jpg"
+        leftAlt="Law Library"
+        rightSrc="/images/sides/advocate-briefs.jpg"
+        rightAlt="Indian Advocates in Practice"
+      />
       <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>

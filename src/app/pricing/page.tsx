@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 const plans = [
   {
@@ -70,7 +70,13 @@ export default function PricingPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="hourglass" rightMotif="contract" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/blog/corporate-trade.jpg"
+        leftAlt="Corporate Agreements & Retainers"
+        rightSrc="/images/sides/chamber-desk.jpg"
+        rightAlt="Advocate Chambers"
+      />
       <div className="relative z-10 mx-auto max-w-6xl">
         <AppNavbar
           isDark={isDark}

@@ -4,8 +4,8 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
-import { LegalScaleArtwork } from "@/components/landing/LegalScaleArtwork";
 import { AppNavbar } from "@/components/shared/AppNavbar";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
 const capabilities = [
@@ -88,16 +88,13 @@ export function HomeSection({
           : "border-white/70 text-[#12202b]"
       }`}
     >
-      {/* Left & Right Advocate Scales of Justice Drawings */}
-      <LegalScaleArtwork
-        side="left"
+      <PageSideImages
         isDark={isDark}
-        className="hidden xl:block absolute left-3 xl:left-5 2xl:left-12 top-[220px] w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
-      />
-      <LegalScaleArtwork
-        side="right"
-        isDark={isDark}
-        className="hidden xl:block absolute right-3 xl:right-5 2xl:right-12 top-[220px] w-[145px] xl:w-[180px] 2xl:w-[255px] z-0 opacity-85"
+        leftSrc="/images/sides/chamber-desk.jpg"
+        leftAlt="Advocate Chamber Desk"
+        rightSrc="/images/blog/constitutional.jpg"
+        rightAlt="Constitutional Courthouse"
+        onlyAfterIntro
       />
 
       {/* Navigation Bar */}
@@ -146,8 +143,19 @@ export function HomeSection({
             your actual work.
           </p>
 
-          {/* Primary Action: START */}
-          <div className="mt-10 flex justify-center">
+          {/* Primary Actions: Sign up (left) & START (right) */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/register"
+              className={`inline-flex items-center justify-center rounded-2xl border px-9 py-4 text-base font-semibold tracking-wide transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] shadow-sm ${
+                isDark
+                  ? "border-white/25 bg-white/10 text-white hover:bg-white/15"
+                  : "border-[#12202b]/20 bg-white/85 text-[#12202b] hover:bg-white"
+              }`}
+            >
+              Sign up
+            </Link>
+
             <button
               type="button"
               data-tour="start-btn"

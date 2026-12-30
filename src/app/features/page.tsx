@@ -6,10 +6,12 @@ import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 import {
   ArrowLeftIcon,
   ArrowPathIcon,
+  PauseIcon,
+  PlayIcon,
   SpeakerWaveIcon,
   SpeakerXMarkIcon,
   SparklesIcon,
@@ -240,6 +242,7 @@ export default function FeaturesPage() {
   const [stage, setStage] = useState<number>(FEATURES.length);
   const [ready, setReady] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [runId, setRunId] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -279,7 +282,24 @@ export default function FeaturesPage() {
       audioRef.current = null;
     }
     setIsSpeaking(false);
+    setIsPaused(false);
   }, []);
+
+  const togglePause = () => {
+    if (isPaused) {
+      setIsPaused(false);
+      if (audioRef.current) {
+        audioRef.current
+          .play()
+          .then(() => setIsSpeaking(true))
+          .catch(() => {});
+      }
+    } else {
+      setIsPaused(true);
+      audioRef.current?.pause();
+      setIsSpeaking(false);
+    }
+  };
 
   // Drive audio + stage progression for intro (-1) and features (0..4)
   useEffect(() => {
@@ -384,7 +404,13 @@ export default function FeaturesPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="gavel" rightMotif="constitution" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/sides/legal-library.jpg"
+        leftAlt="Legal Knowledge Library"
+        rightSrc="/images/capabilities/proactive-brain.jpg"
+        rightAlt="AI Legal Platform"
+      />
       {/* Top Bar: Minimal during explanation, Floating Pill Navbar once JAYBEE finishes */}
       {stage >= FEATURES.length ? (
         <motion.div
@@ -446,6 +472,28 @@ export default function FeaturesPage() {
           </Link>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={togglePause}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer transition-colors ${
+                isDark
+                  ? "border-[#5c92b3]/50 bg-[#5c92b3]/20 text-[#7fb8db] hover:bg-[#5c92b3]/30"
+                  : "border-[#477894]/30 bg-[#477894]/10 text-[#12202b] hover:bg-[#477894]/20"
+              }`}
+            >
+              {isPaused ? (
+                <>
+                  <PlayIcon className="h-3.5 w-3.5" />
+                  <span>Resume</span>
+                </>
+              ) : (
+                <>
+                  <PauseIcon className="h-3.5 w-3.5" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={handleReplay}

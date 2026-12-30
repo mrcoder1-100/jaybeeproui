@@ -118,7 +118,7 @@ export function AppNavbar({
                 : "bg-[#477894] hover:bg-[#38627a]"
             }`}
           >
-            Register
+            Sign up
           </Link>
           {onToggleTheme && (
             <RopeThemeToggle isDark={isDark} onToggle={onToggleTheme} inline />
@@ -194,7 +194,7 @@ export function AppNavbar({
                   : "bg-[#477894] hover:bg-[#38627a]"
               }`}
             >
-              Register
+              Sign up
             </Link>
           </nav>
         </div>

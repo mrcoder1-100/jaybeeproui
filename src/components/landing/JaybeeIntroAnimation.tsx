@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckIcon, FolderIcon, DocumentTextIcon } from "@heroicons/react/24/solid";
+import { CheckIcon, FolderIcon } from "@heroicons/react/24/solid";
 
 interface JaybeeIntroAnimationProps {
   isDark: boolean;
@@ -22,13 +22,55 @@ const PHASE_TIMINGS: { phase: Phase; durationMs: number }[] = [
   { phase: 4, durationMs: 3200 },
 ];
 
-const INCOMING_DOCS = [
-  { id: "d1", startX: -260, startY: -120, delay: 0 },
-  { id: "d2", startX: 260, startY: -110, delay: 0.15 },
-  { id: "d3", startX: -280, startY: 70, delay: 0.3 },
-  { id: "d4", startX: 270, startY: 85, delay: 0.45 },
-  { id: "d5", startX: -140, startY: -190, delay: 0.2 },
-  { id: "d6", startX: 150, startY: 165, delay: 0.35 },
+const NEURAL_STREAMS = [
+  {
+    id: "n1",
+    label: "Statutes",
+    path: "M 95 95 Q 240 120 400 250",
+    startX: -270,
+    startY: -135,
+    delay: 0,
+  },
+  {
+    id: "n2",
+    label: "Case Law",
+    path: "M 705 100 Q 560 125 400 250",
+    startX: 270,
+    startY: -130,
+    delay: 0.14,
+  },
+  {
+    id: "n3",
+    label: "Precedents",
+    path: "M 70 255 Q 230 220 400 250",
+    startX: -290,
+    startY: 10,
+    delay: 0.28,
+  },
+  {
+    id: "n4",
+    label: "Contracts",
+    path: "M 730 260 Q 570 220 400 250",
+    startX: 290,
+    startY: 15,
+    delay: 0.22,
+  },
+  {
+    id: "n5",
+    label: "Pleadings",
+    path: "M 130 410 Q 260 355 400 250",
+    startX: -245,
+    startY: 135,
+    delay: 0.36,
+  },
+  {
+    id: "n6",
+    label: "Evidence",
+    path: "M 670 405 Q 540 350 400 250",
+    startX: 245,
+    startY: 130,
+    delay: 0.42,
+  },
 ];
 
 export function JaybeeIntroAnimation({
@@ -75,29 +117,110 @@ export function JaybeeIntroAnimation({
 
   return (
     <div className="relative w-full max-w-5xl h-[490px] sm:h-[580px] flex items-center justify-center select-none">
-      {/* Phase 1: Incoming Floating Documents */}
+      {/* Phase 1: Neural Synapse Streams Feeding the JAYBEE Brain */}
       <AnimatePresence>
-        {phase === 1 &&
-          INCOMING_DOCS.map((doc) => (
-            <motion.div
-              key={doc.id}
-              initial={{ opacity: 0, x: doc.startX, y: doc.startY, scale: 0.9 }}
-              animate={{
-                opacity: [0, 1, 1, 0],
-                x: [doc.startX, doc.startX * 0.45, 0],
-                y: [doc.startY, doc.startY * 0.45, 0],
-                scale: [0.9, 1, 0.5],
-              }}
+        {phase === 1 && (
+          <>
+            {/* Curved Neural Pathways + Light Impulses Converging to Center */}
+            <motion.svg
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.35, delay: doc.delay, ease: "easeInOut" }}
-              className={`absolute z-10 flex h-11 w-9 items-center justify-center rounded-lg border ${isDark
-                ? "bg-[#13222e] border-white/25 text-white"
-                : "bg-white border-white/80 text-[#12202b] shadow-md"
-                }`}
+              transition={{ duration: 0.35 }}
+              viewBox="0 0 800 500"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+              fill="none"
             >
-              <DocumentTextIcon className="h-5 w-5" />
-            </motion.div>
-          ))}
+              {NEURAL_STREAMS.map((stream) => (
+                <g key={stream.id}>
+                  <motion.path
+                    d={stream.path}
+                    stroke={isDark ? "#60a5fa" : "#2563eb"}
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeDasharray="6 6"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{
+                      pathLength: [0, 1],
+                      opacity: [0, 0.7, 0.15],
+                    }}
+                    transition={{
+                      duration: 1.25,
+                      delay: stream.delay,
+                      ease: "easeInOut",
+                    }}
+                  />
+                  <motion.path
+                    d={stream.path}
+                    stroke={isDark ? "#93c5fd" : "#3b82f6"}
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0.16, pathOffset: 0, opacity: 0 }}
+                    animate={{
+                      pathOffset: [0, 0.85],
+                      opacity: [0, 1, 0],
+                    }}
+                    transition={{
+                      duration: 1.15,
+                      delay: stream.delay + 0.1,
+                      ease: "easeIn",
+                    }}
+                  />
+                </g>
+              ))}
+
+              {/* Expanding Brain-Absorption Pulse Ring */}
+              <motion.circle
+                cx="400"
+                cy="250"
+                r="95"
+                stroke={isDark ? "#60a5fa" : "#2563eb"}
+                strokeWidth="2"
+                initial={{ scale: 0.85, opacity: 0 }}
+                animate={{ scale: [0.85, 1.35], opacity: [0.65, 0] }}
+                transition={{
+                  duration: 1.1,
+                  delay: 0.45,
+                  repeat: 1,
+                  ease: "easeOut",
+                }}
+              />
+            </motion.svg>
+
+            {/* Glowing Knowledge Nodes Flowing Into the Core */}
+            {NEURAL_STREAMS.map((stream) => (
+              <motion.div
+                key={`node-${stream.id}`}
+                initial={{
+                  opacity: 0,
+                  x: stream.startX,
+                  y: stream.startY,
+                  scale: 0.88,
+                }}
+                animate={{
+                  opacity: [0, 1, 0.95, 0],
+                  x: [stream.startX, stream.startX * 0.4, 0],
+                  y: [stream.startY, stream.startY * 0.4, 0],
+                  scale: [0.88, 1, 0.42],
+                }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  duration: 1.3,
+                  delay: stream.delay,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`absolute z-10 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-wide backdrop-blur-md ${
+                  isDark
+                    ? "bg-[#13222e]/90 border-[#60a5fa]/45 text-[#dbeafe] shadow-[0_0_20px_rgba(59,130,246,0.35)]"
+                    : "bg-white/95 border-[#2563eb]/35 text-[#12202b] shadow-[0_6px_22px_rgba(37,99,235,0.22)]"
+                }`}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                <span>{stream.label}</span>
+              </motion.div>
+            ))}
+          </>
+        )}
       </AnimatePresence>
 
       {/* Connector Lines for Phase 2 (Radial) */}

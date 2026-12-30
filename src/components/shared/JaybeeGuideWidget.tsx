@@ -5,6 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   PaperAirplaneIcon,
+  PauseIcon,
+  PlayIcon,
   StopIcon,
   XMarkIcon,
   SparklesIcon,
@@ -55,6 +57,8 @@ export function JaybeeGuideWidget() {
   } | null>(null);
 
   const cancelRef = useRef(false);
+  const [tourPaused, setTourPaused] = useState(false);
+  const tourPausedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const greetAudioRef = useRef<HTMLAudioElement | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -100,8 +104,16 @@ export function JaybeeGuideWidget() {
     };
   }, [pathname, tourRunning]);
 
-  const wait = (ms: number) =>
-    new Promise<void>((resolve) => setTimeout(resolve, ms));
+  const wait = useCallback(async (ms: number) => {
+    let elapsed = 0;
+    while (elapsed < ms) {
+      if (cancelRef.current) return;
+      await new Promise<void>((resolve) => setTimeout(resolve, 100));
+      if (!tourPausedRef.current) {
+        elapsed += 100;
+      }
+    }
+  }, []);
 
   const playAudioAndWait = useCallback((src: string, fallbackMs: number) => {
     return new Promise<void>((resolve) => {
@@ -110,7 +122,7 @@ export function JaybeeGuideWidget() {
         return;
       }
       if (replyModeRef.current === "text" || isMutedRef.current) {
-        setTimeout(resolve, Math.min(fallbackMs, 1800));
+        wait(Math.min(fallbackMs, 1800)).then(resolve);
         return;
       }
       if (audioRef.current) {
@@ -133,14 +145,14 @@ export function JaybeeGuideWidget() {
 
       audio.onended = done;
       audio.onerror = () => {
-        setTimeout(done, fallbackMs);
+        wait(fallbackMs).then(done);
       };
 
       audio.play().catch(() => {
-        setTimeout(done, fallbackMs);
+        wait(fallbackMs).then(done);
       });
     });
-  }, []);
+  }, [wait]);
 
   const highlightElement = (selector: string) => {
     const el = document.querySelector(selector);
@@ -160,8 +172,22 @@ export function JaybeeGuideWidget() {
     }, 350);
   };
 
+  const toggleTourPause = useCallback(() => {
+    if (tourPausedRef.current) {
+      tourPausedRef.current = false;
+      setTourPaused(false);
+      audioRef.current?.play().catch(() => {});
+    } else {
+      tourPausedRef.current = true;
+      setTourPaused(true);
+      audioRef.current?.pause();
+    }
+  }, []);
+
   const stopTour = useCallback(() => {
     cancelRef.current = true;
+    tourPausedRef.current = false;
+    setTourPaused(false);
     tourStartingRef.current = false;
     if (audioRef.current) {
       audioRef.current.pause();
@@ -416,7 +442,11 @@ export function JaybeeGuideWidget() {
             exit={{ opacity: 0, y: 16 }}
             className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] sm:w-auto max-w-md flex items-center justify-between sm:justify-start gap-2 sm:gap-3 rounded-full border border-[#12202b]/40 bg-[#13222e]/85 backdrop-blur-xl text-white px-3.5 sm:px-4 py-2 shadow-2xl text-xs"
           >
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 animate-ping" />
+            <span
+              className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                tourPaused ? "bg-amber-400" : "bg-emerald-400 animate-ping"
+              }`}
+            />
             <span className="font-semibold text-[#7fb8db] shrink-0">
               Step {tourStepNum}/10
             </span>
@@ -425,8 +455,25 @@ export function JaybeeGuideWidget() {
             </span>
             <button
               type="button"
+              onClick={toggleTourPause}
+              className="inline-flex items-center gap-1 rounded-full bg-[#477894] hover:bg-[#5c92b3] px-2.5 py-1 text-[11px] font-semibold cursor-pointer shrink-0"
+            >
+              {tourPaused ? (
+                <>
+                  <PlayIcon className="h-3 w-3" />
+                  <span>Resume</span>
+                </>
+              ) : (
+                <>
+                  <PauseIcon className="h-3 w-3" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
               onClick={stopTour}
-              className="inline-flex items-center gap-1 rounded-full bg-red-600 hover:bg-red-700 px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-red-600 hover:bg-red-700 px-2.5 py-1 text-[11px] font-semibold cursor-pointer shrink-0"
             >
               <StopIcon className="h-3 w-3" />
               <span>Stop</span>

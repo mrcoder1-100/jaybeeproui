@@ -13,7 +13,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 interface WaMessage {
   id: string;
@@ -187,7 +187,13 @@ export default function WhatsappPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="legalNotice" rightMotif="deskLamp" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/capabilities/whatsapp-anywhere.jpg"
+        leftAlt="Operate Through WhatsApp"
+        rightSrc="/images/blog/civil-cpc.jpg"
+        rightAlt="Legal Notices & Case Briefs"
+      />
       <div className="relative z-10 mx-auto max-w-6xl mb-12">
         <AppNavbar
           isDark={isDark}

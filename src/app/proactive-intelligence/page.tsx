@@ -13,6 +13,8 @@ import {
   BuildingLibraryIcon,
   SparklesIcon,
   SpeakerWaveIcon,
+  PauseIcon,
+  PlayIcon,
   StopIcon,
   ChatBubbleLeftEllipsisIcon,
   ArrowPathIcon,
@@ -21,7 +23,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 const DELIVERABLES = [
   {
@@ -54,16 +56,41 @@ const DELIVERABLES = [
 export default function ProactiveIntelligencePage() {
   const [isDark, setIsDark] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const playExplanation = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.currentTime = 0;
+    setIsPaused(false);
     audio
       .play()
       .then(() => {
         setIsSpeaking(true);
+      })
+      .catch(() => {
+        setIsSpeaking(false);
+      });
+  }, []);
+
+  const pauseExplanation = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+    }
+    setIsSpeaking(false);
+    setIsPaused(true);
+  }, []);
+
+  const resumeExplanation = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio
+      .play()
+      .then(() => {
+        setIsSpeaking(true);
+        setIsPaused(false);
       })
       .catch(() => {
         setIsSpeaking(false);
@@ -77,6 +104,7 @@ export default function ProactiveIntelligencePage() {
       audio.currentTime = 0;
     }
     setIsSpeaking(false);
+    setIsPaused(false);
   }, []);
 
   useEffect(() => {
@@ -89,6 +117,7 @@ export default function ProactiveIntelligencePage() {
 
     const handleEnded = () => {
       setIsSpeaking(false);
+      setIsPaused(false);
     };
 
     audio.addEventListener("ended", handleEnded);
@@ -134,7 +163,13 @@ export default function ProactiveIntelligencePage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks isDark={isDark} leftMotif="strategyChess" rightMotif="sword" />
+      <PageSideImages
+        isDark={isDark}
+        leftSrc="/images/capabilities/proactive-brain.jpg"
+        leftAlt="Proactive Legal Intelligence"
+        rightSrc="/images/blog/criminal-bns.jpg"
+        rightAlt="Legal Research & Statutes"
+      />
       <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />
       </div>
@@ -238,7 +273,9 @@ export default function ProactiveIntelligencePage() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-60">
                   {isSpeaking
                     ? "JAYBEE is Explaining Live..."
-                    : "JAYBEE Voice Briefing"}
+                    : isPaused
+                      ? "JAYBEE Voice Briefing · Paused"
+                      : "JAYBEE Voice Briefing"}
                 </p>
                 <h2 className="text-lg font-semibold">
                   What is Proactive Intelligence to Lawyers?
@@ -272,14 +309,43 @@ export default function ProactiveIntelligencePage() {
               </div>
 
               {isSpeaking ? (
-                <button
-                  type="button"
-                  onClick={stopExplanation}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-current/15 px-3.5 py-2 text-xs font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                >
-                  <StopIcon className="h-3.5 w-3.5" />
-                  <span>Stop</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={pauseExplanation}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#477894] hover:bg-[#38627a] text-white px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <PauseIcon className="h-3.5 w-3.5" />
+                    <span>Pause</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={stopExplanation}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-current/15 px-3.5 py-2 text-xs font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  >
+                    <StopIcon className="h-3.5 w-3.5" />
+                    <span>Stop</span>
+                  </button>
+                </>
+              ) : isPaused ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={resumeExplanation}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#477894] hover:bg-[#38627a] text-white px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <PlayIcon className="h-3.5 w-3.5" />
+                    <span>Resume</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={stopExplanation}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-current/15 px-3.5 py-2 text-xs font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  >
+                    <StopIcon className="h-3.5 w-3.5" />
+                    <span>Stop</span>
+                  </button>
+                </>
               ) : (
                 <button
                   type="button"

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
-import { PageLegalArtworks } from "@/components/shared/LegalArtworkSuite";
+import { PageSideImages } from "@/components/shared/PageSideImages";
 
 const PRACTICE_AREAS = [
   "Constitutional & Writ Litigation",
@@ -56,12 +56,13 @@ export default function ContactPage() {
         isDark ? "bg-transparent text-[#edf3f7]" : "bg-transparent text-[#12202b]"
       }`}
     >
-      <PageLegalArtworks
+      <PageSideImages
         isDark={isDark}
-        leftMotif="signetStamp"
-        rightMotif="fountainPen"
+        leftSrc="/images/sides/chamber-desk.jpg"
+        leftAlt="Chamber Consultation"
+        rightSrc="/images/blog/corporate-trade.jpg"
+        rightAlt="Partner Desk"
       />
-
       <div className="relative z-30 mx-auto max-w-6xl mb-12">
         <AppNavbar
           isDark={isDark}
