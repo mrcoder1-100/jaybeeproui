@@ -1,10 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  Bars3Icon,
+  CheckIcon,
+  ChevronDownIcon,
+  GlobeAltIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
+
+const NAV_LANGUAGES = [
+  { code: "en", short: "EN", label: "English" },
+  { code: "hi", short: "HI", label: "हिन्दी · Hindi" },
+  { code: "ta", short: "TA", label: "தமிழ் · Tamil" },
+  { code: "kn", short: "KN", label: "ಕನ್ನಡ · Kannada" },
+] as const;
+
+const LANG_STORAGE_KEY = "advocatepro-language";
 
 export const APP_NAV_ITEMS = [
   { label: "Features", href: "/features" },
@@ -36,6 +51,51 @@ export function AppNavbar({
 }: AppNavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [langCode, setLangCode] = useState<string>("en");
+  const langRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && NAV_LANGUAGES.some((l) => l.code === saved)) {
+      setLangCode(saved);
+    }
+    const onLangEvent = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      if (code) setLangCode(code);
+    };
+    const onDocClick = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    window.addEventListener("advocatepro:language-change", onLangEvent);
+    document.addEventListener("mousedown", onDocClick);
+    return () => {
+      window.removeEventListener("advocatepro:language-change", onLangEvent);
+      document.removeEventListener("mousedown", onDocClick);
+    };
+  }, []);
+
+  const handleSelectLanguage = (code: string) => {
+    setLangCode(code);
+    setLangOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, code);
+      } catch {
+        // ignore
+      }
+      document.documentElement.lang = code;
+      window.dispatchEvent(
+        new CustomEvent("advocatepro:language-change", { detail: code })
+      );
+    }
+  };
+
+  const activeLang =
+    NAV_LANGUAGES.find((l) => l.code === langCode) ?? NAV_LANGUAGES[0];
 
   const handleNavClick = () => {
     setMobileOpen(false);
@@ -43,7 +103,7 @@ export function AppNavbar({
   };
 
   return (
-    <div className={`relative z-30 mx-auto w-full max-w-6xl ${className}`}>
+    <div className={`relative z-40 mx-auto w-full max-w-6xl ${className}`}>
       <header
         className={`rounded-3xl border px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 backdrop-blur-2xl transition-colors ${
           isDark
@@ -98,6 +158,65 @@ export function AppNavbar({
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Compact Language & Audio Switcher */}
+          <div ref={langRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangOpen((o) => !o)}
+              title="App & Audio Language"
+              aria-label="Select App and Audio Language"
+              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                isDark
+                  ? "border-white/15 bg-white/5 text-white/85 hover:bg-white/10"
+                  : "border-[#12202b]/15 bg-white/60 text-[#12202b] hover:bg-white"
+              }`}
+            >
+              <GlobeAltIcon className="h-3.5 w-3.5 opacity-75" />
+              <span>{activeLang.short}</span>
+              <ChevronDownIcon
+                className={`h-3 w-3 opacity-60 transition-transform ${
+                  langOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {langOpen && (
+              <div
+                className={`absolute right-0 mt-2 w-48 rounded-2xl border p-1.5 backdrop-blur-2xl shadow-2xl z-50 ${
+                  isDark
+                    ? "bg-[#13222e]/95 border-white/15 text-[#edf3f7]"
+                    : "bg-white/95 border-black/10 text-[#12202b]"
+                }`}
+              >
+                <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] opacity-55">
+                  App &amp; Audio Language
+                </p>
+                {NAV_LANGUAGES.map((l) => {
+                  const selected = l.code === langCode;
+                  return (
+                    <button
+                      key={l.code}
+                      type="button"
+                      onClick={() => handleSelectLanguage(l.code)}
+                      className={`w-full flex items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-colors cursor-pointer ${
+                        selected
+                          ? isDark
+                            ? "bg-[#5c92b3] text-white font-semibold"
+                            : "bg-[#477894] text-white font-semibold"
+                          : isDark
+                            ? "hover:bg-white/10 text-white/85"
+                            : "hover:bg-[#477894]/10 text-[#12202b]"
+                      }`}
+                    >
+                      <span>{l.label}</span>
+                      {selected && <CheckIcon className="h-3.5 w-3.5" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <Link
             href="/login"
             onClick={handleNavClick}

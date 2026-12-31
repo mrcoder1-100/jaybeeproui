@@ -102,7 +102,7 @@ export function HomeSection({
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         variants={emerge(0)}
-        className="relative z-10 w-full"
+        className="relative z-40 w-full"
       >
         <AppNavbar isDark={isDark} onToggleTheme={onToggleTheme} />
       </motion.div>

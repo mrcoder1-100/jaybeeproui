@@ -5,6 +5,7 @@ import { LandingHero } from "@/components/landing/LandingHero";
 import { HomeSection } from "@/components/landing/HomeSection";
 import { DiscussSection } from "@/components/landing/DiscussSection";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
+import { LocationLanguagePrompt } from "@/components/shared/LocationLanguagePrompt";
 
 export default function Home() {
   const [isDark, setIsDark] = useState(false);
@@ -89,6 +90,7 @@ export default function Home() {
         onStart={() => setShowDiscuss(true)}
         onToggleTheme={handleToggleTheme}
       />
+      <LocationLanguagePrompt isDark={isDark} />
     </main>
   );
 }
