@@ -74,8 +74,8 @@ export default function PricingPage() {
         isDark={isDark}
         leftSrc="/images/blog/corporate-trade.jpg"
         leftAlt="Corporate Agreements & Retainers"
-        rightSrc="/images/sides/chamber-desk.jpg"
-        rightAlt="Advocate Chambers"
+        rightSrc="/images/sides/pricing-scales-ledger.jpg"
+        rightAlt="Brass Scales of Justice & Legal Folios"
       />
       <div className="relative z-10 mx-auto max-w-6xl">
         <AppNavbar
@@ -97,7 +97,7 @@ export default function PricingPage() {
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
             Choose Your Plan
           </h1>
-          <p className="mt-3 text-sm sm:text-base opacity-65 max-w-xl mx-auto">
+          <p className="mt-3 text-base sm:text-lg opacity-75 max-w-xl mx-auto">
             Unlock unlimited legal drafting, clause analysis, and case
             organisation.
           </p>
@@ -107,22 +107,18 @@ export default function PricingPage() {
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`rounded-3xl border p-7 flex flex-col justify-between transition-all ${
-                plan.highlighted
-                  ? isDark
-                    ? "border-white bg-white/[0.04]"
-                    : "border-black bg-black/[0.02]"
-                  : isDark
-                    ? "border-white/15"
-                    : "border-black/15"
+              className={`rounded-3xl border-[1.5px] p-7 flex flex-col justify-between transition-all ${
+                isDark
+                  ? "border-white/80 bg-white/[0.04]"
+                  : "border-black/85 bg-black/[0.02]"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-lg font-semibold">{plan.name}</h2>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h2 className="text-2xl font-semibold leading-snug">{plan.name}</h2>
                   {plan.highlighted && (
                     <span
-                      className={`rounded-full px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                      className={`shrink-0 rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wider ${
                         isDark ? "bg-white text-black" : "bg-black text-white"
                       }`}
                     >
@@ -131,25 +127,42 @@ export default function PricingPage() {
                   )}
                 </div>
 
-                <div className="flex items-baseline gap-1 mb-3">
+                {plan.highlighted && (
+                  <div className="mb-2.5">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide ${
+                        isDark
+                          ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
+                          : "border-emerald-600/35 bg-emerald-500/15 text-emerald-800"
+                      }`}
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      Promotional Offer
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex items-baseline gap-1.5 mb-3">
                   <span
-                    className={`text-3xl font-bold ${
-                      isDark ? "text-[#5c92b3]" : "text-[#477894]"
+                    className={`text-4xl sm:text-5xl font-bold ${
+                      isDark ? "text-white" : "text-black"
                     }`}
                   >
                     {plan.price}
                   </span>
                   {plan.period && (
-                    <span className="text-xs opacity-60">{plan.period}</span>
+                    <span className="text-base opacity-75">{plan.period}</span>
                   )}
                 </div>
 
-                <p className="text-xs opacity-65 mb-6">{plan.description}</p>
+                <p className="text-base opacity-80 mb-6 leading-relaxed">
+                  {plan.description}
+                </p>
 
-                <ul className="space-y-2.5 text-xs mb-8">
+                <ul className="space-y-3 text-base mb-8">
                   {plan.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2">
-                      <CheckIcon className="h-4 w-4 shrink-0 mt-0.5" />
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <CheckIcon className="h-5 w-5 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -158,14 +171,10 @@ export default function PricingPage() {
 
               <Link
                 href={`/checkout?plan=${plan.slug}`}
-                className={`w-full text-center block rounded-xl py-2.5 text-xs font-semibold transition-colors ${
-                  plan.highlighted
-                    ? isDark
-                      ? "bg-[#477894] text-white hover:bg-[#38627a]"
-                      : "bg-[#12202b] text-white hover:bg-[#38627a]"
-                    : isDark
-                      ? "border border-white/15 hover:bg-[#477894] hover:text-white"
-                      : "border border-[#dcd9cd] hover:bg-[#12202b] hover:text-white"
+                className={`w-full text-center block rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
+                  isDark
+                    ? "bg-[#477894] text-white border-[1.5px] border-[#5c92b3] hover:bg-[#38627a]"
+                    : "bg-[#12202b] text-white border-[1.5px] border-[#12202b] hover:bg-[#38627a] hover:border-[#38627a]"
                 }`}
               >
                 Select {plan.name}

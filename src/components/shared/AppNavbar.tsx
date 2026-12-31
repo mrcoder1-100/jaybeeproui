@@ -13,7 +13,7 @@ export const APP_NAV_ITEMS = [
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Testimonials", href: "/testimonials" },
-  { label: "Contact", href: "/contact" },
+  { label: "Request Demo", href: "/contact" },
 ];
 
 interface AppNavbarProps {

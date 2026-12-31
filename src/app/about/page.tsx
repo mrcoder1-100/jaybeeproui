@@ -136,8 +136,8 @@ export default function AboutPage() {
         isDark={isDark}
         leftSrc="/images/sides/legal-library.jpg"
         leftAlt="Law Library"
-        rightSrc="/images/sides/advocate-briefs.jpg"
-        rightAlt="Indian Advocates in Practice"
+        rightSrc="/images/sides/about-court-pillars.jpg"
+        rightAlt="High Court Colonnade"
       />
       <div className="relative z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-6 sm:pt-8">
         <AppNavbar isDark={isDark} onToggleTheme={handleToggleTheme} />

@@ -153,21 +153,21 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
           className="text-center max-w-2xl mx-auto mb-14"
         >
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-5 ${
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] mb-5 ${
               isDark
                 ? "border-[#477894]/50 bg-[#477894]/15 text-[#7fb8db]"
                 : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
-            <ChatBubbleBottomCenterTextIcon className="h-3.5 w-3.5" />
+            <ChatBubbleBottomCenterTextIcon className="h-4 w-4" />
             Trusted by Advocates
           </span>
 
-          <h2 className="font-editorial text-3xl sm:text-5xl font-normal tracking-tight leading-[1.1]">
+          <h2 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight leading-[1.1]">
             What Advocates Say About JAYBEE
           </h2>
           <p
-            className={`mt-4 text-sm sm:text-base ${
+            className={`mt-4 text-base sm:text-lg ${
               isDark ? "text-white/65" : "text-black/65"
             }`}
           >
@@ -201,14 +201,14 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
                       sIdx < item.rating ? (
                         <StarIcon
                           key={sIdx}
-                          className={`h-3.5 w-3.5 ${
+                          className={`h-4 w-4 ${
                             isDark ? "text-[#7fb8db]" : "text-[#12202b]"
                           }`}
                         />
                       ) : (
                         <StarOutlineIcon
                           key={sIdx}
-                          className={`h-3.5 w-3.5 ${
+                          className={`h-4 w-4 ${
                             isDark ? "text-white/25" : "text-black/25"
                           }`}
                         />
@@ -216,8 +216,8 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
                     )}
                   </div>
                   <span
-                    className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
-                      isDark ? "text-white/50" : "text-black/50"
+                    className={`text-xs font-semibold uppercase tracking-[0.12em] ${
+                      isDark ? "text-white/55" : "text-black/55"
                     }`}
                   >
                     {item.featureUsed}
@@ -226,7 +226,7 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
 
                 {/* Review Quote */}
                 <p
-                  className={`text-xs sm:text-[13px] leading-relaxed ${
+                  className={`text-sm sm:text-base leading-relaxed ${
                     isDark ? "text-white/85" : "text-[#12202b]/85"
                   }`}
                 >
@@ -237,17 +237,17 @@ export function TestimonialsSection({ isDark }: TestimonialsSectionProps) {
               {/* Reviewer Identity */}
               <div className="mt-6 pt-4 border-t border-current/10 flex items-center gap-3">
                 <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white ${
                     isDark ? "bg-[#477894]" : "bg-[#12202b]"
                   }`}
                 >
                   {item.initials}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate">{item.name}</p>
+                  <p className="text-sm font-semibold truncate">{item.name}</p>
                   <p
-                    className={`text-[11px] truncate ${
-                      isDark ? "text-white/55" : "text-black/55"
+                    className={`text-xs truncate ${
+                      isDark ? "text-white/60" : "text-black/60"
                     }`}
                   >
                     {item.role} &middot; {item.court}

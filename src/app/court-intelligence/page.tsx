@@ -193,7 +193,7 @@ export default function CourtIntelligencePage() {
 
           <div className="pt-2 flex justify-center">
             <Link
-              href="/register"
+              href="/court-intelligence/signup"
               className={`inline-flex items-center gap-2 rounded-2xl px-7 py-3 text-sm font-semibold text-white transition-all hover:scale-[1.02] shadow-sm ${
                 isDark
                   ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
