@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { JaybeeIntroAnimation } from "./JaybeeIntroAnimation";
+import { getSavedAudioLanguage } from "@/lib/transliteration";
 
 interface LandingHeroProps {
   isDark: boolean;
@@ -14,33 +15,54 @@ export function LandingHero({ isDark }: LandingHeroProps) {
   const scrollCueAudioRef = useRef<HTMLAudioElement | null>(null);
   const playedCueRef = useRef(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const audioLang = getSavedAudioLanguage();
+    const src =
+      audioLang !== "en"
+        ? `/audio/${audioLang}/scroll-to-explore.mp3`
+        : "/audio/scroll-to-explore.mp3";
+    const preloaded = new Audio(src);
+    preloaded.preload = "auto";
+    preloaded.load();
+    scrollCueAudioRef.current = preloaded;
+
+    return () => {
+      preloaded.pause();
+      if (scrollCueAudioRef.current === preloaded) {
+        scrollCueAudioRef.current = null;
+      }
+    };
+  }, []);
+
   const playScrollCue = useCallback(() => {
     if (playedCueRef.current || typeof window === "undefined") return;
     if (window.scrollY > window.innerHeight * 0.35) return;
     playedCueRef.current = true;
-    const audio = new Audio("/audio/scroll-to-explore.mp3");
+    const audioLang = getSavedAudioLanguage();
+    const src =
+      audioLang !== "en"
+        ? `/audio/${audioLang}/scroll-to-explore.mp3`
+        : "/audio/scroll-to-explore.mp3";
+    const audio =
+      scrollCueAudioRef.current && scrollCueAudioRef.current.src.endsWith(src)
+        ? scrollCueAudioRef.current
+        : new Audio(src);
     scrollCueAudioRef.current = audio;
     audio.play().catch(() => {
-      // If browser blocks autoplay before first gesture, retry once on first pointer/key
+      // Mobile browsers require a completed tap (click/touchend) to unlock audio.play()
       const unlock = () => {
-        window.removeEventListener("pointerdown", unlock);
+        window.removeEventListener("touchend", unlock);
+        window.removeEventListener("click", unlock);
         window.removeEventListener("keydown", unlock);
         if (window.scrollY <= window.innerHeight * 0.35) {
           audio.play().catch(() => {});
         }
       };
-      window.addEventListener("pointerdown", unlock, { once: true });
+      window.addEventListener("touchend", unlock, { once: true, passive: true });
+      window.addEventListener("click", unlock, { once: true });
       window.addEventListener("keydown", unlock, { once: true });
     });
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (scrollCueAudioRef.current) {
-        scrollCueAudioRef.current.pause();
-        scrollCueAudioRef.current = null;
-      }
-    };
   }, []);
 
   const handleIntroComplete = useCallback(() => {
@@ -67,12 +89,21 @@ export function LandingHero({ isDark }: LandingHeroProps) {
   return (
     <section
       aria-label="JAYBEE Introduction"
-      className={`relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-transparent transition-colors duration-300 ${
+      onClick={() => {
+        if (
+          introComplete &&
+          typeof window !== "undefined" &&
+          window.innerWidth < 768
+        ) {
+          scrollToHome();
+        }
+      }}
+      className={`relative h-[100dvh] min-h-[540px] w-full flex flex-col items-center justify-between overflow-hidden bg-transparent transition-colors duration-300 ${
         isDark ? "text-[#edf3f7]" : "text-[#12202b]"
       }`}
     >
       {/* Crisp Vector React + Framer Motion Intro Animation */}
-      <div className="relative flex-1 w-full flex items-center justify-center px-4 pt-6 min-h-0">
+      <div className="relative flex-1 w-full flex items-center justify-center px-3 sm:px-4 pt-1 pb-8 sm:pt-6 sm:pb-0 min-h-0">
         <JaybeeIntroAnimation
           isDark={isDark}
           onComplete={handleIntroComplete}
@@ -80,7 +111,7 @@ export function LandingHero({ isDark }: LandingHeroProps) {
       </div>
 
       {/* Bottom Scroll-Down Cue (only appears after intro completes) */}
-      <div className="relative z-20 h-16 pb-5 pt-1 flex justify-center items-center">
+      <div className="relative z-20 h-16 pb-7 sm:pb-5 pt-1 flex justify-center items-center">
         <AnimatePresence>
           {introComplete && (
             <motion.button

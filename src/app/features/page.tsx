@@ -8,6 +8,13 @@ import { RopeThemeToggle } from "@/components/shared/RopeThemeToggle";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
 import {
+  getSavedAudioLanguage,
+  speakTransliterated,
+  stopLocalizedAudio,
+  tr,
+  useAppLanguage,
+} from "@/lib/transliteration";
+import {
   ArrowLeftIcon,
   ArrowPathIcon,
   PauseIcon,
@@ -235,6 +242,7 @@ function FeatureVisual({
 }
 
 export default function FeaturesPage() {
+  const lang = useAppLanguage();
   const [isDark, setIsDark] = useState(false);
   // -1 = Intro ("Let's have a look at my features.")
   // 0..4 = Feature currently zoomed in center
@@ -337,6 +345,20 @@ export default function FeaturesPage() {
       };
     }
 
+    const audioLang = getSavedAudioLanguage();
+    if (audioLang !== "en") {
+      setIsSpeaking(true);
+      speakTransliterated(src, audioLang, () => {
+        if (cancelled) return;
+        setIsSpeaking(false);
+        setStage((s) => s + 1);
+      });
+      return () => {
+        cancelled = true;
+        stopLocalizedAudio();
+      };
+    }
+
     const audio = new Audio(src);
     audioRef.current = audio;
 
@@ -435,7 +457,7 @@ export default function FeaturesPage() {
               }`}
             >
               <ArrowPathIcon className="h-3.5 w-3.5" />
-              <span>Replay Tour</span>
+              <span>{tr("Replay Tour", lang)}</span>
             </button>
 
             <button
@@ -468,7 +490,7 @@ export default function FeaturesPage() {
             }`}
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
-            <span>Back</span>
+            <span>{tr("Back", lang)}</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
@@ -484,12 +506,12 @@ export default function FeaturesPage() {
               {isPaused ? (
                 <>
                   <PlayIcon className="h-3.5 w-3.5" />
-                  <span>Resume</span>
+                  <span>{tr("Resume", lang)}</span>
                 </>
               ) : (
                 <>
                   <PauseIcon className="h-3.5 w-3.5" />
-                  <span>Pause</span>
+                  <span>{tr("Pause", lang)}</span>
                 </>
               )}
             </button>
@@ -504,7 +526,7 @@ export default function FeaturesPage() {
               }`}
             >
               <ArrowPathIcon className="h-3.5 w-3.5" />
-              <span>Replay</span>
+              <span>{tr("Replay", lang)}</span>
             </button>
 
             <button
@@ -547,7 +569,7 @@ export default function FeaturesPage() {
                 className="fixed inset-0 z-20 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
               >
                 <p className="font-editorial text-4xl sm:text-6xl font-normal tracking-tight">
-                  &ldquo;Let&apos;s have a look at my features.&rdquo;
+                  &ldquo;{tr("Let's have a look at my features.", lang)}&rdquo;
                 </p>
                 <div className="mt-5 flex items-center gap-2 text-xs uppercase tracking-[0.2em] opacity-60">
                   <VoiceWave active={isSpeaking} isDark={isDark} />
@@ -599,7 +621,7 @@ export default function FeaturesPage() {
                         <Icon className={isTopTwo ? "h-5 w-5" : "h-4 w-4"} />
                       </div>
                       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-55">
-                        {feature.agent}
+                        {tr(feature.agent, lang)}
                       </span>
                     </div>
                     <h2
@@ -607,7 +629,7 @@ export default function FeaturesPage() {
                         isTopTwo ? "text-lg" : "text-base"
                       }`}
                     >
-                      {feature.title}
+                      {tr(feature.title, lang)}
                     </h2>
                     <ul
                       className={`mt-3 space-y-2 ${
@@ -617,7 +639,7 @@ export default function FeaturesPage() {
                       {feature.highlights.map((h) => (
                         <li key={h} className="flex items-start gap-2">
                           <CheckIcon className="h-4 w-4 text-[#12202b] shrink-0 mt-0.5" />
-                          <span>{h}</span>
+                          <span>{tr(h, lang)}</span>
                         </li>
                       ))}
                     </ul>
@@ -650,10 +672,10 @@ export default function FeaturesPage() {
                       </div>
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60 block">
-                          {activeFeature.agent}
+                          {tr(activeFeature.agent, lang)}
                         </span>
                         <h2 className="font-editorial text-2xl sm:text-3xl font-normal">
-                          {activeFeature.title}
+                          {tr(activeFeature.title, lang)}
                         </h2>
                       </div>
                     </div>
@@ -668,13 +690,13 @@ export default function FeaturesPage() {
                         }}
                         className="rounded-xl bg-[#12202b] hover:bg-[#38627a] text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                       >
-                        Next &rarr;
+                        {tr("Next", lang)} &rarr;
                       </button>
                     </div>
                   </div>
 
                   <p className="font-editorial text-lg sm:text-xl leading-relaxed opacity-90 mb-6">
-                    &ldquo;{activeFeature.spokenText}&rdquo;
+                    &ldquo;{tr(activeFeature.spokenText, lang)}&rdquo;
                   </p>
 
                   <FeatureVisual

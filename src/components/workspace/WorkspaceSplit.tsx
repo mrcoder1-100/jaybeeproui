@@ -252,7 +252,7 @@ export function WorkspaceSplit({
       <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#0d1720] text-[#e8e7e1] border-r border-white/10 p-4">
         <div>
           <div className="px-2 py-2 mb-5">
-            <span className="text-sm font-semibold tracking-wide text-white">
+            <span className="font-brand-serif text-base font-bold text-white">
               Advocate<span className="text-[#60a5fa]">Pro</span>
             </span>
             <p className="text-[10px] text-white/45 mt-0.5">
@@ -1035,7 +1035,7 @@ export function WorkspaceSplit({
                     className="h-full w-full object-contain"
                   />
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] opacity-85">
+                <span className="font-brand-serif text-sm font-bold opacity-90">
                   Advocate<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>Pro</span>
                 </span>
               </div>

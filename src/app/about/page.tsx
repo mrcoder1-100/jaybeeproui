@@ -17,6 +17,7 @@ import {
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 import AccordionGallery, {
   AccordionGalleryItem,
 } from "@/components/shared/AccordionGallery";
@@ -106,6 +107,7 @@ const TEAM_DISCIPLINES = [
 
 export default function AboutPage() {
   const [isDark, setIsDark] = useState(false);
+  const lang = useAppLanguage();
 
   useEffect(() => {
     const saved = getSavedIsDark();
@@ -153,10 +155,10 @@ export default function AboutPage() {
                 : "border-[#12202b]/30 bg-[#12202b]/10 text-[#12202b]"
             }`}
           >
-            About AdvocatePro
+            {tr("About AdvocatePro", lang)}
           </span>
           <h1 className="font-editorial text-4xl sm:text-6xl font-normal tracking-tight leading-[1.06]">
-            Arguments Amplified.
+            {tr("Arguments Amplified.", lang)}
           </h1>
           <p className={`text-sm sm:text-base leading-relaxed ${muted}`}>
             We are into{" "}

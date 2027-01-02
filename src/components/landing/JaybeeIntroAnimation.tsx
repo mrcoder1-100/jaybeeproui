@@ -16,10 +16,10 @@ type Phase = 0 | 1 | 2 | 4;
 const ENABLE_IRONMAN_LOGO_FORMATION = true;
 
 const PHASE_TIMINGS: { phase: Phase; durationMs: number }[] = [
-  { phase: 0, durationMs: ENABLE_IRONMAN_LOGO_FORMATION ? 3200 : 1100 },
-  { phase: 1, durationMs: 1600 },
-  { phase: 2, durationMs: 2200 },
-  { phase: 4, durationMs: 3200 },
+  { phase: 0, durationMs: ENABLE_IRONMAN_LOGO_FORMATION ? 2600 : 900 },
+  { phase: 1, durationMs: 3000 },
+  { phase: 2, durationMs: 2800 },
+  { phase: 4, durationMs: 1800 },
 ];
 
 const NEURAL_STREAMS = [
@@ -27,49 +27,49 @@ const NEURAL_STREAMS = [
     id: "n1",
     label: "Statutes",
     path: "M 95 95 Q 240 120 400 250",
-    startX: -270,
-    startY: -135,
+    startX: -320,
+    startY: -165,
     delay: 0,
   },
   {
     id: "n2",
     label: "Case Law",
     path: "M 705 100 Q 560 125 400 250",
-    startX: 270,
-    startY: -130,
-    delay: 0.14,
+    startX: 320,
+    startY: -160,
+    delay: 0.18,
   },
   {
     id: "n3",
     label: "Precedents",
     path: "M 70 255 Q 230 220 400 250",
-    startX: -290,
+    startX: -350,
     startY: 10,
-    delay: 0.28,
+    delay: 0.34,
   },
   {
     id: "n4",
     label: "Contracts",
     path: "M 730 260 Q 570 220 400 250",
-    startX: 290,
+    startX: 350,
     startY: 15,
-    delay: 0.22,
+    delay: 0.26,
   },
   {
     id: "n5",
     label: "Pleadings",
     path: "M 130 410 Q 260 355 400 250",
-    startX: -245,
-    startY: 135,
-    delay: 0.36,
+    startX: -295,
+    startY: 165,
+    delay: 0.44,
   },
   {
     id: "n6",
     label: "Evidence",
     path: "M 670 405 Q 540 350 400 250",
-    startX: 245,
-    startY: 130,
-    delay: 0.42,
+    startX: 295,
+    startY: 160,
+    delay: 0.52,
   },
 ];
 
@@ -116,7 +116,7 @@ export function JaybeeIntroAnimation({
   const emblemScale = phase === 4 ? 0.8 : 1;
 
   return (
-    <div className="relative w-full max-w-5xl h-[490px] sm:h-[580px] flex items-center justify-center select-none">
+    <div className="relative w-full max-w-6xl h-[540px] sm:h-[660px] flex items-center justify-center select-none">
       {/* Phase 1: Neural Synapse Streams Feeding the JAYBEE Brain */}
       <AnimatePresence>
         {phase === 1 && (
@@ -145,7 +145,7 @@ export function JaybeeIntroAnimation({
                       opacity: [0, 0.7, 0.15],
                     }}
                     transition={{
-                      duration: 1.25,
+                      duration: 2.6,
                       delay: stream.delay,
                       ease: "easeInOut",
                     }}
@@ -161,8 +161,8 @@ export function JaybeeIntroAnimation({
                       opacity: [0, 1, 0],
                     }}
                     transition={{
-                      duration: 1.15,
-                      delay: stream.delay + 0.1,
+                      duration: 2.4,
+                      delay: stream.delay + 0.15,
                       ease: "easeIn",
                     }}
                   />
@@ -179,8 +179,8 @@ export function JaybeeIntroAnimation({
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: [0.85, 1.35], opacity: [0.65, 0] }}
                 transition={{
-                  duration: 1.1,
-                  delay: 0.45,
+                  duration: 1.8,
+                  delay: 1.1,
                   repeat: 1,
                   ease: "easeOut",
                 }}
@@ -195,21 +195,22 @@ export function JaybeeIntroAnimation({
                   opacity: 0,
                   x: stream.startX,
                   y: stream.startY,
-                  scale: 0.88,
+                  scale: 0.92,
                 }}
                 animate={{
-                  opacity: [0, 1, 0.95, 0],
-                  x: [stream.startX, stream.startX * 0.4, 0],
-                  y: [stream.startY, stream.startY * 0.4, 0],
-                  scale: [0.88, 1, 0.42],
+                  opacity: [0, 1, 1, 0],
+                  x: [stream.startX, stream.startX * 0.72, stream.startX * 0.52, 0],
+                  y: [stream.startY, stream.startY * 0.72, stream.startY * 0.52, 0],
+                  scale: [0.92, 1, 1, 0.45],
                 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  duration: 1.3,
+                  duration: 3.1,
+                  times: [0, 0.22, 0.72, 1],
                   delay: stream.delay,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`absolute z-10 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-wide backdrop-blur-md ${
+                className={`absolute z-10 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-md ${
                   isDark
                     ? "bg-[#13222e]/90 border-[#60a5fa]/45 text-[#dbeafe] shadow-[0_0_20px_rgba(59,130,246,0.35)]"
                     : "bg-white/95 border-[#2563eb]/35 text-[#12202b] shadow-[0_6px_22px_rgba(37,99,235,0.22)]"
@@ -287,7 +288,7 @@ export function JaybeeIntroAnimation({
       >
         {/* Ambient Glow behind Emblem */}
         <div
-          className={`absolute h-64 w-64 rounded-full blur-3xl transition-opacity duration-500 ${isDark ? "bg-white/10 opacity-100" : "bg-black/5 opacity-80"
+          className={`absolute h-80 w-80 rounded-full blur-3xl transition-opacity duration-500 ${isDark ? "bg-white/10 opacity-100" : "bg-black/5 opacity-80"
             }`}
         />
 
@@ -296,7 +297,7 @@ export function JaybeeIntroAnimation({
           viewBox="0 0 260 260"
           animate={{ rotate: 360 }}
           transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
-          className="absolute h-60 w-60 sm:h-64 sm:w-64"
+          className="absolute h-72 w-72 sm:h-80 sm:w-80"
           fill="none"
         >
           <circle
@@ -324,18 +325,10 @@ export function JaybeeIntroAnimation({
 
         {/* Main Emblem Disc */}
         <motion.div
-          initial={
-            ENABLE_IRONMAN_LOGO_FORMATION
-              ? { scale: 0.84, opacity: 0 }
-              : false
-          }
-          animate={
-            ENABLE_IRONMAN_LOGO_FORMATION
-              ? { scale: [0.84, 1, 1.03, 1], opacity: 1 }
-              : { scale: 1, opacity: 1 }
-          }
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className={`relative flex h-48 w-48 sm:h-52 sm:w-52 items-center justify-center rounded-full border transition-colors duration-300 ${
+          initial={false}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className={`relative flex h-44 w-44 sm:h-60 sm:w-60 items-center justify-center rounded-full border transition-colors duration-300 ${
             isDark
               ? "bg-white/95 border-white/80 shadow-[0_0_50px_rgba(127,184,219,0.28)]"
               : "bg-white border-white/80 shadow-[0_18px_50px_rgba(20,12,46,0.2)]"
@@ -344,7 +337,7 @@ export function JaybeeIntroAnimation({
           {/* Original JAYBEE / AdvocatePro Logo — Piece-by-Piece Parts-Joining Intro */}
           <svg
             viewBox="0 0 160 180"
-            className="h-32 w-32 sm:h-36 sm:w-36 overflow-visible"
+            className="h-32 w-32 sm:h-44 sm:w-44 overflow-visible"
             fill="none"
           >
             {/* Outer Periwinkle Ring (flies down from top) */}
@@ -512,40 +505,56 @@ export function JaybeeIntroAnimation({
           <>
             {/* Top-Left: Document analysis */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.75, x: 40, y: 40 }}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.45 }}
-              className={`hidden md:block absolute z-20 left-6 lg:left-12 top-12 w-56 rounded-2xl border p-4 ${cardSurface}`}
+              className={`absolute z-20 left-2 sm:left-4 lg:left-10 top-3 sm:top-10 w-[45.5%] sm:w-60 lg:w-72 min-h-[118px] sm:min-h-0 flex flex-col justify-between rounded-2xl border p-3 sm:p-5 ${cardSurface}`}
             >
-              <div className="flex items-center gap-2 mb-3">
-                <span className={`h-2 w-2 rounded-full ${isDark ? "bg-white" : "bg-black"}`} />
-                <span className="text-xs font-semibold">Document analysis</span>
+              <div className="mb-2 sm:mb-3">
+                <span
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-sm font-bold tracking-tight ${
+                    isDark
+                      ? "bg-[#60a5fa]/15 text-[#93c5fd] border border-[#60a5fa]/30"
+                      : "bg-[#2563eb]/10 text-[#1d4ed8] border border-[#2563eb]/20"
+                  }`}
+                >
+                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                  Document analysis
+                </span>
               </div>
               <div className="space-y-2">
-                <div className={`h-2 w-4/5 rounded-full ${isDark ? "bg-white/75" : "bg-black/75"}`} />
-                <div className={`h-2 w-full rounded-full ${mutedBar}`} />
-                <div className={`h-2 w-3/4 rounded-full ${mutedBar}`} />
+                <div className={`h-2 sm:h-2.5 w-4/5 rounded-full ${isDark ? "bg-white/75" : "bg-black/75"}`} />
+                <div className={`h-2 sm:h-2.5 w-full rounded-full ${mutedBar}`} />
+                <div className={`h-2 sm:h-2.5 w-3/4 rounded-full ${mutedBar}`} />
               </div>
             </motion.div>
 
             {/* Top-Right: Summary */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.75, x: -40, y: 40 }}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.45, delay: 0.06 }}
-              className={`hidden md:block absolute z-20 right-6 lg:right-12 top-12 w-56 rounded-2xl border p-4 ${cardSurface}`}
+              className={`absolute z-20 right-2 sm:right-4 lg:right-10 top-3 sm:top-10 w-[45.5%] sm:w-60 lg:w-72 min-h-[118px] sm:min-h-0 flex flex-col justify-between rounded-2xl border p-3 sm:p-5 ${cardSurface}`}
             >
-              <div className="flex items-center gap-2 mb-3">
-                <span className={`h-2 w-2 rounded-full ${isDark ? "bg-white" : "bg-black"}`} />
-                <span className="text-xs font-semibold">Summary</span>
+              <div className="mb-2 sm:mb-3">
+                <span
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-sm font-bold tracking-tight ${
+                    isDark
+                      ? "bg-[#60a5fa]/15 text-[#93c5fd] border border-[#60a5fa]/30"
+                      : "bg-[#2563eb]/10 text-[#1d4ed8] border border-[#2563eb]/20"
+                  }`}
+                >
+                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                  Summary
+                </span>
               </div>
               <div className="space-y-2">
                 {[1, 2, 3].map((row) => (
                   <div key={row} className="flex items-center gap-2">
-                    <span className={`h-1.5 w-1.5 rounded-full ${isDark ? "bg-white/60" : "bg-black/60"}`} />
-                    <div className={`h-2 flex-1 rounded-full ${mutedBar}`} />
+                    <span className={`h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full ${isDark ? "bg-white/60" : "bg-black/60"}`} />
+                    <div className={`h-2 sm:h-2.5 flex-1 rounded-full ${mutedBar}`} />
                   </div>
                 ))}
               </div>
@@ -553,48 +562,66 @@ export function JaybeeIntroAnimation({
 
             {/* Bottom-Left: Email draft */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.75, x: 40, y: -40 }}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.45, delay: 0.12 }}
-              className={`hidden md:block absolute z-20 left-6 lg:left-12 bottom-12 w-56 rounded-2xl border p-4 ${cardSurface}`}
+              className={`absolute z-20 left-2 sm:left-4 lg:left-10 bottom-3 sm:bottom-10 w-[45.5%] sm:w-60 lg:w-72 min-h-[148px] sm:min-h-0 flex flex-col justify-between rounded-2xl border p-3 sm:p-5 ${cardSurface}`}
             >
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className={`h-2 w-2 rounded-full ${isDark ? "bg-white" : "bg-black"}`} />
-                <span className="text-xs font-semibold">Email draft</span>
+              <div>
+                <div className="mb-1.5 sm:mb-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-sm font-bold tracking-tight ${
+                      isDark
+                        ? "bg-[#60a5fa]/15 text-[#93c5fd] border border-[#60a5fa]/30"
+                        : "bg-[#2563eb]/10 text-[#1d4ed8] border border-[#2563eb]/20"
+                    }`}
+                  >
+                    <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                    Email draft
+                  </span>
+                </div>
+                <p className="text-[10px] sm:text-xs opacity-65 mb-2 sm:mb-3 truncate">
+                  Subject: Contract review
+                </p>
               </div>
-              <p className="text-[11px] opacity-60 mb-2.5">
-                Subject: Contract review
-              </p>
               <div className="space-y-2">
-                <div className={`h-2 w-full rounded-full ${mutedBar}`} />
-                <div className={`h-2 w-4/5 rounded-full ${mutedBar}`} />
+                <div className={`h-2 sm:h-2.5 w-full rounded-full ${mutedBar}`} />
+                <div className={`h-2 sm:h-2.5 w-4/5 rounded-full ${mutedBar}`} />
               </div>
             </motion.div>
 
             {/* Bottom-Right: File organiser */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.75, x: -40, y: -40 }}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.45, delay: 0.18 }}
-              className={`hidden md:block absolute z-20 right-6 lg:right-12 bottom-12 w-56 rounded-2xl border p-4 ${cardSurface}`}
+              className={`absolute z-20 right-2 sm:right-4 lg:right-10 bottom-3 sm:bottom-10 w-[45.5%] sm:w-60 lg:w-72 min-h-[148px] sm:min-h-0 flex flex-col justify-between rounded-2xl border p-3 sm:p-5 ${cardSurface}`}
             >
-              <div className="flex items-center gap-2 mb-2.5">
-                <span className={`h-2 w-2 rounded-full ${isDark ? "bg-white" : "bg-black"}`} />
-                <span className="text-xs font-semibold">File organiser</span>
+              <div className="mb-2 sm:mb-3">
+                <span
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-sm font-bold tracking-tight ${
+                    isDark
+                      ? "bg-[#60a5fa]/15 text-[#93c5fd] border border-[#60a5fa]/30"
+                      : "bg-[#2563eb]/10 text-[#1d4ed8] border border-[#2563eb]/20"
+                  }`}
+                >
+                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                  File organiser
+                </span>
               </div>
-              <div className="space-y-1.5 text-[11px]">
+              <div className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-sm">
                 {["Contracts", "Notices", "Case files"].map((name) => (
                   <div
                     key={name}
                     className="flex items-center justify-between"
                   >
-                    <div className="flex items-center gap-1.5">
-                      <FolderIcon className={`h-3.5 w-3.5 ${isDark ? "text-white/80" : "text-black/80"}`} />
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+                      <FolderIcon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 ${isDark ? "text-white/80" : "text-black/80"}`} />
                       <span>{name}</span>
                     </div>
-                    <CheckIcon className={`h-3.5 w-3.5 ${isDark ? "text-white" : "text-black"}`} />
+                    <CheckIcon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 ${isDark ? "text-white" : "text-black"}`} />
                   </div>
                 ))}
               </div>
@@ -611,17 +638,17 @@ export function JaybeeIntroAnimation({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute bottom-5 sm:bottom-10 z-30 w-[92%] max-w-xl rounded-3xl border px-5 sm:px-6 py-5 sm:py-7 text-center ${cardSurface}`}
+            className={`absolute bottom-5 sm:bottom-10 z-30 w-[92%] max-w-2xl rounded-3xl border px-6 sm:px-8 py-6 sm:py-8 text-center ${cardSurface}`}
           >
-            <h1 className="text-xl sm:text-3xl font-bold tracking-[0.22em] ml-[0.22em]">
-              ADVOCATE<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>PRO</span>
+            <h1 className="font-brand-serif text-3xl sm:text-5xl font-bold">
+              Advocate<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>Pro</span>
             </h1>
             <div
-              className={`mx-auto my-3 h-[2px] w-36 rounded-full ${
+              className={`mx-auto my-3 h-[2px] w-40 rounded-full ${
                 isDark ? "bg-[#477894]/45" : "bg-[#12202b]/30"
               }`}
             />
-            <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase opacity-75">
+            <p className="text-sm sm:text-base font-semibold tracking-[0.16em] uppercase opacity-75">
               Your Native Intelligence AI Law Assistant
             </p>
             <p className="mt-1.5 text-[11px] font-medium tracking-[0.2em] uppercase opacity-55">

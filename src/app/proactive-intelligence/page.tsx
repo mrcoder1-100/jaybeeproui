@@ -24,6 +24,11 @@ import {
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
+import {
+  getSavedAudioLanguage,
+  stopLocalizedAudio,
+  useAudioLanguage,
+} from "@/lib/transliteration";
 
 const DELIVERABLES = [
   {
@@ -58,10 +63,23 @@ export default function ProactiveIntelligencePage() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioLang = useAudioLanguage();
+
+  const getProactiveSrc = useCallback((lang: string) => {
+    return lang && lang !== "en"
+      ? `/audio/${lang}/proactive.mp3`
+      : "/audio/proactive.mp3";
+  }, []);
 
   const playExplanation = useCallback(() => {
+    stopLocalizedAudio();
+    const activeLang = getSavedAudioLanguage();
+    const src = getProactiveSrc(activeLang);
     const audio = audioRef.current;
     if (!audio) return;
+    if (!audio.src.endsWith(src)) {
+      audio.src = src;
+    }
     audio.currentTime = 0;
     setIsPaused(false);
     audio
@@ -72,7 +90,7 @@ export default function ProactiveIntelligencePage() {
       .catch(() => {
         setIsSpeaking(false);
       });
-  }, []);
+  }, [getProactiveSrc]);
 
   const pauseExplanation = useCallback(() => {
     const audio = audioRef.current;
@@ -111,8 +129,11 @@ export default function ProactiveIntelligencePage() {
     const saved = getSavedIsDark();
     setIsDark(saved);
     applyTheme(saved);
+  }, []);
 
-    const audio = new Audio("/audio/proactive.mp3");
+  useEffect(() => {
+    const activeLang = getSavedAudioLanguage();
+    const audio = new Audio(getProactiveSrc(activeLang));
     audioRef.current = audio;
 
     const handleEnded = () => {
@@ -140,8 +161,10 @@ export default function ProactiveIntelligencePage() {
       if (autoTimer) clearTimeout(autoTimer);
       audio.removeEventListener("ended", handleEnded);
       audio.pause();
+      setIsSpeaking(false);
+      setIsPaused(false);
     };
-  }, []);
+  }, [audioLang, getProactiveSrc]);
 
   const handleToggleTheme = () => {
     setIsDark((prev) => {

@@ -25,6 +25,13 @@ import {
   sendVoiceAgentMessage,
   startVoiceAgentSession,
 } from "@/lib/voiceAgentApi";
+import {
+  getSavedAudioLanguage,
+  speakTransliterated,
+  stopLocalizedAudio,
+  useAudioLanguage,
+} from "@/lib/transliteration";
+import JaybeeOrb from "@/components/caas/JaybeeOrb";
 
 const SIMULATED_TRANSCRIPT = [
   {
@@ -58,17 +65,34 @@ export default function CaasPage() {
   const [callStage, setCallStage] = useState<CallStage>("idle");
   const [callSeconds, setCallSeconds] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isMicMuted, setIsMicMuted] = useState(false);
   const [hasExplainedPlan, setHasExplainedPlan] = useState(false);
   const [awaitingQueryEnd, setAwaitingQueryEnd] = useState(false);
   const [liveCaption, setLiveCaption] = useState("");
   const [heardText, setHeardText] = useState("");
+  const [micLevel, setMicLevel] = useState(0);
   const callAudioRef = useRef<HTMLAudioElement | null>(null);
   const voiceSessionIdRef = useRef<string | null>(null);
   const handleVoiceResponseRef = useRef<(spoken: string) => void>(() => {});
+  const callStageRef = useRef(callStage);
+  const isMicMutedRef = useRef(isMicMuted);
+  callStageRef.current = callStage;
+  isMicMutedRef.current = isMicMuted;
+
+  const audioLang = useAudioLanguage();
+  const speechLangMap: Record<string, string> = {
+    en: "en-IN",
+    ta: "ta-IN",
+    hi: "hi-IN",
+    kn: "kn-IN",
+    te: "te-IN",
+  };
+  const currentSpeechLang = speechLangMap[audioLang] || "en-IN";
 
   const {
     isListening,
     supported: micSupported,
+    startListening,
     toggleListening,
     stopListening,
   } = useVoiceInput(
@@ -76,7 +100,9 @@ export default function CaasPage() {
     (finalText) => {
       setHeardText("");
       handleVoiceResponseRef.current(finalText);
-    }
+    },
+    1100,
+    currentSpeechLang
   );
 
   useEffect(() => {
@@ -112,31 +138,118 @@ export default function CaasPage() {
     };
   }, []);
 
-  const playCaasAudio = useCallback((src: string, onEnded?: () => void) => {
-    if (callAudioRef.current) {
-      callAudioRef.current.pause();
+  // Live microphone volume meter so small waves radiate from mic when user speaks
+  useEffect(() => {
+    if (
+      callMode !== "Internet Call" ||
+      callStage !== "active" ||
+      isMicMuted ||
+      typeof navigator === "undefined" ||
+      !navigator.mediaDevices?.getUserMedia
+    ) {
+      setMicLevel(0);
+      return;
     }
-    const audio = new Audio(src);
-    callAudioRef.current = audio;
-    setIsSpeaking(true);
-    audio.onended = () => {
-      setIsSpeaking(false);
-      onEnded?.();
+
+    let cancelled = false;
+    let rafId = 0;
+    let stream: MediaStream | null = null;
+    let audioCtx: AudioContext | null = null;
+
+    navigator.mediaDevices
+      .getUserMedia({ audio: true })
+      .then((mediaStream) => {
+        if (cancelled) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        stream = mediaStream;
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
+        audioCtx = new AudioCtx();
+        const source = audioCtx.createMediaStreamSource(mediaStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (cancelled) return;
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) {
+            sum += data[i];
+          }
+          const avg = sum / data.length / 255;
+          setMicLevel((prev) => prev * 0.65 + avg * 0.35);
+          rafId = requestAnimationFrame(tick);
+        };
+        tick();
+      })
+      .catch(() => {
+        if (!cancelled) setMicLevel(0);
+      });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      setMicLevel(0);
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+      }
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+      }
     };
-    audio.onerror = () => {
-      setIsSpeaking(false);
-      onEnded?.();
-    };
-    audio.play().catch(() => {
-      setIsSpeaking(false);
-      if (onEnded) setTimeout(onEnded, 2200);
-    });
-  }, []);
+  }, [callMode, callStage, isMicMuted]);
+
+  const playCaasAudio = useCallback(
+    (src: string, onEnded?: () => void, resumeListeningAfter = true) => {
+      // Pause mic recognition while Jaybee speaks so it doesn't hear itself
+      stopListening();
+      if (callAudioRef.current) {
+        callAudioRef.current.pause();
+      }
+
+      const handleFinish = () => {
+        setIsSpeaking(false);
+        onEnded?.();
+        if (
+          resumeListeningAfter &&
+          callStageRef.current === "active" &&
+          !isMicMutedRef.current
+        ) {
+          startListening();
+        }
+      };
+
+      const audioLang = getSavedAudioLanguage();
+      if (audioLang !== "en" && src.startsWith("/audio/")) {
+        setIsSpeaking(true);
+        speakTransliterated(src, audioLang, handleFinish);
+        return;
+      }
+      const audio = new Audio(src);
+      callAudioRef.current = audio;
+      setIsSpeaking(true);
+      audio.onended = handleFinish;
+      audio.onerror = handleFinish;
+      audio.play().catch(() => {
+        setTimeout(handleFinish, 1800);
+      });
+    },
+    [startListening, stopListening]
+  );
 
   const startInternetCall = async () => {
     setCallMode("Internet Call");
     setCallStage("active");
+    callStageRef.current = "active";
     setCallSeconds(0);
+    setIsMicMuted(false);
+    isMicMutedRef.current = false;
     setHasExplainedPlan(false);
     setAwaitingQueryEnd(false);
     setHeardText("");
@@ -170,6 +283,7 @@ export default function CaasPage() {
   const endCall = useCallback(() => {
     stopListening();
     callAudioRef.current?.pause();
+    stopLocalizedAudio();
     if (voiceSessionIdRef.current) {
       void endVoiceAgentSession(voiceSessionIdRef.current);
       voiceSessionIdRef.current = null;
@@ -209,21 +323,22 @@ export default function CaasPage() {
       const lower = raw.toLowerCase();
 
       const isNoQueries =
-        awaitingQueryEnd &&
-        /\b(no|nope|nothing|none|that's all|thats all|all good|bye|cut|end)\b/i.test(
+        /\b(no|nope|nothing|none|that's all|thats all|all good|bye|goodbye|cut|end call|hang up|thank you bye)\b/i.test(
           lower
-        );
+        ) && (awaitingQueryEnd || /\b(bye|goodbye|end call|hang up)\b/i.test(lower));
 
       const isCaasAsk =
-        /\b(caas|calling as a service|this plan|the plan|this feature|pricing|price|plan details|explain caas|explain this|about caas|about this plan|about this feature)\b/i.test(
+        /\b(caas|c a a s|cars|cost|calls|call|case|calling|service|this plan|the plan|plan|plans|this feature|feature|features|pricing|price|details|explain|walk me through|tell me|how does|how it works|what is|pro|enterprise)\b/i.test(
           lower
-        );
+        ) ||
+        (!hasExplainedPlan &&
+          /\b(yes|yeah|yep|sure|okay|ok|please|go ahead)\b/i.test(lower));
 
       const isPositive =
         hasExplainedPlan &&
         !isNoQueries &&
         !isCaasAsk &&
-        /\b(super|awesome|great|nice|good|love|need this|want this|for sure|perfect|amazing|cool|yes|ok|okay)\b/i.test(
+        /\b(super|awesome|great|nice|good|love|need this|want this|for sure|perfect|amazing|cool|yes|yeah|ok|okay|helpful|thanks|thank you)\b/i.test(
           lower
         );
 
@@ -231,9 +346,14 @@ export default function CaasPage() {
         setLiveCaption(
           "Thank you for calling AdvocatePro. Have a great day in court!"
         );
-        playCaasAudio("/audio/caas/goodbye.mp3", () => {
-          setCallStage("ended");
-        });
+        playCaasAudio(
+          "/audio/caas/goodbye.mp3",
+          () => {
+            callStageRef.current = "ended";
+            setCallStage("ended");
+          },
+          false
+        );
         return;
       }
 
@@ -256,7 +376,7 @@ export default function CaasPage() {
         return;
       }
 
-      // Any irrelevant input (1st, 2nd, or Nth time) -> always redirect to CAAS, never auto-explain
+      // Any other input -> redirect to CAAS and keep listening
       setLiveCaption(
         "I'm here to help you explore AdvocatePro's Calling As A Service and our pricing plans. Would you like me to walk you through how the plan works?"
       );
@@ -290,7 +410,7 @@ export default function CaasPage() {
         rightSrc="/images/sides/chamber-desk.jpg"
         rightAlt="Advocate Chamber"
       />
-      <div className="relative z-10 mx-auto w-full max-w-6xl mb-6 sm:mb-10">
+      <div className="relative z-40 mx-auto w-full max-w-6xl mb-6 sm:mb-10">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {
@@ -521,7 +641,7 @@ export default function CaasPage() {
           )}
         </AnimatePresence>
 
-        {/* Pure Phone-Call UI for Internet Call (No Chat Bubbles, No Text Box) */}
+        {/* Glowing Blue-Orb Phone-Call UI for Internet Call (No Chat Feature, GMeet Mic Mute/Unmute) */}
         <AnimatePresence>
           {callMode === "Internet Call" && (
             <motion.section
@@ -530,135 +650,167 @@ export default function CaasPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.4 }}
-              className="mt-12 mx-auto max-w-md"
+              className="mt-12 mx-auto max-w-lg"
             >
               <div
-                className={`rounded-[32px] border p-8 text-center shadow-2xl ${
-                  isDark
-                    ? "bg-[#091118] border-white/15 text-[#edf3f7]"
-                    : "bg-[#0d1720] border-white/15 text-[#dce7ee]"
-                }`}
+                className="relative overflow-hidden rounded-[32px] border border-[#3b82f6]/25 px-8 py-10 text-center text-white shadow-[0_28px_80px_rgba(5,10,30,0.75)]"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at bottom, #1b38a8 0%, #091028 48%, #04060d 100%)",
+                }}
               >
                 {/* Call Status & Timer */}
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7fb8db]">
-                  AdvocatePro &middot; Internet Call
-                </p>
-                <p className="mt-1 text-xs text-white/60 font-mono">
-                  {callStage === "active"
-                    ? formatDuration(callSeconds)
-                    : `Call Ended · ${formatDuration(callSeconds)}`}
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#93c5fd]/85">
+                  AdvocatePro &middot; Internet Call &middot;{" "}
+                  <span className="font-mono">
+                    {callStage === "active"
+                      ? formatDuration(callSeconds)
+                      : `Ended ${formatDuration(callSeconds)}`}
+                  </span>
                 </p>
 
-                {/* Animated JAYBEE Call Avatar */}
-                <div className="relative mx-auto my-8 flex h-32 w-32 items-center justify-center">
-                  {(isSpeaking || isListening) && callStage === "active" && (
-                    <>
-                      <motion.span
-                        animate={{ scale: [1, 1.45], opacity: [0.5, 0] }}
-                        transition={{
-                          duration: 1.4,
-                          repeat: Infinity,
-                          ease: "easeOut",
-                        }}
-                        className="absolute inset-0 rounded-full border-2 border-[#7fb8db]"
-                      />
-                      <motion.span
-                        animate={{ scale: [1, 1.7], opacity: [0.35, 0] }}
-                        transition={{
-                          duration: 1.4,
-                          delay: 0.4,
-                          repeat: Infinity,
-                          ease: "easeOut",
-                        }}
-                        className="absolute inset-0 rounded-full border border-[#477894]"
-                      />
-                    </>
-                  )}
-
-                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#12202b] text-2xl font-bold tracking-wider text-white shadow-lg">
-                    JB
-                  </div>
+                {/* 3D Luminous Wave-Ribbon Jaybee Orb */}
+                <div className="my-4 flex items-center justify-center">
+                  <JaybeeOrb size={180} interactive />
                 </div>
 
-                <h2 className="text-xl font-semibold text-white">JAYBEE</h2>
-                <p className="text-xs text-white/55 mt-1 flex items-center justify-center gap-1.5">
-                  {callStage === "ended" ? (
-                    "Disconnected"
-                  ) : isSpeaking ? (
-                    <>
-                      <SpeakerWaveIcon className="h-3.5 w-3.5 text-[#7fb8db]" />
-                      <span>Speaking...</span>
-                    </>
-                  ) : isListening ? (
-                    <span className="text-[#7fb8db]">Listening to you...</span>
-                  ) : (
-                    "Connected · Tap mic to speak"
-                  )}
-                </p>
+                {/* Call State Title (No STT / Texting Captions) */}
+                <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                  {callStage === "ended"
+                    ? "Call Ended"
+                    : isMicMuted
+                      ? "Mic Muted"
+                      : isSpeaking
+                        ? "Speaking..."
+                        : isListening
+                          ? "Listening..."
+                          : "Connected"}
+                </h2>
 
-                {/* Live Call Caption (single clean subtitle, not a chat box) */}
-                <div className="mt-6 min-h-[56px] rounded-2xl bg-white/[0.06] px-4 py-3 text-xs leading-relaxed text-white/85 flex items-center justify-center">
-                  <span>{heardText ? `"${heardText}"` : liveCaption}</span>
-                </div>
-
-                {/* Phone Call Controls */}
+                {/* Google Meet-style Mic Mute/Unmute & End Call Controls */}
                 {callStage === "active" ? (
-                  <div className="mt-7 space-y-5">
-                    <div className="flex items-center justify-center gap-6">
-                      <button
-                        type="button"
-                        onClick={toggleListening}
-                        disabled={!micSupported}
-                        aria-label={isListening ? "Mute Mic" : "Speak"}
-                        className={`flex h-14 w-14 items-center justify-center rounded-full transition-all cursor-pointer ${
-                          isListening
-                            ? "bg-[#12202b] text-white ring-4 ring-[#7fb8db]/35 animate-pulse"
-                            : "bg-white/10 text-white hover:bg-white/20"
-                        } disabled:opacity-40`}
-                      >
-                        <MicrophoneIcon className="h-6 w-6" />
-                      </button>
+                  <div className="mt-8 flex items-center justify-center gap-5">
+                    <div className="relative flex items-center justify-center">
+                      {/* Small sound waves radiating outward from the mic when speaking */}
+                      {!isMicMuted && (micLevel > 0.035 || Boolean(heardText)) && (
+                        <>
+                          <motion.span
+                            key="wave-1"
+                            initial={{ scale: 1, opacity: 0.75 }}
+                            animate={{
+                              scale: 1.45 + Math.min(micLevel * 1.4, 0.55),
+                              opacity: 0,
+                            }}
+                            transition={{
+                              duration: 0.9,
+                              repeat: Infinity,
+                              ease: "easeOut",
+                            }}
+                            className="pointer-events-none absolute inset-0 rounded-full border border-[#60a5fa]"
+                          />
+                          <motion.span
+                            key="wave-2"
+                            initial={{ scale: 1, opacity: 0.6 }}
+                            animate={{
+                              scale: 1.7 + Math.min(micLevel * 1.8, 0.7),
+                              opacity: 0,
+                            }}
+                            transition={{
+                              duration: 0.9,
+                              repeat: Infinity,
+                              delay: 0.3,
+                              ease: "easeOut",
+                            }}
+                            className="pointer-events-none absolute inset-0 rounded-full border border-[#93c5fd]/75"
+                          />
+                          <motion.span
+                            key="wave-3"
+                            initial={{ scale: 1, opacity: 0.45 }}
+                            animate={{
+                              scale: 1.95 + Math.min(micLevel * 2.1, 0.85),
+                              opacity: 0,
+                            }}
+                            transition={{
+                              duration: 0.9,
+                              repeat: Infinity,
+                              delay: 0.6,
+                              ease: "easeOut",
+                            }}
+                            className="pointer-events-none absolute inset-0 rounded-full border border-[#bfdbfe]/55"
+                          />
+                        </>
+                      )}
 
                       <button
                         type="button"
-                        onClick={endCall}
-                        aria-label="End Call"
-                        className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer shadow-lg"
+                        onClick={() => {
+                          if (isMicMuted) {
+                            isMicMutedRef.current = false;
+                            setIsMicMuted(false);
+                            if (micSupported && !isListening && !isSpeaking) {
+                              startListening();
+                            }
+                          } else {
+                            isMicMutedRef.current = true;
+                            setIsMicMuted(true);
+                            if (isListening) stopListening();
+                          }
+                        }}
+                        aria-label={isMicMuted ? "Unmute mic" : "Mute mic"}
+                        title={isMicMuted ? "Unmute mic" : "Mute mic"}
+                        className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-full transition-all cursor-pointer ${
+                          isMicMuted
+                            ? "bg-[#ea4335] text-white shadow-[0_0_24px_rgba(234,67,53,0.45)] hover:bg-[#d93025]"
+                            : isListening
+                              ? "bg-white/20 text-white ring-2 ring-[#60a5fa] shadow-[0_0_24px_rgba(59,130,246,0.45)]"
+                              : "bg-white/12 text-white hover:bg-white/20 border border-white/15"
+                        }`}
                       >
-                        <PhoneXMarkIcon className="h-6 w-6" />
+                        {isMicMuted ? (
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-6 w-6"
+                          >
+                            <line x1="2" y1="2" x2="22" y2="22" />
+                            <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2" />
+                            <path d="M5 10v2a7 7 0 0 0 12 5" />
+                            <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" />
+                            <path d="M9 9v3a3 3 0 0 0 5.12 2.12" />
+                            <line x1="12" y1="19" x2="12" y2="22" />
+                          </svg>
+                        ) : (
+                          <MicrophoneIcon className="h-6 w-6" />
+                        )}
                       </button>
                     </div>
 
-                    {/* Discreet voice test triggers for browsers without a mic */}
-                    <div className="flex flex-wrap justify-center gap-1.5 pt-2">
-                      {[
-                        "Tell me about this plan",
-                        "Oh ok super, I need this for sure",
-                        "No queries",
-                      ].map((phrase) => (
-                        <button
-                          key={phrase}
-                          type="button"
-                          onClick={() => handleVoiceResponse(phrase)}
-                          className="rounded-full bg-white/[0.07] hover:bg-white/[0.14] px-3 py-1 text-[10px] text-white/75 transition-colors cursor-pointer"
-                        >
-                          {phrase}
-                        </button>
-                      ))}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={endCall}
+                      aria-label="End Call"
+                      title="End Call"
+                      className="flex h-14 w-16 items-center justify-center rounded-full bg-[#ea4335] text-white hover:bg-[#d93025] transition-colors cursor-pointer shadow-[0_0_24px_rgba(234,67,53,0.45)]"
+                    >
+                      <PhoneXMarkIcon className="h-6 w-6" />
+                    </button>
                   </div>
                 ) : (
-                  <div className="mt-7 flex items-center justify-center gap-3">
+                  <div className="mt-8 flex items-center justify-center gap-3">
                     <Link
                       href="/pricing"
-                      className="rounded-xl bg-[#12202b] hover:bg-[#38627a] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+                      className="rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
                     >
                       View Pricing
                     </Link>
                     <button
                       type="button"
                       onClick={startInternetCall}
-                      className="rounded-xl bg-white/10 hover:bg-white/20 px-5 py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
+                      className="rounded-xl bg-white/12 hover:bg-white/20 px-5 py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
                     >
                       Call Again
                     </button>

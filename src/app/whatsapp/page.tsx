@@ -194,7 +194,7 @@ export default function WhatsappPage() {
         rightSrc="/images/blog/civil-cpc.jpg"
         rightAlt="Legal Notices & Case Briefs"
       />
-      <div className="relative z-10 mx-auto max-w-6xl mb-12">
+      <div className="relative z-40 mx-auto max-w-6xl mb-12">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {

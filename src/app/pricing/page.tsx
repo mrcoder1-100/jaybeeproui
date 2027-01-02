@@ -6,6 +6,7 @@ import { CheckIcon } from "@heroicons/react/24/outline";
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 
 const plans = [
   {
@@ -57,6 +58,7 @@ const plans = [
 
 export default function PricingPage() {
   const [isDark, setIsDark] = useState(false);
+  const lang = useAppLanguage();
 
   useEffect(() => {
     const saved = getSavedIsDark();
@@ -77,7 +79,7 @@ export default function PricingPage() {
         rightSrc="/images/sides/pricing-scales-ledger.jpg"
         rightAlt="Brass Scales of Justice & Legal Folios"
       />
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-40 mx-auto max-w-6xl">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {
@@ -92,14 +94,16 @@ export default function PricingPage() {
 
         <div className="text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-60 mb-3">
-            AdvocatePro Plans
+            {tr("AdvocatePro Plans", lang)}
           </p>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
-            Choose Your Plan
+            {tr("Choose Your Plan", lang)}
           </h1>
           <p className="mt-3 text-base sm:text-lg opacity-75 max-w-xl mx-auto">
-            Unlock unlimited legal drafting, clause analysis, and case
-            organisation.
+            {tr(
+              "Unlock unlimited legal drafting, clause analysis, and case organisation.",
+              lang
+            )}
           </p>
         </div>
 
@@ -115,14 +119,16 @@ export default function PricingPage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <h2 className="text-2xl font-semibold leading-snug">{plan.name}</h2>
+                  <h2 className="text-2xl font-semibold leading-snug">
+                    {tr(plan.name, lang)}
+                  </h2>
                   {plan.highlighted && (
                     <span
                       className={`shrink-0 rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wider ${
                         isDark ? "bg-white text-black" : "bg-black text-white"
                       }`}
                     >
-                      Popular
+                      {tr("Popular", lang)}
                     </span>
                   )}
                 </div>
@@ -137,7 +143,7 @@ export default function PricingPage() {
                       }`}
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      Promotional Offer
+                      {tr("Promotional Offer", lang)}
                     </span>
                   </div>
                 )}
@@ -151,19 +157,21 @@ export default function PricingPage() {
                     {plan.price}
                   </span>
                   {plan.period && (
-                    <span className="text-base opacity-75">{plan.period}</span>
+                    <span className="text-base opacity-75">
+                      {tr(plan.period, lang)}
+                    </span>
                   )}
                 </div>
 
                 <p className="text-base opacity-80 mb-6 leading-relaxed">
-                  {plan.description}
+                  {tr(plan.description, lang)}
                 </p>
 
                 <ul className="space-y-3 text-base mb-8">
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <CheckIcon className="h-5 w-5 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
+                      <span>{tr(feat, lang)}</span>
                     </li>
                   ))}
                 </ul>
@@ -177,7 +185,7 @@ export default function PricingPage() {
                     : "bg-[#12202b] text-white border-[1.5px] border-[#12202b] hover:bg-[#38627a] hover:border-[#38627a]"
                 }`}
               >
-                Select {plan.name}
+                {tr(`Select ${plan.name}`, lang)}
               </Link>
             </div>
           ))}
@@ -197,14 +205,16 @@ export default function PricingPage() {
                 isDark ? "text-[#7fb8db]" : "text-[#477894]"
               }`}
             >
-              For Larger Firms
+              {tr("For Larger Firms", lang)}
             </span>
             <h2 className="font-editorial text-2xl font-bold tracking-tight">
-              Custom Enterprises
+              {tr("Custom Enterprises", lang)}
             </h2>
             <p className="mt-1 text-xs sm:text-sm opacity-70 max-w-xl">
-              Multi-advocate team workspaces, custom case templates, dedicated
-              SLA, and tailored firm-wide deployment.
+              {tr(
+                "Multi-advocate team workspaces, custom case templates, dedicated SLA, and tailored firm-wide deployment.",
+                lang
+              )}
             </p>
           </div>
 
@@ -216,7 +226,7 @@ export default function PricingPage() {
                 : "bg-[#12202b] hover:bg-[#38627a]"
             }`}
           >
-            Contact Sales &rarr;
+            {tr("Contact Sales", lang)} &rarr;
           </Link>
         </div>
       </div>

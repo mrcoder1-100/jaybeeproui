@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CheckCircleIcon,
   GlobeAltIcon,
@@ -8,17 +8,20 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 
-export type SupportedLanguage = "en" | "hi" | "ta" | "kn";
+export type SupportedLanguage = "en" | "hi" | "ta" | "kn" | "te";
 
-const LANGUAGES: { code: SupportedLanguage; label: string; native: string }[] = [
-  { code: "en", label: "English", native: "English" },
-  { code: "hi", label: "Hindi", native: "हिन्दी" },
-  { code: "ta", label: "Tamil", native: "தமிழ்" },
-  { code: "kn", label: "Kannada", native: "ಕನ್ನಡ" },
+const LANGUAGES: { code: SupportedLanguage; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिन्दी" },
+  { code: "ta", label: "தமிழ்" },
+  { code: "kn", label: "ಕನ್ನಡ" },
+  { code: "te", label: "తెలుగు" },
 ];
 
 const LANG_STORAGE_KEY = "advocatepro-language";
+const AUDIO_LANG_STORAGE_KEY = "advocatepro-audio-language";
 const LOC_STORAGE_KEY = "advocatepro-location";
+const SESSION_PROMPT_KEY = "advocatepro-session-prompt-done";
 
 type LocationState = "prompt" | "requesting" | "granted" | "denied" | "off";
 
@@ -31,7 +34,6 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
   const [afterIntro, setAfterIntro] = useState(false);
   const [selectedLang, setSelectedLang] = useState<SupportedLanguage>("en");
   const [locationState, setLocationState] = useState<LocationState>("prompt");
-  const requestedLocRef = useRef(false);
 
   const requestBrowserLocation = () => {
     if (typeof window === "undefined" || !("geolocation" in navigator)) {
@@ -86,6 +88,14 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
     }
   };
 
+  const markPromptDone = () => {
+    try {
+      window.sessionStorage.setItem(SESSION_PROMPT_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -97,43 +107,29 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
       setSelectedLang(savedLang);
       document.documentElement.lang = savedLang;
     }
-    setVisible(true);
 
-    let savedLocStatus: string | null = null;
+    const seenThisSession =
+      window.sessionStorage.getItem(SESSION_PROMPT_KEY) === "1";
+
+    // Show once per visit/session on the Home Page
+    if (!seenThisSession) {
+      setVisible(true);
+    }
+
     try {
       const raw = window.localStorage.getItem(LOC_STORAGE_KEY);
       if (raw) {
-        savedLocStatus = (JSON.parse(raw) as { status?: string }).status ?? null;
+        const status = (JSON.parse(raw) as { status?: string }).status;
+        if (
+          status === "granted" ||
+          status === "denied" ||
+          status === "off"
+        ) {
+          setLocationState(status);
+        }
       }
     } catch {
       // ignore
-    }
-
-    if (savedLocStatus === "off") {
-      setLocationState("off");
-    } else if ("geolocation" in navigator) {
-      if (!requestedLocRef.current) {
-        requestedLocRef.current = true;
-        requestBrowserLocation();
-      }
-
-      const triggerOnGesture = () => {
-        if ("permissions" in navigator) {
-          navigator.permissions
-            .query({ name: "geolocation" })
-            .then((status) => {
-              if (status.state === "prompt") {
-                requestBrowserLocation();
-              } else if (status.state === "denied") {
-                setLocationState("denied");
-              }
-            })
-            .catch(() => {
-              requestBrowserLocation();
-            });
-        }
-      };
-      window.addEventListener("pointerdown", triggerOnGesture, { once: true });
     }
 
     const checkIntroPassed = () => {
@@ -171,7 +167,13 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
       window.dispatchEvent(
         new CustomEvent("advocatepro:language-change", { detail: code })
       );
+      markPromptDone();
     }
+    setVisible(false);
+  };
+
+  const handleDismiss = () => {
+    markPromptDone();
     setVisible(false);
   };
 
@@ -187,7 +189,7 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
     <div
       role="dialog"
       aria-label="Language and Location Preferences"
-      className="fixed top-1/2 -translate-y-1/2 right-4 sm:right-6 z-50 w-[calc(100%-2rem)] sm:w-[390px] space-y-3"
+      className="fixed top-1/2 -translate-y-1/2 right-4 sm:right-6 z-[60] w-[calc(100%-2rem)] sm:w-[390px] max-h-[82vh] overflow-y-auto space-y-3"
     >
       {/* Card 1: Language Preference */}
       <div className={cardCls}>
@@ -213,7 +215,7 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
           </div>
           <button
             type="button"
-            onClick={() => setVisible(false)}
+            onClick={handleDismiss}
             aria-label="Close preference prompt"
             className="rounded-lg p-1 opacity-60 hover:opacity-100 cursor-pointer"
           >
@@ -221,7 +223,7 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div data-no-transliterate="true" className="grid grid-cols-2 gap-2">
           {LANGUAGES.map((lang) => {
             const active = selectedLang === lang.code;
             return (
@@ -239,10 +241,7 @@ export function LocationLanguagePrompt({ isDark }: LocationLanguagePromptProps) 
                       : "border-black/10 bg-black/[0.02] hover:bg-black/5"
                 }`}
               >
-                <span>
-                  <span className="block leading-tight">{lang.label}</span>
-                  <span className="block text-xs opacity-65">{lang.native}</span>
-                </span>
+                <span className="leading-tight">{lang.label}</span>
                 {active && (
                   <CheckCircleIcon
                     className={`h-4 w-4 shrink-0 ${

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { EnvelopeIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 
 interface SiteFooterProps {
   isDark: boolean;
@@ -31,6 +32,7 @@ const SOCIAL_LINKS = [
 ];
 
 export function SiteFooter({ isDark }: SiteFooterProps) {
+  const lang = useAppLanguage();
   const muted = isDark ? "text-white/65" : "text-[#12202b]/65";
   const heading = isDark ? "text-[#7fb8db]" : "text-[#477894]";
   const linkClass = `text-xs sm:text-sm transition-colors ${
@@ -63,7 +65,7 @@ export function SiteFooter({ isDark }: SiteFooterProps) {
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="text-base font-semibold tracking-tight">
+            <span className="font-brand-serif text-lg sm:text-xl font-bold">
               Advocate<span className={isDark ? "text-[#60a5fa]" : "text-[#2563eb]"}>Pro</span>
             </span>
           </Link>
@@ -92,13 +94,13 @@ export function SiteFooter({ isDark }: SiteFooterProps) {
           <p
             className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${heading}`}
           >
-            Legal &amp; Trust
+            {tr("Legal & Trust", lang)}
           </p>
           <ul className="grid grid-cols-2 gap-x-8 gap-y-2">
             {LEGAL_LINKS.map((item) => (
               <li key={item.label}>
                 <Link href={item.href} className={linkClass}>
-                  {item.label}
+                  {tr(item.label, lang)}
                 </Link>
               </li>
             ))}

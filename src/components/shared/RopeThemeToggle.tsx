@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { flushSync } from "react-dom";
 import { motion } from "framer-motion";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 
 interface RopeThemeToggleProps {
   isDark: boolean;
@@ -11,21 +12,21 @@ interface RopeThemeToggleProps {
   inline?: boolean;
 }
 
+/**
+ * Wall-plate rocker switch theme toggle (Light / Dark) with View Transition ripple.
+ * Previous pull-rope toggle is preserved in RopeThemeToggle.v1.tsx.
+ */
 export function RopeThemeToggle({
   isDark,
   onToggle,
   inline = false,
 }: RopeThemeToggleProps) {
-  const [pulling, setPulling] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const pendantRef = useRef<HTMLSpanElement>(null);
+  const switchRef = useRef<HTMLButtonElement>(null);
+  const lang = useAppLanguage();
 
-  const handlePull = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setPulling(true);
-    setTimeout(() => setPulling(false), 320);
-
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const rect =
-      pendantRef.current?.getBoundingClientRect() ??
+      switchRef.current?.getBoundingClientRect() ??
       e.currentTarget.getBoundingClientRect();
     const x = Math.round(rect.left + rect.width / 2);
     const y = Math.round(rect.top + rect.height / 2);
@@ -68,101 +69,54 @@ export function RopeThemeToggle({
     onToggle();
   };
 
-  const ropeHeight = inline ? 22 : 54;
-  const pullOffset = pulling ? 10 : hovered ? 3 : 0;
-  const ropeScaleY = (ropeHeight + pullOffset) / ropeHeight;
-
   return (
     <div
       className={
         inline
-          ? "relative flex flex-col items-center select-none -mt-3.5"
-          : "fixed right-7 top-0 z-40 flex flex-col items-center select-none"
+          ? "relative inline-flex items-center select-none"
+          : "fixed right-6 top-5 z-40 inline-flex items-center select-none"
       }
     >
-      {/* Anchor Holder (sits on top of rope end so it never detaches) */}
-      <div
-        className={`relative z-10 h-2 w-5 rounded-b-full transition-colors ${
-          isDark ? "bg-white/45" : "bg-[#12202b]/40"
-        }`}
-      />
-
-      {/* Interactive Pull Rope + Handle */}
+      {/* Outer Wall-Switch Plate */}
       <button
+        ref={switchRef}
         type="button"
-        onClick={handlePull}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        aria-label={
-          isDark ? "Pull rope for Light theme" : "Pull rope for Dark theme"
-        }
-        title={isDark ? "Pull for Light mode" : "Pull for Dark mode"}
-        className="group relative flex flex-col items-center cursor-pointer focus:outline-none -mt-0.5"
+        role="switch"
+        data-no-transliterate="true"
+        aria-checked={isDark}
+        onClick={handleToggle}
+        aria-label={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+        title={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+        style={{ perspective: "260px" }}
+        className={`group relative flex items-center justify-center rounded-xl border p-1 transition-colors cursor-pointer focus:outline-none ${
+          inline ? "h-12 w-13" : "h-14 w-15"
+        } ${
+          isDark
+            ? "border-white/25 bg-[#0f1c26] shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),0_4px_12px_rgba(0,0,0,0.35)]"
+            : "border-[#12202b]/20 bg-[#eef3f7] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_4px_12px_rgba(18,32,43,0.12)]"
+        }`}
       >
-        {/* Rope stretches from top anchor (origin-top) so zero gap ever appears */}
-        <motion.svg
-          width="10"
-          height={ropeHeight}
-          viewBox={`0 0 10 ${ropeHeight}`}
-          animate={{ scaleY: ropeScaleY }}
-          transition={{ type: "spring", stiffness: 380, damping: 18 }}
-          style={{ originY: 0 }}
-          className="overflow-visible"
+        {/* Inner Rocker Paddle */}
+        <motion.span
+          animate={{
+            rotateX: isDark ? -14 : 14,
+          }}
+          transition={{ type: "spring", stiffness: 420, damping: 24 }}
+          className={`flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-lg border transition-colors ${
+            isDark
+              ? "border-white/20 bg-gradient-to-b from-[#1e3547] to-[#13222e] text-[#fde68a] shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+              : "border-black/10 bg-gradient-to-b from-white to-[#dfe8ef] text-[#12202b] shadow-[0_2px_5px_rgba(18,32,43,0.15)]"
+          }`}
         >
-          <path
-            d={
-              inline
-                ? "M 5 0 Q 7 6 5 11 Q 3 16 5 22"
-                : "M 5 0 Q 7 9 5 18 Q 3 27 5 36 Q 7 45 5 54"
-            }
-            fill="none"
-            stroke={isDark ? "#d6d3c9" : "#3a3b36"}
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d={
-              inline
-                ? "M 5 0 Q 3 6 5 11 Q 7 16 5 22"
-                : "M 5 0 Q 3 9 5 18 Q 7 27 5 36 Q 3 45 5 54"
-            }
-            fill="none"
-            stroke={isDark ? "#78766d" : "#8c897d"}
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeDasharray="3 3"
-          />
-        </motion.svg>
-
-        {/* Knot + Pendant move down by exact stretch amount */}
-        <motion.div
-          animate={{ y: pullOffset }}
-          transition={{ type: "spring", stiffness: 380, damping: 18 }}
-          className="flex flex-col items-center -mt-1"
-        >
-          <span
-            className={`h-1.5 w-2 rounded-full ${
-              isDark ? "bg-[#d6d3c9]" : "bg-[#3a3b36]"
-            }`}
-          />
-
-          <span
-            ref={pendantRef}
-            className={`mt-0.5 flex items-center justify-center rounded-full border shadow-md transition-all duration-300 ${
-              inline ? "h-8 w-8" : "h-9 w-9"
-            } ${
-              isDark
-                ? "bg-[#13222e]/80 backdrop-blur-xl border-[#477894] text-[#fde68a] shadow-[0_0_16px_rgba(31,122,88,0.45)] group-hover:bg-[#477894] group-hover:text-white"
-                : "bg-white/95 backdrop-blur-xl border-[#d8d5c9] text-[#12202b] shadow-[0_4px_14px_rgba(25,26,24,0.12)] group-hover:bg-[#12202b] group-hover:text-white"
-            }`}
-          >
-            {isDark ? (
-              <SunIcon className="h-4 w-4" />
-            ) : (
-              <MoonIcon className="h-4 w-4" />
-            )}
+          {isDark ? (
+            <MoonIcon className="h-4 w-4 shrink-0" />
+          ) : (
+            <SunIcon className="h-4 w-4 shrink-0" />
+          )}
+          <span className="text-[8px] font-bold uppercase tracking-wider leading-none opacity-85">
+            {tr(isDark ? "Dark" : "Light", lang)}
           </span>
-        </motion.div>
+        </motion.span>
       </button>
     </div>
   );

@@ -29,6 +29,32 @@ export function isVoiceAgentConfigured(): boolean {
   return getVoiceAgentBaseUrl().length > 0;
 }
 
+const getStoredPreferences = (): Record<string, string> => {
+  if (typeof window === "undefined") return {};
+  const prefs: Record<string, string> = {};
+  try {
+    const lang = window.localStorage.getItem("advocatepro-language");
+    const audioLang = window.localStorage.getItem("advocatepro-audio-language");
+    if (lang) prefs.language = lang;
+    if (audioLang) prefs.audioLanguage = audioLang;
+    const rawLoc = window.localStorage.getItem("advocatepro-location");
+    if (rawLoc) {
+      const parsed = JSON.parse(rawLoc) as {
+        status?: string;
+        lat?: number;
+        lng?: number;
+      };
+      if (parsed.status === "granted" && parsed.lat != null && parsed.lng != null) {
+        prefs.latitude = String(parsed.lat);
+        prefs.longitude = String(parsed.lng);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return prefs;
+};
+
 /**
  * Starts a remote voice-agent session when NEXT_PUBLIC_VOICE_AGENT_API_URL is configured.
  * Returns null if no external voice-agent URL is set yet so the caller can use the built-in flow.
@@ -40,10 +66,18 @@ export async function startVoiceAgentSession(payload: {
   const baseUrl = getVoiceAgentBaseUrl();
   if (!baseUrl) return null;
 
+  const mergedPayload = {
+    ...payload,
+    metadata: {
+      ...getStoredPreferences(),
+      ...(payload.metadata ?? {}),
+    },
+  };
+
   const res = await fetch(`${baseUrl}/session`, {
     method: "POST",
     headers: getAuthHeaders(),
-    body: JSON.stringify(payload),
+    body: JSON.stringify(mergedPayload),
   });
 
   if (!res.ok) {

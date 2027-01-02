@@ -62,7 +62,8 @@ function pickBestTranscript(result: SpeechRecognitionResultLike): string {
 export function useVoiceInput(
   onTranscript: (text: string) => void,
   onFinal?: (text: string) => void,
-  silenceMs: number = 3100
+  silenceMs: number = 3100,
+  lang: string = "en-IN"
 ) {
   const [isListening, setIsListening] = useState(false);
   const [supported, setSupported] = useState(true);
@@ -70,6 +71,7 @@ export function useVoiceInput(
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const manualStopRef = useRef(false);
   const fatalErrorRef = useRef(false);
+  const isListeningRef = useRef(false);
   const finalBufferRef = useRef("");
   const lastFinalRef = useRef("");
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -111,17 +113,28 @@ export function useVoiceInput(
 
   const stopListening = useCallback(() => {
     manualStopRef.current = true;
+    isListeningRef.current = false;
     clearSilenceTimer();
     try {
       recognitionRef.current?.stop();
     } catch {
       // ignore
     }
+    recognitionRef.current = null;
     setIsListening(false);
   }, []);
 
   const startRecognition = useCallback(() => {
     if (typeof window === "undefined") return;
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // ignore
+      }
+      recognitionRef.current = null;
+    }
+
     const win = window as unknown as {
       SpeechRecognition?: SpeechRecognitionCtor;
       webkitSpeechRecognition?: SpeechRecognitionCtor;
@@ -137,7 +150,7 @@ export function useVoiceInput(
     recognition.continuous = true;
     recognition.interimResults = true;
     recognition.maxAlternatives = 3;
-    recognition.lang = "en-IN";
+    recognition.lang = lang || "en-IN";
 
     recognition.onresult = (event: SpeechRecognitionEventLike) => {
       let sessionFinal = "";
@@ -166,7 +179,7 @@ export function useVoiceInput(
         onTranscriptRef.current(combined);
       }
 
-      // If caller wants auto-submit on final speech, wait `silenceMs` (default 4.2s)
+      // If caller wants auto-submit on final speech, wait `silenceMs`
       // of silence after the last spoken word before cutting off & proceeding.
       if (onFinalRef.current && combined) {
         clearSilenceTimer();
@@ -181,20 +194,23 @@ export function useVoiceInput(
         };
         progressRafRef.current = requestAnimationFrame(tick);
 
+        const waitMs = sessionInterim ? silenceMs : Math.min(silenceMs, 850);
         silenceTimerRef.current = setTimeout(() => {
           const finalText = combined.trim();
           if (finalText) {
             manualStopRef.current = true;
+            isListeningRef.current = false;
             clearSilenceTimer();
             try {
               recognition.stop();
             } catch {
               // ignore
             }
+            recognitionRef.current = null;
             setIsListening(false);
             onFinalRef.current?.(finalText);
           }
-        }, silenceMs);
+        }, waitMs);
       }
     };
 
@@ -203,52 +219,59 @@ export function useVoiceInput(
       if (FATAL_ERRORS.has(err)) {
         fatalErrorRef.current = true;
         manualStopRef.current = true;
+        isListeningRef.current = false;
         clearSilenceTimer();
         setIsListening(false);
       }
-      // For non-fatal "no-speech" / "aborted", onend will handle seamless restart if user hasn't stopped
     };
 
     recognition.onend = () => {
+      recognitionRef.current = null;
       if (!manualStopRef.current && !fatalErrorRef.current) {
-        // Preserve already-finalized text and restart seamlessly if browser timed out
+        // Preserve already-finalized text and restart seamlessly with a fresh instance
         finalBufferRef.current = lastFinalRef.current;
-        try {
-          recognition.start();
-          return;
-        } catch {
-          // fall through to stopped state
-        }
+        startRecognition();
+        return;
       }
+      isListeningRef.current = false;
       setIsListening(false);
     };
 
     recognitionRef.current = recognition;
     try {
       recognition.start();
+      isListeningRef.current = true;
       setIsListening(true);
     } catch {
+      recognitionRef.current = null;
+      isListeningRef.current = false;
       setIsListening(false);
     }
-  }, [silenceMs]);
+  }, [lang, silenceMs]);
 
-  const toggleListening = useCallback(() => {
-    if (isListening) {
-      stopListening();
-      return;
-    }
+  const startListening = useCallback(() => {
+    if (isListeningRef.current) return;
     manualStopRef.current = false;
     fatalErrorRef.current = false;
     finalBufferRef.current = "";
     lastFinalRef.current = "";
     clearSilenceTimer();
     startRecognition();
-  }, [isListening, startRecognition, stopListening]);
+  }, [startRecognition]);
+
+  const toggleListening = useCallback(() => {
+    if (isListeningRef.current) {
+      stopListening();
+      return;
+    }
+    startListening();
+  }, [startListening, stopListening]);
 
   return {
     isListening,
     supported,
     silenceProgress,
+    startListening,
     toggleListening,
     stopListening,
   };

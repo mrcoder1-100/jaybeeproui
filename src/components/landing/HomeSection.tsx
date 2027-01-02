@@ -7,6 +7,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
 import { SiteFooter } from "@/components/shared/SiteFooter";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 
 const capabilities = [
   {
@@ -56,6 +57,7 @@ export function HomeSection({
 }: HomeSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
+  const lang = useAppLanguage();
 
   const handleStart = () => {
     if (onStart) {
@@ -121,11 +123,11 @@ export function HomeSection({
                 : "border-black/15 text-black/75"
             }`}
           >
-            Feel Our Native Intelligence
+            {tr("Feel Our Native Intelligence", lang)}
           </div>
 
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.08]">
-            Don&apos;t Ask. It Already Understands.
+          <h2 className="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.1]">
+            {tr("Don't Ask. It Already Understands.", lang)}
           </h2>
         </motion.div>
 
@@ -135,38 +137,40 @@ export function HomeSection({
           variants={emerge(0.48)}
         >
           <p
-            className={`mt-5 text-base sm:text-lg max-w-2xl mx-auto ${
+            className={`mt-4 sm:mt-5 text-sm sm:text-lg max-w-2xl mx-auto ${
               isDark ? "text-white/70" : "text-black/65"
             }`}
           >
-            Spend less time managing legal paperwork and more time focused on
-            your actual work.
+            {tr(
+              "Spend less time managing legal paperwork and more time focused on your actual work.",
+              lang
+            )}
           </p>
 
           {/* Primary Actions: Sign up (left) & START (right) */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/register"
-              className={`inline-flex items-center justify-center rounded-2xl border px-9 py-4 text-base font-semibold tracking-wide transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] shadow-sm ${
+              className={`inline-flex items-center justify-center rounded-2xl border px-6 py-3 sm:px-9 sm:py-4 text-sm sm:text-base font-semibold tracking-wide transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] shadow-sm ${
                 isDark
                   ? "border-white/25 bg-white/10 text-white hover:bg-white/15"
                   : "border-[#12202b]/20 bg-white/85 text-[#12202b] hover:bg-white"
               }`}
             >
-              Sign up
+              {tr("Sign up", lang)}
             </Link>
 
             <button
               type="button"
               data-tour="start-btn"
               onClick={handleStart}
-              className={`group inline-flex items-center gap-3 rounded-2xl px-10 py-4 text-base font-semibold tracking-wider text-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] cursor-pointer shadow-sm ${
+              className={`group inline-flex items-center gap-2.5 sm:gap-3 rounded-2xl px-7 py-3 sm:px-10 sm:py-4 text-sm sm:text-base font-semibold tracking-wider text-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.99] cursor-pointer shadow-sm ${
                 isDark
                   ? "bg-[#5c92b3] hover:bg-[#4b7d9c]"
                   : "bg-[#477894] hover:bg-[#38627a]"
               }`}
             >
-              <span>START</span>
+              <span>{tr("Start", lang)}</span>
               <ArrowRightIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
@@ -175,7 +179,7 @@ export function HomeSection({
         {/* 4 Large Stacked Capability Pillars (One Below Another) */}
         <div
           id="capabilities"
-          className="mt-16 flex flex-col gap-6 text-left max-w-4xl mx-auto"
+          className="mt-10 sm:mt-16 flex flex-col gap-5 sm:gap-6 text-left max-w-4xl mx-auto"
         >
           {capabilities.map((cap, idx) => {
             return (
@@ -189,13 +193,13 @@ export function HomeSection({
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`group grid grid-cols-1 md:grid-cols-12 rounded-[28px] border overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+                className={`group grid grid-cols-1 md:grid-cols-12 rounded-2xl sm:rounded-[28px] border overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
                   isDark
                     ? "bg-[#13222e]/90 border-[#12202b]/30 text-[#edf3f7] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
                     : "bg-white/95 border-white text-[#12202b] shadow-[0_20px_50px_rgba(5,10,25,0.22)]"
                 }`}
               >
-                <div className="md:col-span-6 relative h-56 sm:h-64 md:h-72 w-full overflow-hidden border-b md:border-b-0 md:border-r border-current/10">
+                <div className="md:col-span-6 relative h-48 sm:h-64 md:h-72 w-full overflow-hidden border-b md:border-b-0 md:border-r border-current/10">
                   <img
                     src={cap.image}
                     alt={cap.title}
@@ -208,21 +212,21 @@ export function HomeSection({
                         : "border-black/10 bg-white/95 backdrop-blur-xl/90 text-[#12202b]"
                     }`}
                   >
-                    {cap.agent}
+                    {tr(cap.agent, lang)}
                   </span>
                 </div>
 
-                <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                <div className="md:col-span-6 p-5 sm:p-8 flex flex-col justify-between">
                   <div>
                     <h3 className="font-editorial text-xl sm:text-2xl font-normal tracking-tight">
-                      {cap.title}
+                      {tr(cap.title, lang)}
                     </h3>
                     <p
                       className={`mt-3 text-sm leading-relaxed ${
                         isDark ? "text-white/70" : "text-black/70"
                       }`}
                     >
-                      {cap.description}
+                      {tr(cap.description, lang)}
                     </p>
                   </div>
 
@@ -236,7 +240,7 @@ export function HomeSection({
                             : "text-[#12202b] hover:text-[#38627a]"
                         }`}
                       >
-                        <span>Experience It</span>
+                        <span>{tr("Experience It", lang)}</span>
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                       </Link>
                     ) : (
@@ -249,7 +253,7 @@ export function HomeSection({
                             : "text-[#12202b] hover:text-[#38627a]"
                         }`}
                       >
-                        <span>Experience It</span>
+                        <span>{tr("Experience It", lang)}</span>
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
                       </button>
                     )}

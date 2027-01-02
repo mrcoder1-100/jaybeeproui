@@ -99,8 +99,8 @@ export default function WorkspacePage() {
       <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#0d1720] text-[#e8e7e1] border-r border-white/10 p-4">
         <div>
           <div className="px-2 py-2 mb-5">
-            <span className="text-sm font-semibold tracking-wide text-white">
-              AdvocatePro
+            <span className="font-brand-serif text-base font-bold text-white">
+              Advocate<span className="text-[#60a5fa]">Pro</span>
             </span>
             <p className="text-[10px] text-white/45 mt-0.5">
               Powered by JAYBEE

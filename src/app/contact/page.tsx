@@ -16,6 +16,7 @@ import {
 import { applyTheme, getSavedIsDark } from "@/lib/theme";
 import { AppNavbar } from "@/components/shared/AppNavbar";
 import { PageSideImages } from "@/components/shared/PageSideImages";
+import { tr, useAppLanguage } from "@/lib/transliteration";
 
 const COUNTRIES = [
   "India",
@@ -131,6 +132,7 @@ function GlassSelect({
 
 export default function ContactPage() {
   const [isDark, setIsDark] = useState(false);
+  const lang = useAppLanguage();
   const [submitted, setSubmitted] = useState(false);
 
   const [firstName, setFirstName] = useState("");
@@ -219,10 +221,13 @@ export default function ContactPage() {
       <div className="relative z-10 mx-auto max-w-3xl pb-16">
         <div className="text-center mb-8">
           <h1 className="font-editorial text-4xl sm:text-5xl font-normal tracking-tight">
-            Request Demo
+            {tr("Request Demo", lang)}
           </h1>
           <p className="mt-2.5 text-base sm:text-lg opacity-75">
-            See AdvocatePro working live on real Indian case scenarios.
+            {tr(
+              "See AdvocatePro working live on real Indian case scenarios.",
+              lang
+            )}
           </p>
         </div>
 
@@ -383,7 +388,7 @@ export default function ContactPage() {
                     : "bg-[#12202b] hover:bg-[#38627a]"
                 }`}
               >
-                Submit
+                {tr("Submit", lang)}
               </button>
             </form>
           )}
@@ -403,7 +408,7 @@ export default function ContactPage() {
                 Direct Contact &amp; Chamber Desk
               </p>
               <h2 className="text-xl font-semibold mt-0.5">
-                Reach Us Directly
+                {tr("Reach Us Directly", lang)}
               </h2>
             </div>
             <span
@@ -649,7 +654,7 @@ export default function ContactPage() {
                   isDark ? "text-[#7fb8db]" : "text-[#477894]"
                 }`}
               >
-                What Happens After You Write To Us
+                {tr("What Happens After You Write To Us", lang)}
               </p>
             </div>
 

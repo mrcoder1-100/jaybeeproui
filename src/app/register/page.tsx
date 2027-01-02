@@ -240,7 +240,10 @@ export default function RegisterPage() {
                 <CheckCircleIcon className="h-6 w-6" />
               </div>
               <p className="text-sm font-medium">
-                Welcome to Advocate<span className="text-[#2563eb]">Pro</span>
+                Welcome to{" "}
+                <span className="font-brand-serif font-bold text-base">
+                  Advocate<span className="text-[#2563eb]">Pro</span>
+                </span>
               </p>
               <p className="text-xs opacity-70">
                 Signed up with <strong>{submittedProvider}</strong>. Your

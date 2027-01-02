@@ -15,6 +15,13 @@ import {
 } from "@heroicons/react/24/outline";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
 import { MicWaveformButton } from "@/components/shared/MicWaveformButton";
+import {
+  getSavedAudioLanguage,
+  speakTransliterated,
+  stopLocalizedAudio,
+  tr,
+  useAppLanguage,
+} from "@/lib/transliteration";
 
 interface MiniMessage {
   id: string;
@@ -28,6 +35,7 @@ const TOUR_PROMPT =
 export function JaybeeGuideWidget() {
   const router = useRouter();
   const pathname = usePathname();
+  const appLang = useAppLanguage();
 
   const [open, setOpen] = useState(false);
   const [replyMode, setReplyMode] = useState<"voice" | "text">("voice");
@@ -131,6 +139,12 @@ export function JaybeeGuideWidget() {
         audioRef.current = null;
       }
 
+      const audioLang = getSavedAudioLanguage();
+      if (audioLang !== "en") {
+        speakTransliterated(src, audioLang, resolve);
+        return;
+      }
+
       const audio = new Audio(src);
       audioRef.current = audio;
 
@@ -189,6 +203,7 @@ export function JaybeeGuideWidget() {
     tourPausedRef.current = false;
     setTourPaused(false);
     tourStartingRef.current = false;
+    stopLocalizedAudio();
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.onended = null;
@@ -305,17 +320,8 @@ export function JaybeeGuideWidget() {
       await playAudioAndWait("/audio/tour/tour-features.mp3", 9500);
       if (cancelRef.current) return;
 
-      // 8. Testimonials
+      // 8. About Us
       setTourStepNum(8);
-      setTourStepLabel("Advocate Testimonials");
-      router.push("/testimonials");
-      await wait(900);
-      if (cancelRef.current) return;
-      await playAudioAndWait("/audio/tour/tour-testimonials.mp3", 9500);
-      if (cancelRef.current) return;
-
-      // 9. About Us
-      setTourStepNum(9);
       setTourStepLabel("About Us — Our Team & Mission");
       router.push("/about");
       await wait(900);
@@ -323,8 +329,8 @@ export function JaybeeGuideWidget() {
       await playAudioAndWait("/audio/tour/tour-about.mp3", 9500);
       if (cancelRef.current) return;
 
-      // 10. Pricing
-      setTourStepNum(10);
+      // 9. Pricing
+      setTourStepNum(9);
       setTourStepLabel("Pricing Plans");
       router.push("/pricing");
       await wait(900);
@@ -348,7 +354,7 @@ export function JaybeeGuideWidget() {
     if (!override) setInput("");
 
     const wantsTour =
-      /(take me through|overall|explain|website|tour|walkthrough|guide me|step by step)/i.test(
+      /(take me through|overall|explain|website|tour|walkthrough|guide me|step by step|சுற்றி|விளக்கு|இணையதள|वेबसाइट|दिखा|समझा|వెబ్‌సైట్|చూపిం|వివరిం|ವೆಬ್‌ಸೈಟ್|ತೋರಿಸಿ|ವಿವರಿಸಿ)/i.test(
         text
       );
 
@@ -406,6 +412,12 @@ export function JaybeeGuideWidget() {
     if (tourRunning || replyModeRef.current === "text" || isMutedRef.current)
       return;
 
+    const audioLang = getSavedAudioLanguage();
+    if (audioLang !== "en") {
+      speakTransliterated("/audio/tour/tour-greet.mp3", audioLang);
+      return;
+    }
+
     const greetAudio = new Audio("/audio/tour/tour-greet.mp3");
     greetAudioRef.current = greetAudio;
     greetAudio.play().catch(() => {
@@ -440,18 +452,19 @@ export function JaybeeGuideWidget() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] sm:w-auto max-w-md flex items-center justify-between sm:justify-start gap-2 sm:gap-3 rounded-full border border-[#12202b]/40 bg-[#13222e]/85 backdrop-blur-xl text-white px-3.5 sm:px-4 py-2 shadow-2xl text-xs"
+            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] sm:w-auto max-w-[calc(100vw-2rem)] sm:max-w-2xl flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2 sm:gap-3 rounded-2xl sm:rounded-full border border-white/15 bg-[#0f1d28]/95 backdrop-blur-xl text-white px-3.5 sm:px-4 py-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] text-xs"
+            data-no-transliterate="true"
           >
             <span
               className={`h-2.5 w-2.5 shrink-0 rounded-full ${
                 tourPaused ? "bg-amber-400" : "bg-emerald-400 animate-ping"
               }`}
             />
-            <span className="font-semibold text-[#7fb8db] shrink-0">
-              Step {tourStepNum}/10
+            <span className="font-semibold text-[#7fb8db] shrink-0 whitespace-nowrap">
+              {tr("Step", appLang)} {tourStepNum}/9
             </span>
-            <span className="opacity-85 min-w-0 flex-1 sm:flex-none sm:max-w-xs truncate">
-              {tourStepLabel}
+            <span className="opacity-90 min-w-0 flex-1 sm:flex-none sm:max-w-md truncate">
+              {tr(tourStepLabel, appLang)}
             </span>
             <button
               type="button"
@@ -461,12 +474,12 @@ export function JaybeeGuideWidget() {
               {tourPaused ? (
                 <>
                   <PlayIcon className="h-3 w-3" />
-                  <span>Resume</span>
+                  <span>{tr("Resume", appLang)}</span>
                 </>
               ) : (
                 <>
                   <PauseIcon className="h-3 w-3" />
-                  <span>Pause</span>
+                  <span>{tr("Pause", appLang)}</span>
                 </>
               )}
             </button>
@@ -476,7 +489,7 @@ export function JaybeeGuideWidget() {
               className="inline-flex items-center gap-1 rounded-full bg-red-600 hover:bg-red-700 px-2.5 py-1 text-[11px] font-semibold cursor-pointer shrink-0"
             >
               <StopIcon className="h-3 w-3" />
-              <span>Stop</span>
+              <span>{tr("Stop", appLang)}</span>
             </button>
           </motion.div>
         )}
@@ -490,7 +503,8 @@ export function JaybeeGuideWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:w-[360px] max-h-[78vh] rounded-[28px] border border-white dark:border-[#12202b]/35 bg-white/95 dark:bg-[#13222e]/95 backdrop-blur-2xl text-[#12202b] dark:text-[#edf3f7] shadow-[0_24px_60px_rgba(5,10,25,0.42)] overflow-hidden flex flex-col"
+            data-no-transliterate="true"
+            className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-50 sm:w-[370px] max-h-[78vh] rounded-[28px] border border-white dark:border-[#12202b]/35 bg-white/95 dark:bg-[#13222e]/95 backdrop-blur-2xl text-[#12202b] dark:text-[#edf3f7] shadow-[0_24px_60px_rgba(5,10,25,0.42)] overflow-hidden flex flex-col"
           >
             <div className="bg-gradient-to-r from-[#477894] to-[#5e8fa9] text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -502,9 +516,14 @@ export function JaybeeGuideWidget() {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold">JAYBEE Assistant</p>
-                  <p className="text-[10px] text-white/85">
-                    Advocate<span className="text-[#bfdbfe] font-semibold">Pro</span> Guide
+                  <p className="text-xs font-semibold">
+                    {tr("JAYBEE Assistant", appLang)}
+                  </p>
+                  <p className="text-[11px] text-white/85">
+                    <span className="font-brand-serif font-bold">
+                      Advocate<span className="text-[#bfdbfe]">Pro</span>
+                    </span>{" "}
+                    {tr("Guide", appLang)}
                   </p>
                 </div>
               </div>
@@ -524,13 +543,14 @@ export function JaybeeGuideWidget() {
                         : "text-white/75 hover:text-white"
                     }`}
                   >
-                    Voice
+                    {tr("Voice", appLang)}
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setReplyMode("text");
                       stopListening();
+                      stopLocalizedAudio();
                       if (greetAudioRef.current) {
                         greetAudioRef.current.pause();
                         greetAudioRef.current = null;
@@ -546,7 +566,7 @@ export function JaybeeGuideWidget() {
                         : "text-white/75 hover:text-white"
                     }`}
                   >
-                    Text
+                    {tr("Text", appLang)}
                   </button>
                 </div>
 
@@ -576,7 +596,9 @@ export function JaybeeGuideWidget() {
                         : "bg-white/60 dark:bg-white/10"
                     }`}
                   >
-                    {m.text}
+                    {m.sender === "jaybee" || m.text === TOUR_PROMPT
+                      ? tr(m.text, appLang)
+                      : m.text}
                   </div>
                 </div>
               ))}
@@ -591,7 +613,7 @@ export function JaybeeGuideWidget() {
               >
                 <SparklesIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>
-                  &ldquo;{TOUR_PROMPT}&rdquo;
+                  &ldquo;{tr(TOUR_PROMPT, appLang)}&rdquo;
                 </span>
               </button>
             </div>
@@ -610,7 +632,7 @@ export function JaybeeGuideWidget() {
                     />
                   ) : (
                     <span className="text-[11px] opacity-60">
-                      Mic unsupported
+                      {tr("Mic unsupported", appLang)}
                     </span>
                   )}
 
@@ -650,7 +672,7 @@ export function JaybeeGuideWidget() {
 
                 {isListening && (
                   <p className="text-[11px] opacity-75 text-center truncate max-w-full px-2">
-                    {input || "Listening..."}
+                    {input || tr("Listening...", appLang)}
                   </p>
                 )}
               </div>
@@ -666,7 +688,7 @@ export function JaybeeGuideWidget() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask Jaybee..."
+                  placeholder={tr("Ask Jaybee...", appLang)}
                   className="flex-1 bg-transparent px-2 py-1 text-xs focus:outline-none"
                 />
                 <button

@@ -114,7 +114,7 @@ export default function OwnNumberPage() {
         rightAlt="Advocate Chamber"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl mb-8">
+      <div className="relative z-40 mx-auto w-full max-w-6xl mb-8">
         <AppNavbar
           isDark={isDark}
           onToggleTheme={() => {

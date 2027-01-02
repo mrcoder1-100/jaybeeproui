@@ -17,6 +17,15 @@ import { useVoiceInput } from "@/hooks/useVoiceInput";
 import { saveWorkspace } from "@/lib/workspaceStore";
 import { PageSideImages } from "@/components/shared/PageSideImages";
 import { MicWaveformButton } from "@/components/shared/MicWaveformButton";
+import {
+  getSavedAppLanguage,
+  getSavedAudioLanguage,
+  speakTransliterated,
+  stopLocalizedAudio,
+  tr,
+  useAppLanguage,
+  useAudioLanguage,
+} from "@/lib/transliteration";
 
 const LINE_1 = "Hi, I am Jaybee. How are you?";
 const LINE_2 = "Come, let's have a discussion.";
@@ -75,6 +84,20 @@ export function DiscussSection({
   isDark = false,
   onBackToHome,
 }: DiscussSectionProps) {
+  const appLang = useAppLanguage();
+  const audioLang = useAudioLanguage();
+  const displayLine1 = tr(LINE_1, appLang);
+  const displayLine2 = tr(LINE_2, appLang);
+  const fullIntro = `${displayLine1}\n${displayLine2}`;
+
+  const speechLangMap: Record<string, string> = {
+    en: "en-IN",
+    ta: "ta-IN",
+    hi: "hi-IN",
+    kn: "kn-IN",
+    te: "te-IN",
+  };
+
   const [started, setStarted] = useState(autoStart);
 
   const [typedLength, setTypedLength] = useState(0);
@@ -83,7 +106,7 @@ export function DiscussSection({
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [input, setInput] = useState("");
   const { isListening, supported: micSupported, toggleListening, stopListening } =
-    useVoiceInput((text) => setInput(text));
+    useVoiceInput((text) => setInput(text), undefined, 3100, speechLangMap[audioLang] || "en-IN");
   const [isDragging, setIsDragging] = useState(false);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -112,45 +135,58 @@ export function DiscussSection({
     }
   }, []);
 
-  const startFallbackTyping = useCallback(() => {
-    stopTimers();
-    let pos = 0;
-    const step = () => {
-      pos += 1;
-      setTypedLength(pos);
-      if (pos < FULL_INTRO.length) {
-        const ch = FULL_INTRO[pos - 1];
-        const delay =
-          ch === "\n"
-            ? 340
-            : ch === "?" || ch === "."
-              ? 260
-              : ch === ","
-                ? 170
-                : 72;
-        fallbackTimerRef.current = setTimeout(step, delay);
-      } else {
-        setTimeout(() => setTypingDone(true), 350);
-      }
-    };
-    step();
-  }, [stopTimers]);
+  const startFallbackTyping = useCallback(
+    (targetText: string = fullIntro) => {
+      stopTimers();
+      let pos = 0;
+      const step = () => {
+        pos += 1;
+        setTypedLength(pos);
+        if (pos < targetText.length) {
+          const ch = targetText[pos - 1];
+          const delay =
+            ch === "\n"
+              ? 340
+              : ch === "?" || ch === "."
+                ? 260
+                : ch === ","
+                  ? 170
+                  : 72;
+          fallbackTimerRef.current = setTimeout(step, delay);
+        } else {
+          setTimeout(() => setTypingDone(true), 350);
+        }
+      };
+      step();
+    },
+    [fullIntro, stopTimers]
+  );
 
   const runSyncedIntro = useCallback(() => {
     stopTimers();
+    stopLocalizedAudio();
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+    const activeAppLang = getSavedAppLanguage();
+    const activeAudioLang = getSavedAudioLanguage();
+    const activeFullIntro = `${tr(LINE_1, activeAppLang)}\n${tr(LINE_2, activeAppLang)}`;
+
     setStarted(true);
     setTypedLength(0);
     setTypingDone(false);
     setAudioBlocked(false);
 
-    const audio = audioRef.current;
     const isTourActive =
       typeof window !== "undefined" &&
       window.sessionStorage.getItem("advocatepro-tour-active") === "1";
 
     if (isTourActive) {
       setTypingDone(true);
-      setTypedLength(FULL_INTRO.length);
+      setTypedLength(activeFullIntro.length);
       setMessages([
         {
           id: "tour-greeting",
@@ -162,12 +198,16 @@ export function DiscussSection({
     }
 
     if (!voiceEnabled || !audio) {
-      startFallbackTyping();
+      startFallbackTyping(activeFullIntro);
       return;
     }
 
-    audio.pause();
-    audio.currentTime = 0;
+    if (activeAudioLang !== "en") {
+      startFallbackTyping(activeFullIntro);
+      speakTransliterated("/audio/jaybee-intro.mp3", activeAudioLang);
+      return;
+    }
+
     audio.muted = false;
     audio.volume = 1;
 
@@ -175,6 +215,11 @@ export function DiscussSection({
 
     const startAudioSyncInterval = () => {
       if (rafRef.current !== null) clearInterval(rafRef.current);
+      if (activeAppLang !== "en") {
+        // Non-English UI text has different length than English cues; type smoothly
+        startFallbackTyping(activeFullIntro);
+        return;
+      }
       rafRef.current = setInterval(() => {
         if (!audio || audio.ended || audio.paused) return;
         const ms = audio.currentTime * 1000;
@@ -195,13 +240,13 @@ export function DiscussSection({
 
     audio.onended = () => {
       stopTimers();
-      setTypedLength(FULL_INTRO.length);
+      setTypedLength(activeFullIntro.length);
       setTimeout(() => setTypingDone(true), 300);
     };
 
     audio.onerror = () => {
       stopTimers();
-      startFallbackTyping();
+      startFallbackTyping(activeFullIntro);
     };
 
     const playPromise = audio.play();
@@ -213,14 +258,14 @@ export function DiscussSection({
         // Browser blocked autoplay on refresh/scroll; run typing & chat immediately and offer Tap to Hear
         stopTimers();
         setAudioBlocked(true);
-        startFallbackTyping();
+        startFallbackTyping(activeFullIntro);
       });
     }
 
     // Safety net only if audio never started playing after 1200ms
     fallbackTimerRef.current = setTimeout(() => {
       if (!audioPlaying && audio.paused) {
-        startFallbackTyping();
+        startFallbackTyping(activeFullIntro);
       }
     }, 1200);
   }, [voiceEnabled, startFallbackTyping, stopTimers]);
@@ -235,12 +280,20 @@ export function DiscussSection({
     return () => window.removeEventListener("jaybee-start-discuss", onStartEvent);
   }, [runSyncedIntro]);
 
-  // Trigger only if autoStart is true (e.g. /discuss direct route)
+  // Trigger only if autoStart is true (e.g. /discuss direct route or START click)
   useEffect(() => {
-    if (!autoStart || hasStartedIntroRef.current) return;
-    hasStartedIntroRef.current = true;
+    if (!autoStart) return;
     runSyncedIntro();
-  }, [autoStart, runSyncedIntro]);
+    const audioEl = audioRef.current;
+    return () => {
+      stopTimers();
+      stopLocalizedAudio();
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      }
+    };
+  }, [autoStart, runSyncedIntro, stopTimers]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -254,8 +307,9 @@ export function DiscussSection({
     const audio = audioRef.current;
     setVoiceEnabled((prev) => {
       const next = !prev;
-      if (!next && audio) {
-        audio.pause();
+      if (!next) {
+        if (audio) audio.pause();
+        stopLocalizedAudio();
       } else if (next && audio && audioBlocked) {
         runSyncedIntro();
       }
@@ -293,10 +347,15 @@ export function DiscussSection({
       ]);
 
       if (isGreeting && voiceEnabled) {
-        const replyAudio = new Audio("/audio/jaybee-coffee.mp3");
-        replyAudio.play().catch(() => {
-          // ignore if blocked
-        });
+        const audioLang = getSavedAudioLanguage();
+        if (audioLang !== "en") {
+          speakTransliterated("/audio/jaybee-coffee.mp3", audioLang);
+        } else {
+          const replyAudio = new Audio("/audio/jaybee-coffee.mp3");
+          replyAudio.play().catch(() => {
+            // ignore if blocked
+          });
+        }
       }
     }, 450);
   };
@@ -306,6 +365,11 @@ export function DiscussSection({
       typeof window !== "undefined" &&
       window.sessionStorage.getItem("advocatepro-tour-active") === "1";
     if (!voiceEnabled || isTourActive) return;
+    const audioLang = getSavedAudioLanguage();
+    if (audioLang !== "en") {
+      speakTransliterated("/audio/jaybee-handle.mp3", audioLang);
+      return;
+    }
     const handleAudio = new Audio("/audio/jaybee-handle.mp3");
     handleAudio.play().catch(() => {
       // ignore if blocked
@@ -409,7 +473,7 @@ export function DiscussSection({
     );
   }
 
-  const currentText = FULL_INTRO.slice(0, typedLength);
+  const currentText = fullIntro.slice(0, typedLength);
   const [shownLine1 = "", shownLine2 = ""] = currentText.split("\n");
   const isOnLine1 = !currentText.includes("\n");
 
@@ -457,7 +521,7 @@ export function DiscussSection({
           }`}
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
-          <span>Home</span>
+          <span>{tr("Home", appLang)}</span>
         </button>
       )}
 
@@ -509,7 +573,7 @@ export function DiscussSection({
               }`}
             >
               <SpeakerWaveIcon className="h-4 w-4" />
-              <span>Start Discussion</span>
+              <span>{tr("Start Discussion", appLang)}</span>
             </button>
           </div>
         )}
@@ -529,7 +593,7 @@ export function DiscussSection({
               }`}
             >
               <ArrowPathIcon className="h-3.5 w-3.5" />
-              <span>Replay</span>
+              <span>{tr("Replay", appLang)}</span>
             </button>
           </div>
         )}
@@ -579,7 +643,9 @@ export function DiscussSection({
                       {msg.fileName && (
                         <DocumentTextIcon className="h-4 w-4 shrink-0" />
                       )}
-                      <span>{msg.text}</span>
+                      <span>
+                        {msg.sender === "jaybee" ? tr(msg.text, appLang) : msg.text}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -612,7 +678,7 @@ export function DiscussSection({
                   }`}
                 >
                   <ArrowUpTrayIcon className="h-3.5 w-3.5" />
-                  <span>Upload</span>
+                  <span>{tr("Upload", appLang)}</span>
                 </button>
 
                 <button
@@ -648,8 +714,11 @@ export function DiscussSection({
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={
                     isListening
-                      ? "Listening... speak to Jaybee"
-                      : "Reply to Jaybee, ask a question, or drop a document..."
+                      ? tr("Listening... speak to Jaybee", appLang)
+                      : tr(
+                          "Reply to Jaybee, ask a question, or drop a document...",
+                          appLang
+                        )
                   }
                   className={`flex-1 min-w-0 rounded-xl border px-3.5 py-2 text-xs focus:outline-none ${
                     isDark
@@ -666,7 +735,7 @@ export function DiscussSection({
                       : "bg-[#12202b] hover:bg-[#38627a]"
                   }`}
                 >
-                  <span>Send</span>
+                  <span>{tr("Send", appLang)}</span>
                   <span>&rarr;</span>
                 </button>
               </form>
